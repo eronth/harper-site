@@ -3502,6 +3502,64 @@ const recipes: Recipe[] = [
       ]
     })
   },
+  { // Wrapped Apple Pastry
+    ...simpleRecipe({
+      title: 'Wrapped Apple Pastry',
+      searchTerms: ['apple', 'pastry'],
+      category: dessert,
+      seasons: [],
+      ingredients: [
+        ing(1, null, 'apple', 'peeled and sliced'),
+        ing(1, null, 'pastry things'),
+        ing(0, null, 'cinnamon and sugar'),
+      ],
+      steps: [
+        'Wrap the apples in pastry with butter and cinnamon and sugar.',
+        'Bake according to pastry instructions.'
+      ]
+    })
+  },
+  { // Chicken Khao Soi
+    ...simpleRecipe({
+      title: 'Chicken Khao Soi',
+      searchTerms: ['chicken', 'khao soi'],
+      category: dinner,
+      seasons: [],
+      ingredients: [
+        ing(1.5, lb, 'boneless skinless chicken thighs'),
+        ing(2, tablespoons, 'neutral oil'),
+        ing(3, null, 'shallots', 'thinly sliced'),
+        ing(4, null, 'garlic cloves', 'minced'),
+        ing(1, tablespoons, 'fresh ginger', 'grated'),
+        ing(4, tablespoons, 'red curry paste'),
+        ing(2, teaspoon, 'curry powder'),
+        ing(1, teaspoon, 'ground turmeric'),
+        ing(27, oz, 'full-fat coconut milk', 'two 13.5 oz cans'),
+        ing(2, cups, 'chicken broth'),
+        ing(2, tablespoons, 'fish sauce'),
+        ing(1, tablespoons, 'brown sugar'),
+        ing(12, oz, 'fresh egg noodles (or dried lo mein)'),
+        ing(.5, null, 'lime', 'cut into wedges'),
+        //ing(0.5, cups, pickled mustard greens or quick-pickled red onion),
+        //ing(0.3, cups, cilantro, chopped),
+        ing(1, tablespoons, 'chili oil', 'to serve'),
+      ],
+      steps: [
+        'Heat 2 tablespoons neutral oil in a Dutch oven over medium. Cook 3 shallots, thinly sliced until soft and starting to brown, about 5 minutes.',
+        'Add 4 garlic cloves, minced and 1 tablespoons fresh ginger, grated and cook 1 minute.',
+        'Stir in 4 tablespoons red curry paste, 2 teaspoons curry powder, and 1 teaspoons ground turmeric. Add a few spoonfuls of the thick cream from the top of 27 fluid ounces full-fat coconut milk and fry the paste until fragrant and the oil separates.',
+        'Add 1.5 pounds boneless skinless chicken thighs whole, the rest of the coconut milk, 2 cups chicken broth, 2 tablespoons fish sauce, and 1 tablespoons brown sugar.',
+        'Bring to a gentle simmer, partially cover, and cook until the chicken is tender.',
+        'Pull out the chicken, shred it, and return it to the pot. You can shred in pot if wanted.',
+        'Simmer uncovered until the broth thickens slightly. Taste and adjust with more fish sauce or sugar.',
+        'Cook noodles if you haven\'t already. Drain and set aside.',
+        'Divide noodles into bowls, ladle the curry and chicken over them.',
+        //'Add 0.5 cups pickled mustard greens or quick-pickled red onion, 0.3 cups cilantro, chopped, 2 limes, cut into wedges, and 1 tablespoons chili oil, to serve.
+        'Add a sprits of lime to each bowl served. Add a bit of chili oil to each, as desired.',
+        'Serve! Best with rice, we think.',
+      ]
+    })
+  }
 ].sort((a, b) => a.title.localeCompare(b.title));
 
 export default recipes;
