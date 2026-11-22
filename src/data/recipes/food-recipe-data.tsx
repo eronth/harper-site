@@ -3549,9 +3549,10 @@ const recipes: Recipe[] = [
         'Add 4 garlic cloves, minced and 1 tablespoons fresh ginger, grated and cook 1 minute.',
         'Stir in 4 tablespoons red curry paste, 2 teaspoons curry powder, and 1 teaspoons ground turmeric. Add a few spoonfuls of the thick cream from the top of 27 fluid ounces full-fat coconut milk and fry the paste until fragrant and the oil separates.',
         'Add 1.5 pounds boneless skinless chicken thighs whole, the rest of the coconut milk, 2 cups chicken broth, 2 tablespoons fish sauce, and 1 tablespoons brown sugar.',
-        'Bring to a gentle simmer, partially cover, and cook until the chicken is tender.',
+        'Bring to a gentle simmer, partially cover, and cook until the chicken is tender. About 25 minutes.',
         'Pull out the chicken, shred it, and return it to the pot. You can shred in pot if wanted.',
-        'Simmer uncovered until the broth thickens slightly. Taste and adjust with more fish sauce or sugar.',
+        'Simmer uncovered until the broth thickens slightly. Taste and adjust with more fish sauce or sugar. About 10 minutes.',
+        //'Crisp noodles?',
         'Cook noodles if you haven\'t already. Drain and set aside.',
         'Divide noodles into bowls, ladle the curry and chicken over them.',
         //'Add 0.5 cups pickled mustard greens or quick-pickled red onion, 0.3 cups cilantro, chopped, 2 limes, cut into wedges, and 1 tablespoons chili oil, to serve.
