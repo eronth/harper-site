@@ -18,6 +18,38 @@
   }
 }
 
+.individual-recipe-controls-end {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-left: auto;
+}
+
+.copy-ingredients-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border-accent-strong);
+  border-radius: 8px;
+  background: var(--bg-button);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    background: var(--bg-button-hover);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
 .back-button {
   display: flex;
   align-items: center;
@@ -117,6 +149,11 @@
     width: 100%;
     justify-content: center;
     margin-bottom: 1rem;
+  }
+
+  .individual-recipe-controls-end {
+    width: 100%;
+    justify-content: space-between;
   }
   
   .individual-recipe-container .recipe-card {

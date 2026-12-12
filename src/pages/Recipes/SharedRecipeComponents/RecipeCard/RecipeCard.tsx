@@ -5,6 +5,7 @@ import { faSquare, faSquareCheck } from "@fortawesome/free-regular-svg-icons";
 import confetti from "canvas-confetti";
 import type { Ingredient, Recipe, Steps } from "../recipe-types";
 import { withFoodBlogModeParam } from "../FoodBlogModeToggle/food-blog-mode";
+import { fractionize, ingredientAmountAndName } from "../recipe-format";
 import './RecipeCard.css';
 
 // Import season icons
@@ -44,9 +45,6 @@ const stepCheers = [
   'Dig in'
 ];
 
-// How close a decimal must be to a fraction to display as that fraction
-const fractionTolerance = 0.015;
-
 const unicodeFractions: Record<string, number> = {
   '½': 1/2, '⅓': 1/3, '⅔': 2/3, '¼': 1/4, '¾': 3/4,
   '⅕': 1/5, '⅖': 2/5, '⅗': 3/5, '⅘': 4/5, '⅙': 1/6, '⅚': 5/6,
@@ -76,10 +74,25 @@ type Props = {
   interactive?: boolean; // If true, enables checkboxes for tracking progress
   className?: string; // Optional additional class for styling
   useFoodBlogPreamble: boolean; // If true, displays the food blog preamble
+  quantity?: number; // Optional controlled recipe multiplier; pair with onQuantityChange
+  onQuantityChange?: (quantity: number) => void;
 };
-export default function RecipeCard({ recipe, unnumbered, interactive = false, className, useFoodBlogPreamble }: Props) {
+export default function RecipeCard({
+  recipe,
+  unnumbered,
+  interactive = false,
+  className, 
+  useFoodBlogPreamble,
+  quantity: controlledQuantity,
+  onQuantityChange
+}: Props) {
   const location = useLocation();
-  const [quantity, setQuantity] = React.useState(1);
+  const [localQuantity, setLocalQuantity] = React.useState(1);
+  const quantity = controlledQuantity ?? localQuantity;
+  const setQuantity = (qty: number) => {
+    setLocalQuantity(qty);
+    onQuantityChange?.(qty);
+  };
   const maxQuantity = 5;
   const seasons = recipe.seasons || [];
   const isSpringEnabled: boolean = seasons.includes('Spring');
@@ -198,64 +211,12 @@ export default function RecipeCard({ recipe, unnumbered, interactive = false, cl
   };
 
   function ingredientToDisplay(ingredient: Ingredient): React.ReactNode {
-    const parts: string[] = [];
-    if (ingredient.quantity) {
-      if (Array.isArray(ingredient.quantity)) {
-        parts.push(`${fractionize(ingredient.quantity[0] * quantity)} - ${fractionize(ingredient.quantity[1] * quantity)}`);
-      } else {
-        parts.push(`${fractionize(ingredient.quantity * quantity)}`);
-      }
-    }
-    if (ingredient.unit) {
-      parts.push(ingredient.unit);
-    }
-    parts.push(ingredient.name);
     return (<>
-      {parts.join(' ').trim()}
+      {ingredientAmountAndName(ingredient, quantity)}
       {ingredient.adjustments 
         && <span className="adjustments"> ({ingredient.adjustments})</span>
       }
     </>);
-  }
-
-  const fractionize = (quantity: number): string => {
-    // First split off the whole number
-    let wholePart = Math.floor(quantity);
-    let decimalPart = quantity - wholePart;
-    // Float math (⅔ × 2 = 1.3333333333333333) and approximations like 0.33
-    // land near a fraction rather than on it, so snap anything close enough
-    if (decimalPart < fractionTolerance) {
-      decimalPart = 0;
-    } else if (decimalPart > 1 - fractionTolerance) {
-      wholePart += 1;
-      decimalPart = 0;
-    }
-    // If the decimal part is 0, return just the whole number
-    if (decimalPart === 0) {
-      return wholePart.toString();
-    }
-    const wholeText = wholePart ? `${wholePart}` : '';
-    const fraction = decimalToFraction(decimalPart);
-    // No matching symbol? Show a rounded decimal rather than dropping it
-    return fraction ? `${wholeText}${fraction}` : `${+quantity.toFixed(2)}`;
-  }
-
-  function decimalToFraction(decimal: number): string {
-    const fractions: [number, string][] = [
-      // Halve
-      [1/2, '½'],
-      // Thirds
-      [1/3, '⅓'], [2/3, '⅔'],
-      // Fourths
-      [1/4, '¼'], [3/4, '¾'],
-      // Fifths for some reason
-      [1/5, '⅕'], [2/5, '⅖'], [3/5, '⅗'], [4/5, '⅘'],
-      // Sixths
-      [1/6, '⅙'], [5/6, '⅚'],
-      // Eighths
-      [1/8, '⅛'], [3/8, '⅜'], [5/8, '⅝'], [7/8, '⅞'],
-    ];
-    return fractions.find(([value]) => Math.abs(value - decimal) < fractionTolerance)?.[1] ?? '';
   }
 
   // Scales {amount} tokens in step text, e.g. 'Heat {1 tbsp} oil' or 'Reduce to {½ cup}'.
