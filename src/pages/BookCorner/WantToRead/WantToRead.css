@@ -1,0 +1,77 @@
+.want-to-read {
+  margin-bottom: 2rem;
+}
+
+/* Same grid rhythm as the completed books, slightly narrower cards */
+.want-to-read-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.want-to-read-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  box-shadow: var(--shadow-light);
+}
+
+.want-to-read-book {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+
+  .want-to-read-title {
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+
+  .want-to-read-author {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+}
+
+.want-to-read-interest {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.want-to-read-reader {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.15rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--recommender-bg);
+  color: var(--recommender-text);
+
+  .excitement {
+    display: inline-flex;
+    gap: 0.1rem;
+    font-size: 0.95rem;
+  }
+}
+
+.want-to-read-empty {
+  text-align: center;
+  color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+  .want-to-read-list {
+    grid-template-columns: 1fr;
+  }
+}

@@ -32,6 +32,14 @@
   --recommender-text: var(--recommender-both-text);
 }
 
+/* Section headings: Actively Reading, Read, Want to Read */
+.book-section-heading {
+  text-align: center;
+  color: var(--text-primary);
+  font-size: 1.35rem;
+  margin: 0 0 0.75rem;
+}
+
 /* Filter buttons */
 .book-filters {
   display: flex;

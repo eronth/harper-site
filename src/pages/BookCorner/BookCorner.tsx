@@ -5,6 +5,9 @@ import { faBookOpen } from '@fortawesome/free-solid-svg-icons';
 import Page from '../Page';
 import books from '../../data/book-data';
 import BookCard from './BookCard/BookCard';
+import wantToRead from '../../data/want-to-read-data';
+import WantToRead from './WantToRead/WantToRead';
+import CurrentlyReading from './CurrentlyReading/CurrentlyReading';
 import type { BookRecommender } from '../../data/book-data';
 import './BookCorner.css';
 
@@ -26,6 +29,11 @@ export default function BookCorner() {
     return books.filter(book => book.recommender.includes(filter));
   }, [filter]);
 
+  const filteredWantToRead = useMemo(() => {
+    if (filter === 'All') return wantToRead;
+    return wantToRead.filter(book => book.interest.some(i => i.reader === filter));
+  }, [filter]);
+
   return (
     <Page>
       <div className="book-corner-header">
@@ -45,6 +53,10 @@ export default function BookCorner() {
         ))}
       </div>
 
+      <CurrentlyReading readers={filter === 'All' ? ['Nic', 'Leslie'] : [filter]} />
+
+      <h2 className="book-section-heading">Read (past tense)</h2>
+
       <div className="book-results-info">
         Showing {filteredBooks.length} of {books.length} books
       </div>
@@ -62,6 +74,8 @@ export default function BookCorner() {
           </div>
         )}
       </div>
+
+      <WantToRead books={filteredWantToRead} />
     </Page>
   );
 }
