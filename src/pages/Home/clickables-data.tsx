@@ -22,6 +22,7 @@ export type Clickable = {
   };
   text: string;
   path: string;
+  isExternal?: boolean;
 };
 
 const clickables: Clickable[] = [
@@ -98,7 +99,8 @@ const clickables: Clickable[] = [
       full: 'Kirby Air Riders',
     },
     text: 'Track your best speedrun times across all courses.',
-    path: '/kirby-air-riders',
+    path: 'https://karrouter.net/',
+    isExternal: true,
   },
   { id: 'magic-the-gathering',
     icon: (

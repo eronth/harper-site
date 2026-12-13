@@ -75,6 +75,16 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                 );
               }
               
+              if (item.isExternal) {
+                return (
+                  <li key={item.id}>
+                    <a href={item.path} className="nav-item" onClick={onClose}>
+                      {item.icon} {item.title.sidebar || item.title.full}
+                    </a>
+                  </li>
+                );
+              }
+
               return (
                 <li key={item.id}>
                   <Link

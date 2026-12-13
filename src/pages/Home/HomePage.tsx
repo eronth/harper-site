@@ -47,6 +47,18 @@ export default function Home() {
                 );
               }
               
+              if (item.isExternal) {
+                return (
+                  <a key={item.id} href={item.path} className="feature-card">
+                    <h3>
+                      {item.icon}
+                      {item.title.full}
+                    </h3>
+                    <p>{item.text}</p>
+                  </a>
+                );
+              }
+
               return (
                 <Link key={item.id} to={item.path} className="feature-card">
                   <h3>
