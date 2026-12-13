@@ -1,0 +1,145 @@
+.paint-collection {
+  .paint-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+
+    p {
+      max-width: 660px;
+      margin: 0 auto;
+    }
+  }
+
+  .paint-search {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: 480px;
+    margin: 0 auto 1rem;
+    padding: 0 1rem;
+    border: 1px solid var(--border-light);
+    border-radius: 9999px;
+    background: var(--bg-card);
+    color: var(--text-muted);
+
+    &:focus-within {
+      border-color: var(--accent-blue);
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      min-height: 48px;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-primary);
+      /* 16px keeps iOS from zooming in on focus */
+      font-size: 1rem;
+    }
+  }
+
+  .paint-results-info {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .paint-range {
+    margin-bottom: 2rem;
+
+    h2 {
+      margin: 0 0 1rem;
+      color: var(--text-primary);
+      font-size: 1.4rem;
+    }
+  }
+
+  .paint-group {
+    --lid-color: var(--text-muted);
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    background: var(--bg-card);
+    box-shadow: var(--shadow-light);
+
+    &.lid-white { --lid-color: var(--lid-white); }
+    &.lid-black { --lid-color: var(--lid-black); }
+    &.lid-green { --lid-color: var(--lid-green); }
+    &.lid-red   { --lid-color: var(--lid-red); }
+
+    h3 {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 0 0 0.75rem;
+      color: var(--text-primary);
+      font-size: 1.1rem;
+    }
+
+    .lid-dot {
+      flex: none;
+      width: 1rem;
+      height: 1rem;
+      border-radius: 50%;
+      background: var(--lid-color);
+      border: 1px solid var(--text-muted);
+    }
+
+    .paint-group-count {
+      margin-left: auto;
+      padding: 0.1rem 0.6rem;
+      border-radius: 9999px;
+      background: var(--bg-button);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+  }
+
+  .paint-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .paint-item {
+    padding: 0.5rem 0.75rem;
+    border-left: 4px solid var(--lid-color);
+    border-radius: 6px;
+    background: var(--bg-button);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+  }
+
+  .no-paints {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-muted);
+
+    svg {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      opacity: 0.4;
+    }
+
+    h3 {
+      margin: 0 0 0.5rem;
+      color: var(--text-secondary);
+    }
+
+    p {
+      margin: 0;
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  .paint-collection .paint-group {
+    padding: 1.25rem 1.5rem;
+  }
+}

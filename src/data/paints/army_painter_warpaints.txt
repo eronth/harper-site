@@ -1,0 +1,72 @@
+# Standard (white lids)
+Chaotic Red
+Blood Chalice
+Pure Red
+Glowing Inferno
+Warped Yellow
+Ice Yellow
+Arid Earth
+Guardian Green
+Angel Green
+Emerald Forest
+Patagon Pine
+Ferocious Green
+Deep Azure
+Gorgon Hide
+Ice Storm
+Runic Cobalt
+Bright Sapphire
+Augur Blue
+Deep Blue
+Oak Brown
+Leather Brown
+Monster Brown
+Hemp Rope
+Necrotic Flash
+Alien Purple
+Skeleton Bone
+Matt Black
+Necromancer Cloak
+Hardened Carapace
+Field Grey
+Castle Grey
+Ash Grey
+Stone Golem
+Matt White
+Spaceship Exterior
+Drake Tooth
+Brainmatter Beige
+Tanned Flesh
+Barbarian Flesh
+Ruby Skin
+Opal Skin
+Pearl Skin
+Mubby Robes
+Corpse Pale
+
+
+
+# Metallic (black lids)
+True Copper
+Greedy Gold
+Bright Gold
+Gun Metal
+Plate Mail Metal
+Shining Silver
+
+
+# Technical (green lids)
+Gloss Varnish
+Data System Glow
+Dry Blood
+
+# Washes (red lids)
+Strong Tone
+Flesh Wash
+Mid Brown
+Soft Tone
+Light Tone
+Dark Red Tone
+Blue Tone
+Purple Tone
+

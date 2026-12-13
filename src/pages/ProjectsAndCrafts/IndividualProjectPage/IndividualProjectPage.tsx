@@ -32,7 +32,7 @@ export default function IndividualProjectPage() {
       <div className="individual-project-page">
         <button 
           className="back-button"
-          onClick={() => navigate('/projects')}
+          onClick={() => navigate('/hobby-bench/projects')}
         >
           <FontAwesomeIcon icon={faArrowLeft} />
           Back to Projects & Crafts
@@ -53,7 +53,7 @@ export default function IndividualProjectPage() {
         <div className="individual-project-page">
           <button 
             className="back-button"
-            onClick={() => navigate('/projects')}
+            onClick={() => navigate('/hobby-bench/projects')}
           >
             <FontAwesomeIcon icon={faArrowLeft} />
             Back to Projects & Crafts

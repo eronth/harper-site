@@ -6,6 +6,7 @@ import ProjectPageFilters from './ProjectPageFilters/ProjectPageFilters';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLightbulb } from '@fortawesome/free-solid-svg-icons';
 import SmallProjectCard from './SmallProjectCard/SmallProjectCard';
+import HobbyBenchBackLink from '../HobbyBench/HobbyBenchBackLink';
 // Types
 import type { Project, ProjectWorker, ProjectStatus, ProjectCategory } from '../../types/project-types';
 // Data
@@ -67,6 +68,7 @@ export default function ProjectsAndCrafts() {
 
   return (
     <Page>
+      <HobbyBenchBackLink />
       <div className="projects-header">
         <h1>Projects & Crafts</h1>
         <p>Our creative projects, repairs, and experiments - where curiosity meets craftsmanship!</p>

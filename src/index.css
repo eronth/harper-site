@@ -72,6 +72,12 @@
   --recommender-leslie-text: #fff;
   --recommender-both-bg:     var(--gradient-primary);
   --recommender-both-text:   #fff;
+
+  /* Paint pot lid colors (Hobby Bench paint collection) */
+  --lid-white: #f5f5f5;
+  --lid-black: #1a1a1a;
+  --lid-green: light-dark(#2e9a4f, #3fb865);
+  --lid-red:   light-dark(#c9302c, #e2504c);
 }
 
 /* Retro (1940s–60s) palette, switched on by the header's RetroToggle.

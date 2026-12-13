@@ -3,13 +3,12 @@ import {
   //faUmbrellaBeach,
   faUtensils,
   faCocktail,
-  //faPaintBrush,
+  faPaintBrush,
   faGift,
   faWrench,
   faHouseChimney,
   faBook,
-  faStar,
-  faX
+  faStar
 } from "@fortawesome/free-solid-svg-icons";
 import './clickable-data.css';
 
@@ -59,21 +58,13 @@ const clickables: Clickable[] = [
   //   text: 'Our adventures and fun experiences together',
   //   path: '/vacations'
   // },
-  // { id: 'projects',
-  //   icon: <FontAwesomeIcon icon={faPaintBrush} />,
-  //   title: {
-  //     full: 'Projects & Crafts',
-  //   },
-  //   text: 'Our creative endeavors and DIY projects',
-  //   path: '/projects'
-  // },
-  { id: 'placeholder',
-    icon: <FontAwesomeIcon icon={faX} />,
+  { id: 'hobby-bench',
+    icon: <FontAwesomeIcon icon={faPaintBrush} />,
     title: {
-      full: 'Placeholder Section',
+      full: 'Hobby Bench',
     },
-    text: 'I\'ll add another section here!',
-    path: '/placeholder'
+    text: 'Projects, crafts, and the miniature paint collection',
+    path: '/hobby-bench'
   },
   { id: 'wedding-registry',
     icon: <FontAwesomeIcon icon={faGift} />,

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Routes, Route, Navigate } from 'react-router-dom'
+import { Routes, Route, Navigate, useParams } from 'react-router-dom'
 import Header from './components/Header/Header'
 import Sidebar from './components/Sidebar/Sidebar'
 import { KitchenTimersProvider } from './components/KitchenTimers'
@@ -21,12 +21,19 @@ import OrnamentsPage from       './pages/SeasonalCheer/WinterCheer/Ornaments/Orn
 import PipeTreeForestPage from  './pages/SeasonalCheer/WinterCheer/PipeTreeForest/PipeTreeForestPage'
 
 import WeddingRegistry from './pages/WeddingRegistry/WeddingRegistryPage'
+import HobbyBench from './pages/HobbyBench/HobbyBench'
+import PaintCollection from './pages/HobbyBench/PaintCollection/PaintCollection'
 import ProjectsAndCrafts from './pages/ProjectsAndCrafts/ProjectsAndCrafts'
 import IndividualProjectPage from './pages/ProjectsAndCrafts/IndividualProjectPage/IndividualProjectPage'
 import MagicTheGathering from './pages/MagicTheGathering/MagicTheGatheringPage'
 import LittleWebTools from './pages/LittleWebTools/LittleWebTools'
 import BookCorner from './pages/BookCorner/BookCorner'
 import './App.css'
+
+function LegacyProjectRedirect() {
+  const { projectId } = useParams()
+  return <Navigate to={`/hobby-bench/projects/project/${projectId}`} replace />
+}
 
 function App() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
@@ -55,8 +62,14 @@ function App() {
             <Route path="/food-recipes/recipe/:recipeId" element={<IndividualFoodRecipePage />} />
             <Route path="/drink-recipes" element={<DrinkRecipes />} />
             <Route path="/drink-recipes/recipe/:recipeId" element={<IndividualDrinkRecipePage />} />
-            <Route path="/projects" element={<ProjectsAndCrafts />} />
-            <Route path="/projects/project/:projectId" element={<IndividualProjectPage />} />
+            <Route path="/hobby-bench">
+              <Route index element={<HobbyBench />} />
+              <Route path="projects" element={<ProjectsAndCrafts />} />
+              <Route path="projects/project/:projectId" element={<IndividualProjectPage />} />
+              <Route path="paints" element={<PaintCollection />} />
+            </Route>
+            <Route path="/projects" element={<Navigate to="/hobby-bench/projects" replace />} />
+            <Route path="/projects/project/:projectId" element={<LegacyProjectRedirect />} />
 
             <Route path="/seasonal-cheering">
               <Route index element={<SeasonalCheer />} />
