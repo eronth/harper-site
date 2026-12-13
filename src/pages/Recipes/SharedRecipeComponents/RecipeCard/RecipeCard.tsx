@@ -6,6 +6,8 @@ import confetti from "canvas-confetti";
 import type { Ingredient, Recipe, Steps } from "../recipe-types";
 import { withFoodBlogModeParam } from "../FoodBlogModeToggle/food-blog-mode";
 import { fractionize, ingredientAmountAndName } from "../recipe-format";
+import { findStepTimes, sentenceAround } from "../recipe-timers";
+import StepTimeButton from "./StepTimeButton";
 import './RecipeCard.css';
 
 // Import season icons
@@ -234,6 +236,33 @@ export default function RecipeCard({
     });
   }
 
+  // Scaled step text with its cook times ('simmer 5 minutes') turned into timer buttons
+  function stepTextWithTimers(text: string, stepId: string): React.ReactNode {
+    const scaled = scaleStepText(text);
+    const times = findStepTimes(scaled);
+    if (!times.length) {
+      return scaled;
+    }
+    const parts: React.ReactNode[] = [];
+    let cursor = 0;
+    for (const time of times) {
+      parts.push(scaled.slice(cursor, time.start));
+      parts.push(
+        <StepTimeButton key={time.start} text={time.text} timer={{
+          id: `${createSlug(recipe.title)}/${stepId}/${time.start}`,
+          title: recipe.title,
+          label: sentenceAround(scaled, time.start, time.end),
+          href: location.pathname + location.search,
+          durationMs: time.lowMs,
+          extraMs: time.highMs - time.lowMs,
+        }} />
+      );
+      cursor = time.end;
+    }
+    parts.push(scaled.slice(cursor));
+    return parts;
+  }
+
   const seasonsIcons = (<>
     <img alt={`${isSpringEnabled ? '' : 'not '}Spring`}
       src={isSpringEnabled ? springEnabledIcon : springDisabledIcon}
@@ -261,7 +290,7 @@ export default function RecipeCard({
                 onChange={e => handleStepCheck(getStepId(listIndex, 0, true), e.currentTarget)}
                 className="step-checkbox"
               />
-              <span className="step-text">{scaleStepText(steps.step0)}</span>
+              <span className="step-text">{stepTextWithTimers(steps.step0, getStepId(listIndex, 0, true))}</span>
             </label>
           </li>
         )}
@@ -276,7 +305,7 @@ export default function RecipeCard({
                   onChange={e => handleStepCheck(stepId, e.currentTarget)}
                   className="step-checkbox"
                 />
-                <span className="step-text">{scaleStepText(step)}</span>
+                <span className="step-text">{stepTextWithTimers(step, stepId)}</span>
               </label>
             </li>
           );

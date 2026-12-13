@@ -466,6 +466,46 @@
     --low-color:  var(--retro-avocado);
     --high-color: var(--retro-mustard);
   }
+
+  /* Step times read as part of the sentence, not as chunky retro buttons */
+  .step-time {
+    border-width: 1px;
+    border-style: dashed;
+    border-color: var(--retro-teal);
+    font: inherit;
+    letter-spacing: inherit;
+
+    @media (max-width: 768px) {
+      line-height: 1.2;
+    }
+
+    &.done {
+      border-style: solid;
+      border-color: var(--timer-done-text);
+    }
+  }
+}
+
+:root[data-style='retro'] .kitchen-timers {
+  ul {
+    border: 2px solid var(--retro-ink);
+    border-bottom: none;
+    box-shadow: none;
+  }
+
+  .kitchen-timer-title {
+    font-family: var(--font-retro-display);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .kitchen-timer-label {
+    font-family: var(--font-retro-body);
+  }
+
+  .kitchen-timer-controls button {
+    border: none;
+  }
 }
 
 :root[data-style='retro'] .recipe-filters {

@@ -136,6 +136,76 @@
   line-height: 1.4;
 }
 
+/* Cook times inside steps; tapping one starts a kitchen timer */
+.step-time {
+  display: inline;
+  margin: 0;
+  padding: 0.05em 0.4em;
+  border: 1px solid var(--accent-blue);
+  border-radius: 999px;
+  background: var(--timer-fill);
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-color 0.2s ease;
+
+  @media (max-width: 768px) {
+    padding-block: 0;
+    line-height: 1.2;
+  }
+
+  /* Inline buttons cannot use the global 44px touch target without expanding the line. */
+  @media (hover: none) and (pointer: coarse) {
+    min-width: 0;
+    min-height: 0;
+  }
+
+  &:hover {
+    background: var(--bg-button-hover);
+  }
+
+  .step-time-icon {
+    margin-right: 0.3em;
+    font-size: 0.85em;
+    color: var(--accent-blue);
+  }
+
+  .step-time-countdown {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.25em;
+    margin-left: 0.4em;
+    padding-left: 0.4em;
+    border-left: 1px solid var(--border-accent-strong);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .step-time-status {
+    align-self: center;
+  }
+
+  &.running .step-time-status {
+    visibility: hidden;
+  }
+
+  &.paused .step-time-countdown {
+    opacity: 0.65;
+  }
+
+  &.done {
+    border-color: var(--timer-done-text);
+    background: var(--timer-done-bg);
+
+    .step-time-countdown {
+      color: var(--timer-done-text);
+    }
+  }
+}
+
 /* Completed item styling */
 .ingredients-list li.completed .ingredient-text,
 .steps-list li.completed .step-text {
