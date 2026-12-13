@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import Header from './components/Header/Header'
 import Sidebar from './components/Sidebar/Sidebar'
 import { KitchenTimersProvider } from './components/KitchenTimers'
@@ -72,6 +72,7 @@ function App() {
               </Route>
             </Route>
 
+            <Route path="/wedding" element={<Navigate to="/wedding-registry" replace />} />
             <Route path="/wedding-registry" element={<WeddingRegistry />} />
             <Route path="/magic-the-gathering" element={<MagicTheGathering />} />
             <Route path="/book-corner" element={<BookCorner />} />
