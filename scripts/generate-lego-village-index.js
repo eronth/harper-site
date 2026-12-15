@@ -1,124 +1,65 @@
 #!/usr/bin/env node
 
 /**
- * Auto-generate index.ts files for Lego Village building photo folders
- * This script scans each building folder in src/assets/lego-village/village photos/
- * and generates an index.ts file with all image imports and exports.
+ * Generates an index.ts for every photo folder under src/assets/lego-village
+ * (any folder with images and no subfolders), exporting its images as an array.
+ *
+ * Folders that already have an index.ts are skipped unless --force is passed.
+ *
+ *   npm run generate-lego-village-index [-- --force]
  */
 
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-const VILLAGE_PHOTOS_DIR = path.join(__dirname, '../src/assets/lego-village/village photos');
-
-// Supported image extensions
+const ROOT = path.join(import.meta.dirname, '../src/assets/lego-village');
 const IMAGE_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp', '.gif'];
+const force = process.argv.includes('--force');
 
-// Convert folder name to valid variable name
-function folderNameToVariableName(folderName) {
-  return folderName
-    .split(/[\s-]+/) // Split on spaces and hyphens
-    .map((word, index) => {
-      // Capitalize first letter of each word except the first
-      if (index === 0) {
-        return word.toLowerCase();
-      }
-      return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
-    })
+// "elf toy workshop" -> "elfToyWorkshopImages"
+const toVariableName = (name) =>
+  name
+    .split(/[\s-]+/)
+    .map((w, i) => (i ? w[0].toUpperCase() : w[0].toLowerCase()) + w.slice(1).toLowerCase())
     .join('') + 'Images';
-}
 
-// Get all image files in a directory
-function getImageFiles(dirPath) {
-  try {
-    return fs.readdirSync(dirPath)
-      .filter(file => {
-        const ext = path.extname(file).toLowerCase();
-        return IMAGE_EXTENSIONS.includes(ext);
-      })
-      .sort(); // Sort for consistent output
-  } catch (error) {
-    console.warn(`⚠️  Could not read directory: ${dirPath}`);
-    return [];
-  }
-}
+function processFolder(dir) {
+  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  const subfolders = entries.filter((e) => e.isDirectory());
 
-// Generate index.ts for a single building folder
-function generateBuildingIndex(buildingPath, buildingName) {
-  const imageFiles = getImageFiles(buildingPath);
-  
-  if (imageFiles.length === 0) {
-    console.log(`ℹ️  No images in "${buildingName}" - skipping`);
+  if (subfolders.length) {
+    subfolders.forEach((e) => processFolder(path.join(dir, e.name)));
     return;
   }
 
-  const variableName = folderNameToVariableName(buildingName);
+  const name = path.basename(dir);
+  const images = entries
+    .filter((e) => e.isFile() && IMAGE_EXTENSIONS.includes(path.extname(e.name).toLowerCase()))
+    .map((e) => e.name)
+    .sort();
+  const indexPath = path.join(dir, 'index.ts');
 
-  // Generate imports
-  const imports = imageFiles.map((filename, index) => {
-    return `import img${index + 1} from './${filename}';`;
-  }).join('\n');
-
-  // Generate array of image references
-  const imageRefs = imageFiles.map((_, index) => {
-    return `  img${index + 1},`;
-  }).join('\n');
-
-  // Generate file content
-  const fileContent = `// ${buildingName.charAt(0).toUpperCase() + buildingName.slice(1)} images
-${imports}
-
-export const ${variableName} = [
-${imageRefs}
-];
-
-export default ${variableName};
-`;
-
-  // Write the index.ts file
-  const indexPath = path.join(buildingPath, 'index.ts');
-  fs.writeFileSync(indexPath, fileContent);
-  console.log(`✅ Generated index.ts for "${buildingName}" (${imageFiles.length} images)`);
-}
-
-// Main function to process all building folders
-function generateAllIndexes() {
-  try {
-    // Check if village photos directory exists
-    if (!fs.existsSync(VILLAGE_PHOTOS_DIR)) {
-      console.error(`❌ Directory not found: ${VILLAGE_PHOTOS_DIR}`);
-      process.exit(1);
-    }
-
-    // Read all subdirectories (building folders)
-    const buildingFolders = fs.readdirSync(VILLAGE_PHOTOS_DIR)
-      .filter(item => {
-        const itemPath = path.join(VILLAGE_PHOTOS_DIR, item);
-        return fs.statSync(itemPath).isDirectory();
-      })
-      .sort();
-
-    console.log(`\n🏠 Found ${buildingFolders.length} building folders`);
-    console.log('━'.repeat(50));
-
-    // Generate index.ts for each building
-    buildingFolders.forEach(buildingName => {
-      const buildingPath = path.join(VILLAGE_PHOTOS_DIR, buildingName);
-      generateBuildingIndex(buildingPath, buildingName);
-    });
-
-    console.log('━'.repeat(50));
-    console.log('✨ All index.ts files generated successfully!\n');
-    
-  } catch (error) {
-    console.error('❌ Error generating index files:', error);
-    process.exit(1);
+  if (!images.length) return;
+  if (!force && fs.existsSync(indexPath)) {
+    console.log(`⏭️  ${path.relative(ROOT, dir)} (has index.ts)`);
+    return;
   }
+
+  const varName = toVariableName(name);
+  const content = [
+    `// ${name[0].toUpperCase() + name.slice(1)} images`,
+    ...images.map((file, i) => `import img${i + 1} from './${file}';`),
+    '',
+    `export const ${varName} = [`,
+    ...images.map((_, i) => `  img${i + 1},`),
+    '];',
+    '',
+    `export default ${varName};`,
+    '',
+  ].join('\n');
+
+  fs.writeFileSync(indexPath, content);
+  console.log(`✅ ${path.relative(ROOT, dir)} (${images.length} images)`);
 }
 
-// Run the script
-generateAllIndexes();
+processFolder(ROOT);

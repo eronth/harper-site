@@ -1,7 +1,10 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import Page from '../../../Page';
-import { getBuildingById } from './village-data';
+// components
+import Page from '../../../../Page';
+// data
+import { getBuildingById } from '.././village-data';
+// css
 import './BuildingAlbumPage.css';
 
 const BuildingAlbumPage: React.FC = () => {

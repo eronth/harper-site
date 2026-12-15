@@ -34,21 +34,24 @@ export interface Town {
 }
 
 // Town definitions
+const holidayVillageId = 'holiday-village';
+const festiveCityId = 'festive-city';
+const northPoleId = 'north-pole';
 export const towns: Town[] = [
   {
-    id: 'holiday-village',
+    id: holidayVillageId,
     name: 'Holiday Village',
     description: 'The main collection of festive buildings that started it all.',
     featured: true, // Gets double-wide display
   },
   {
-    id: 'festive-city',
+    id: festiveCityId,
     name: 'Festive City',
     description: 'The bustling city adjacent to the village.',
     featured: false,
   },
   {
-    id: 'north-pole',
+    id: northPoleId,
     name: 'North Pole',
     description: 'Santa\'s workshop and the magical North Pole town.',
     featured: false,
@@ -56,10 +59,10 @@ export const towns: Town[] = [
 ];
 
 // Building definitions
-export const buildings: Building[] = [
+const holidayVillageBuildings: Building[] = [
   {
     id: 'gingerbread-home',
-    townId: 'holiday-village',
+    townId: holidayVillageId,
     name: 'Gingerbread Home',
     description: 'A cozy gingerbread house with sweet details and festive decorations.',
     thumbnail: gingerbreadHomeImages[0],
@@ -72,7 +75,7 @@ export const buildings: Building[] = [
   },
   {
     id: 'train-station',
-    townId: 'holiday-village',
+    townId: holidayVillageId,
     name: 'Train Station',
     description: 'The holiday village train station where travelers arrive for the season.',
     thumbnail: trainStationImages[0],
@@ -85,7 +88,7 @@ export const buildings: Building[] = [
   },
   {
     id: 'mini-bakery',
-    townId: 'holiday-village',
+    townId: holidayVillageId,
     name: 'Mini Bakery',
     description: 'A charming little bakery serving fresh holiday treats.',
     thumbnail: miniBakeryImages[0],
@@ -98,7 +101,7 @@ export const buildings: Building[] = [
   },
   {
     id: 'great-tree',
-    townId: 'holiday-village',
+    townId: holidayVillageId,
     name: 'Great Tree',
     description: 'The magnificent centerpiece tree of the holiday village.',
     thumbnail: greatTreeImages[0],
@@ -111,7 +114,7 @@ export const buildings: Building[] = [
   },
   {
     id: 'ice-pond',
-    townId: 'holiday-village',
+    townId: holidayVillageId,
     name: 'Ice Pond',
     description: 'A frozen pond where villagers enjoy ice skating.',
     thumbnail: icePondImages[0],
@@ -124,7 +127,7 @@ export const buildings: Building[] = [
   },
   {
     id: 'firehouse',
-    townId: 'holiday-village',
+    townId: holidayVillageId,
     name: 'Firehouse',
     description: 'The holiday village fire station, always ready to help.',
     thumbnail: firehouseImages[0],
@@ -137,7 +140,7 @@ export const buildings: Building[] = [
   },
   {
     id: 'toyshop',
-    townId: 'holiday-village',
+    townId: holidayVillageId,
     name: 'Toyshop',
     description: 'A magical toyshop filled with holiday wonders.',
     thumbnail: toyshopImages[0],
@@ -150,7 +153,7 @@ export const buildings: Building[] = [
   },
   {
     id: 'estate-house',
-    townId: 'holiday-village',
+    townId: holidayVillageId,
     name: 'Estate House',
     description: 'An elegant estate showcasing grand holiday decorations.',
     thumbnail: estateHouseImages[0],
@@ -163,7 +166,7 @@ export const buildings: Building[] = [
   },
   {
     id: 'streetfood-stand',
-    townId: 'holiday-village',
+    townId: holidayVillageId,
     name: 'Streetfood Stand',
     description: 'A cozy street vendor serving warm holiday treats.',
     thumbnail: streetfoodStandImages[0],
@@ -176,11 +179,29 @@ export const buildings: Building[] = [
   },
 ];
 
-// Manually curated newest additions (you can update this list)
-export const newestAdditions: string[] = [
+const festiveCityBuildings: Building[] = [];
+
+const northPoleBuildings: Building[] = [];
+
+export const buildings: Building[] = [
+  ...holidayVillageBuildings,
+  ...festiveCityBuildings,
+  ...northPoleBuildings,
+];
+
+// Manually curated newest buildings
+const newestAdditions: string[] = [
   'gingerbread-home',
   'train-station',
   'mini-bakery',
+];
+
+// Manually curated featured buildings
+export const featuredBuildings: string[] = [
+  'firehouse',
+  'toyshop',
+  'estate-house',
+  'streetfood-stand',
 ];
 
 // Helper functions
@@ -194,6 +215,12 @@ export function getBuildingsByTown(townId: string): Building[] {
 
 export function getNewestBuildings(): Building[] {
   return newestAdditions
+    .map(id => getBuildingById(id))
+    .filter((b): b is Building => b !== undefined);
+}
+
+export function getFeaturedBuildings(): Building[] {
+  return featuredBuildings
     .map(id => getBuildingById(id))
     .filter((b): b is Building => b !== undefined);
 }

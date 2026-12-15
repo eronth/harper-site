@@ -16,7 +16,7 @@ import SummerCheer from         './pages/SeasonalCheer/SummerCheer/SummerCheerPa
 import AutumnCheer from         './pages/SeasonalCheer/AutumnCheer/AutumnCheerPage'
 import WinterCheer from         './pages/SeasonalCheer/WinterCheer/WinterCheerPage'
 import HolidayVillagePage from  './pages/SeasonalCheer/WinterCheer/HolidayVillage/HolidayVillagePage'
-import BuildingAlbumPage from   './pages/SeasonalCheer/WinterCheer/HolidayVillage/BuildingAlbumPage'
+import BuildingAlbumPage from   './pages/SeasonalCheer/WinterCheer/HolidayVillage/BuildingAlbumPage/BuildingAlbumPage'
 import OrnamentsPage from       './pages/SeasonalCheer/WinterCheer/Ornaments/OrnamentsPage'
 import PipeTreeForestPage from  './pages/SeasonalCheer/WinterCheer/PipeTreeForest/PipeTreeForestPage'
 
