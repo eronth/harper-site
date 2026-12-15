@@ -1,7 +1,7 @@
 import React from 'react';
-import type { Building } from './village-data';
+import type { Building } from '../village-data';
 
-interface TownBuildingCardProps {
+type TownBuildingCardProps = {
   building: Building;
   onBuildingClick: (buildingId: string) => void;
   variant?: 'default' | 'newest';

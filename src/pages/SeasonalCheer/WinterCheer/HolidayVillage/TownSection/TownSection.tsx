@@ -1,14 +1,15 @@
 import React from 'react';
-import type { Town, Building } from './village-data';
-import TownBuildingCard from './TownBuildingCard';
+import type { Town, Building } from '../village-data';
+import TownBuildingCard from '../TownBuildingCard/TownBuildingCard';
 
-interface TownSectionProps {
+type TownSectionProps = {
   town: Town;
   buildings: Building[];
   onBuildingClick: (buildingId: string) => void;
+  narrow: boolean;
 }
 
-const TownSection: React.FC<TownSectionProps> = ({ town, buildings, onBuildingClick }) => {
+const TownSection: React.FC<TownSectionProps> = ({ town, buildings, onBuildingClick, narrow }) => {
   const hasBuildings = buildings.filter(b => b.images.length > 0).length > 0;
   const sectionClassName = `town-section ${town.featured ? 'featured' : ''}`;
 
@@ -20,7 +21,7 @@ const TownSection: React.FC<TownSectionProps> = ({ town, buildings, onBuildingCl
       </div>
       
       {hasBuildings ? (
-        <div className="buildings-grid">
+        <div className={`buildings-grid ${narrow ? 'two-wide' : ''}`}>
           {buildings.map((building) => (
             <TownBuildingCard
               key={building.id}

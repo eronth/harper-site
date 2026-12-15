@@ -8,6 +8,9 @@ import firehouseImages from '../../../../assets/lego-village/village photos/fire
 import toyshopImages from '../../../../assets/lego-village/village photos/toyshop';
 import estateHouseImages from '../../../../assets/lego-village/village photos/estate house';
 import streetfoodStandImages from '../../../../assets/lego-village/village photos/streetfood stand';
+import { elfLodgingImages } from '../../../../assets/lego-village/north pole photos/elf lodging';
+import { northPolePostSortingImages } from '../../../../assets/lego-village/north pole photos/north pole post sorting';
+import { elfToyWorkshopImages } from '../../../../assets/lego-village/north pole photos/elf toy workshop';
 
 export interface VillageImage {
   src: string;
@@ -61,8 +64,7 @@ export const towns: Town[] = [
 // Building definitions
 const holidayVillageBuildings: Building[] = [
   {
-    id: 'gingerbread-home',
-    townId: holidayVillageId,
+    id: 'gingerbread-home', townId: holidayVillageId,
     name: 'Gingerbread Home',
     description: 'A cozy gingerbread house with sweet details and festive decorations.',
     thumbnail: gingerbreadHomeImages[0],
@@ -74,8 +76,7 @@ const holidayVillageBuildings: Building[] = [
     isFeatured: false,
   },
   {
-    id: 'train-station',
-    townId: holidayVillageId,
+    id: 'train-station', townId: holidayVillageId,
     name: 'Train Station',
     description: 'The holiday village train station where travelers arrive for the season.',
     thumbnail: trainStationImages[0],
@@ -87,8 +88,7 @@ const holidayVillageBuildings: Building[] = [
     isFeatured: false,
   },
   {
-    id: 'mini-bakery',
-    townId: holidayVillageId,
+    id: 'mini-bakery', townId: holidayVillageId,
     name: 'Mini Bakery',
     description: 'A charming little bakery serving fresh holiday treats.',
     thumbnail: miniBakeryImages[0],
@@ -100,8 +100,7 @@ const holidayVillageBuildings: Building[] = [
     isFeatured: false,
   },
   {
-    id: 'great-tree',
-    townId: holidayVillageId,
+    id: 'great-tree', townId: holidayVillageId,
     name: 'Great Tree',
     description: 'The magnificent centerpiece tree of the holiday village.',
     thumbnail: greatTreeImages[0],
@@ -113,8 +112,7 @@ const holidayVillageBuildings: Building[] = [
     isFeatured: false,
   },
   {
-    id: 'ice-pond',
-    townId: holidayVillageId,
+    id: 'ice-pond', townId: holidayVillageId,
     name: 'Ice Pond',
     description: 'A frozen pond where villagers enjoy ice skating.',
     thumbnail: icePondImages[0],
@@ -126,8 +124,7 @@ const holidayVillageBuildings: Building[] = [
     isFeatured: false,
   },
   {
-    id: 'firehouse',
-    townId: holidayVillageId,
+    id: 'firehouse', townId: holidayVillageId,
     name: 'Firehouse',
     description: 'The holiday village fire station, always ready to help.',
     thumbnail: firehouseImages[0],
@@ -139,8 +136,7 @@ const holidayVillageBuildings: Building[] = [
     isFeatured: false,
   },
   {
-    id: 'toyshop',
-    townId: holidayVillageId,
+    id: 'toyshop', townId: holidayVillageId,
     name: 'Toyshop',
     description: 'A magical toyshop filled with holiday wonders.',
     thumbnail: toyshopImages[0],
@@ -152,8 +148,7 @@ const holidayVillageBuildings: Building[] = [
     isFeatured: false,
   },
   {
-    id: 'estate-house',
-    townId: holidayVillageId,
+    id: 'estate-house', townId: holidayVillageId,
     name: 'Estate House',
     description: 'An elegant estate showcasing grand holiday decorations.',
     thumbnail: estateHouseImages[0],
@@ -165,14 +160,12 @@ const holidayVillageBuildings: Building[] = [
     isFeatured: false,
   },
   {
-    id: 'streetfood-stand',
-    townId: holidayVillageId,
+    id: 'streetfood-stand', townId: holidayVillageId,
     name: 'Streetfood Stand',
     description: 'A cozy street vendor serving warm holiday treats.',
     thumbnail: streetfoodStandImages[0],
     images: streetfoodStandImages.map((src, index) => ({
-      src,
-      alt: `Streetfood Stand - Photo ${index + 1}`,
+      src, alt: `Streetfood Stand - Photo ${index + 1}`,
       caption: '', // You can add captions later
     })),
     isFeatured: false,
@@ -181,7 +174,44 @@ const holidayVillageBuildings: Building[] = [
 
 const festiveCityBuildings: Building[] = [];
 
-const northPoleBuildings: Building[] = [];
+const northPoleBuildings: Building[] = [
+  {
+    id: 'north-pole-post-sorting', townId: northPoleId,
+    name: 'North Pole Post Sorting',
+    description: 'The North Pole post office, sorting all the mail for Santa to read!',
+    thumbnail: northPolePostSortingImages[0],
+    images: northPolePostSortingImages.map((src, index) => ({
+      src,
+      alt: `North Pole Post Sorting - Photo ${index + 1}`,
+      caption: '', // You can add captions later
+    })),
+    isFeatured: false
+  },
+  {
+    id: 'elf-lodging', townId: northPoleId,
+    name: 'Elf Lodging',
+    description: 'Cozy lodging for the hardworking elves of the North Pole.',
+    thumbnail: elfLodgingImages[0],
+    images: elfLodgingImages.map((src, index) => ({
+      src,
+      alt: `Elf Lodging - Photo ${index + 1}`,
+      caption: '', // You can add captions later
+    })),
+    isFeatured: false,
+  },
+  {
+    id: 'elf-toy-workshop', townId: northPoleId,
+    name: 'Elf Toy Workshop',
+    description: 'Where the elves craft magical toys for the holiday season.',
+    thumbnail: elfToyWorkshopImages[0],
+    images: elfToyWorkshopImages.map((src, index) => ({
+      src,
+      alt: `Elf Toy Workshop - Photo ${index + 1}`,
+      caption: '', // You can add captions later
+    })),
+    isFeatured: false
+  }
+]
 
 export const buildings: Building[] = [
   ...holidayVillageBuildings,

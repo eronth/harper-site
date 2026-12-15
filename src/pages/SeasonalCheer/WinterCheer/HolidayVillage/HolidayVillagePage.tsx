@@ -3,8 +3,8 @@ import { useNavigate, Link } from 'react-router-dom';
 import Page from '../../../Page';
 import { towns, getNewestBuildings, getBuildingsByTown } from './village-data';
 import { titleNight } from '../../../../assets/lego-village';
-import TownBuildingCard from './TownBuildingCard';
-import TownSection from './TownSection';
+import TownBuildingCard from './TownBuildingCard/TownBuildingCard';
+import TownSection from './TownSection/TownSection';
 import './HolidayVillagePage.css';
 
 const HolidayVillagePage: React.FC = () => {
@@ -68,7 +68,7 @@ const HolidayVillagePage: React.FC = () => {
           {/* Non-Featured Towns (Side by Side) */}
           <div className="side-by-side-towns">
             {towns.filter(t => !t.featured).map((town) => (
-              <TownSection
+              <TownSection narrow
                 key={town.id}
                 town={town}
                 buildings={getBuildingsByTown(town.id)}
