@@ -14,7 +14,7 @@ export default function PaintCollection() {
       sum + range.groups.reduce((groupSum, group) => groupSum + group.paints.length, 0), 0),
   []);
 
-  // Every search term must match either the paint's name or its group (so "wash" lists the washes)
+  // Every search term must match the paint's name (old or new) or its group (so "wash" lists the washes)
   const visibleRanges = useMemo(() => {
     const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
 
@@ -25,7 +25,7 @@ export default function PaintCollection() {
           .map(group => ({
             ...group,
             paints: group.paints.filter(paint => {
-              const haystack = `${paint} ${group.name} ${range.brand} ${range.line}`.toLowerCase();
+              const haystack = `${paint.name} ${paint.newName ?? ''} ${group.name} ${range.brand} ${range.line}`.toLowerCase();
               return terms.every(term => haystack.includes(term));
             }),
           }))
@@ -78,7 +78,10 @@ export default function PaintCollection() {
                 </h3>
                 <ul className="paint-list">
                   {group.paints.map(paint => (
-                    <li key={paint} className="paint-item">{paint}</li>
+                    <li key={paint.name} className="paint-item">
+                      {paint.name}
+                      {paint.newName && <span className="paint-new-name">Fanatic: {paint.newName}</span>}
+                    </li>
                   ))}
                 </ul>
               </article>

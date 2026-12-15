@@ -41,9 +41,16 @@ Barbarian Flesh
 Ruby Skin
 Opal Skin
 Pearl Skin
-Mubby Robes
+Mummy Robes
 Corpse Pale
-
+Resplendent Red
+Legendary Red
+Wyvern Fury
+Obsidian Skin
+Terrestial Titan
+Amulet Aqua
+Marine Mist
+Mossy Green
 
 
 # Metallic (black lids)

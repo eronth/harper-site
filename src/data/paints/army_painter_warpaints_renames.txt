@@ -1,0 +1,83 @@
+# Old Warpaints name = new Warpaints Fanatic name
+# Only for bottles that were renamed. Old names must match army_painter_warpaints.txt (case doesn't matter).
+# Source: Army Painter's Warpaints Fanatic conversion chart v1.0 (closest matches, not always exact):
+# https://cdn.shopify.com/s/files/1/0636/1232/1970/files/A3_Fanatic_Colour_Conversion_Chart_WEB.pdf
+
+# Standard
+Spaceship Exterior = Brigade Grey
+Ice Storm = Frost Blue
+Gorgon Hide = Augur Blue
+Voidshield Blue = Aegis Aqua
+Toxic Mist = Marine Mist
+Kraken Skin = Ferocious Green
+Fog Grey = Runic Cobalt
+Electric Blue = Arctic Gem
+Poisonous Cloud = Vivid Volt
+Scaly Hide = Forest Faun
+Drake Tooth = Worn Stone
+Troglodyte Blue = Phalanx Blue
+Elemental Bolt = Talisman Teal
+Goblin Green = Eternal Hunt
+Witch Brew = Olive Drab
+Stone Golem = Great Hall Grey
+Griffon Blue = Stratos Blue
+Viking Blue = Royal Blue
+Royal Cloak = Turquoise Siren
+Wizards Orb = Pharaoh Guard
+Jungle Green = Rainforest
+Commando Green = Camouflage Green
+Necromancer Cloak = Deep Grey
+Combat Fatigues = Grey Castle
+Dark Sky = Triumphant Navy
+Deep Blue = Imperial Navy
+Obsidian Pigment Toner = Scarab Green
+Snake Scales = Emerald Forest
+Elf Green = Woodland Camo
+Kobold Skin = Urban Buff
+Troll Claws = Barren Dune
+Arid Earth = Ice Yellow
+Phoenix Flames = Inner Light
+Orc Blood = Kraken Lavender
+Mutant Hue = Wilted Rose
+Hemp Rope = Burnt Turf
+Moon Dust = Space Dust
+Tanned Flesh = Ruddy Umber
+Oozing Purple = Violet Coven
+Monster Brown = Paratrooper Tan
+Basilisk Brown = Wasteland Clay
+Babe Blonde = Warped Yellow
+Toxic Boils = Forbidden Fruit
+Werewolf Fur = Bootstrap Brown
+Sulfide Ochre = Prairie Ochre
+Banshee Brown = Tomb King Tan
+Fire Lizard = Fiendish Yellow
+Mythical Orange = Burning Ore
+Mars Red = Angelic Red
+Dirt Spatter = Tree Ancient
+Vampire Red = Wyvern Fury
+Wasteland Soil = Moldy Wine
+Hardened Carapace = Brigandine Brown
+Venom Wyrm = Tundra Taupe
+Abomination Gore = Resplendent Red
+Crusted Sore = Basilisk Red
+Warlock Purple = Wicked Pink
+Grimoire Purple = Mulled Berry
+
+# Skins
+Mummy Robes = Pearl Skin
+Centaur Skin = Leopard Stone Skin
+Corpse Pale = Dorado Skin
+Dorado Skin = Jasper Skin
+Scar Tissue = Moonstone Skin
+Chaotic Red = Carnelian Skin
+Onyx Skin = Obsidian Skin
+
+# Metallics
+Gemstone = Gemstone Red
+Glitter Green = Glittering Green
+
+# Washes
+Strong Skin Wash = Strong Skin Shade
+Mid Brown = Sepia Tone
+Dark Skin Wash = Dark Skin Shade
+Military Shader = Military Shade
