@@ -11,6 +11,7 @@ import joe       from '../../../../assets/gaybirds/Jo-e.jpg';
 import jodie     from '../../../../assets/gaybirds/Jodie.jpg';
 import peter     from '../../../../assets/gaybirds/Peter.jpg';
 import simon     from '../../../../assets/gaybirds/Simon.jpg';
+import kevin     from '../../../../assets/gaybirds/Kevin.jpg';
 import nameless1 from '../../../../assets/gaybirds/1.webp';
 import nameless2 from '../../../../assets/gaybirds/2.webp';
 import nameless3 from '../../../../assets/gaybirds/3.webp';
@@ -26,6 +27,7 @@ const gaybirdImages = [
   { src: jodie, alt: 'Jodie' },
   { src: peter, alt: 'Peter' },
   { src: simon, alt: 'Simon' },
+  { src: kevin, alt: 'Kevin' },
   { src: nameless1, alt: 'Nameless Bird 1' },
   { src: nameless2, alt: 'Nameless Bird 2' },
   { src: nameless3, alt: 'Nameless Bird 3' },

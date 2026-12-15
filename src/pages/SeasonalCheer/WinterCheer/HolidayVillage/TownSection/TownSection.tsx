@@ -1,12 +1,13 @@
 import React from 'react';
 import type { Town, Building } from '../village-data';
 import TownBuildingCard from '../TownBuildingCard/TownBuildingCard';
+import './TownSection.css';
 
 type TownSectionProps = {
   town: Town;
   buildings: Building[];
   onBuildingClick: (buildingId: string) => void;
-  narrow: boolean;
+  narrow?: boolean;
 }
 
 const TownSection: React.FC<TownSectionProps> = ({ town, buildings, onBuildingClick, narrow }) => {
@@ -21,7 +22,7 @@ const TownSection: React.FC<TownSectionProps> = ({ town, buildings, onBuildingCl
       </div>
       
       {hasBuildings ? (
-        <div className={`buildings-grid ${narrow ? 'two-wide' : ''}`}>
+        <div className={`buildings-grid ${narrow ? 'narrow' : ''}`}>
           {buildings.map((building) => (
             <TownBuildingCard
               key={building.id}
