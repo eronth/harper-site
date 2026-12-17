@@ -5,6 +5,7 @@ import './WinterCheerPage.css';
 
 import titleBird from '../../../assets/gaybirds/title.webp';
 import { titleDay } from '../../../assets/lego-village';
+import { forestPhoto } from '../../../assets/wondrous-forest';
 
 interface CheerSection {
   id: string;
@@ -35,7 +36,7 @@ const cheerSections: CheerSection[] = [
     title: 'Wondrous Pipe Tree Forest',
     description: 'A whimsical forest of handcrafted pipe cleaner trees bringing festive joy.',
     route: '/pipe-tree-forest',
-    imageUrl: undefined,
+    imageUrl: forestPhoto,
   },
 ];
 

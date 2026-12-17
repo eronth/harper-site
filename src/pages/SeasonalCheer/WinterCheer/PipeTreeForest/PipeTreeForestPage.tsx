@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import Page from '../../../Page';
 import './PipeTreeForestPage.css';
+import { forestPhoto } from '../../../../assets/wondrous-forest';
 
 const PipeTreeForestPage: React.FC = () => {
 
@@ -21,10 +22,11 @@ const PipeTreeForestPage: React.FC = () => {
         </header>
 
         <div className="pipe-tree-forest-content">
-          {/* Image gallery will go here */}
-          <div className="image-gallery-placeholder">
-            <p>📸 Images and details coming soon!</p>
-          </div>
+          <img
+            src={forestPhoto}
+            alt="The Wondrous Pipe Tree Forest"
+            className="pipe-tree-forest-photo"
+          />
         </div>
       </div>
     </Page>

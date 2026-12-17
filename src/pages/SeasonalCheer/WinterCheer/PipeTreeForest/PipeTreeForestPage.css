@@ -46,19 +46,14 @@
   margin-top: 2rem;
 }
 
-.image-gallery-placeholder {
-  min-height: 400px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-bg-secondary);
-  border: 2px dashed var(--color-border);
+.pipe-tree-forest-photo {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  max-height: 80vh;
+  margin: 0 auto;
   border-radius: 12px;
-
-  & p {
-    color: var(--color-text-secondary);
-    font-size: 1.5rem;
-  }
+  border: 1px solid var(--color-border);
 }
 
 @media (max-width: 767px) {
@@ -78,14 +73,6 @@
 
     & p {
       font-size: 1rem;
-    }
-  }
-
-  .image-gallery-placeholder {
-    min-height: 300px;
-
-    & p {
-      font-size: 1.2rem;
     }
   }
 }
