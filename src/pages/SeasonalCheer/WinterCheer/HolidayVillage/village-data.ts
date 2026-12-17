@@ -11,6 +11,8 @@ import streetfoodStandImages from '../../../../assets/lego-village/village photo
 import { elfLodgingImages } from '../../../../assets/lego-village/north pole photos/elf lodging';
 import { northPolePostSortingImages } from '../../../../assets/lego-village/north pole photos/north pole post sorting';
 import { elfToyWorkshopImages } from '../../../../assets/lego-village/north pole photos/elf toy workshop';
+import { northPoleImages } from '../../../../assets/lego-village/north pole photos/north pole';
+import northPoleHeader from '../../../../assets/lego-village/north pole photos/PXL_20261216_093713092_preview.jpeg';
 
 export interface VillageImage {
   src: string;
@@ -34,6 +36,7 @@ export interface Town {
   name: string;
   description: string;
   featured?: boolean; // For double-wide layout
+  headerImage?: string; // Non-clickable double-wide photo shown above the buildings
 }
 
 // Town definitions
@@ -58,6 +61,7 @@ export const towns: Town[] = [
     name: 'North Pole',
     description: 'Santa\'s workshop and the magical North Pole town.',
     featured: false,
+    headerImage: northPoleHeader,
   },
 ];
 
@@ -175,6 +179,18 @@ const holidayVillageBuildings: Building[] = [
 const festiveCityBuildings: Building[] = [];
 
 const northPoleBuildings: Building[] = [
+  {
+    id: 'the-north-pole', townId: northPoleId,
+    name: 'THE North Pole!',
+    description: 'The one and only pole at the very top of the world.',
+    thumbnail: northPoleImages[0],
+    images: northPoleImages.map((src, index) => ({
+      src,
+      alt: `THE North Pole - Photo ${index + 1}`,
+      caption: '', // You can add captions later
+    })),
+    isFeatured: false,
+  },
   {
     id: 'north-pole-post-sorting', townId: northPoleId,
     name: 'North Pole Post Sorting',

@@ -178,6 +178,8 @@
       border-radius: 12px;
       overflow: hidden;
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
 
       &:hover {
@@ -196,6 +198,7 @@
 
       & .building-card-image {
         width: 100%;
+        flex-shrink: 0;
         height: 220px;
         background-size: cover;
         background-position: center;
@@ -224,6 +227,9 @@
 
       & .building-card-content {
         padding: 1.25rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
 
         & h3 {
           margin: 0 0 0.5rem 0;
@@ -245,9 +251,10 @@
         }
 
         & .photo-count {
-          color: var(--color-primary);
+          color: color-mix(in srgb, var(--color-primary) 65%, transparent);
           font-weight: 500;
-          margin-top: 0.5rem;
+          margin-top: auto;
+          padding-top: 0.5rem;
         }
       }
     }

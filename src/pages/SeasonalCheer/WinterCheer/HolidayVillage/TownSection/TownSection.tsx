@@ -23,6 +23,13 @@ const TownSection: React.FC<TownSectionProps> = ({ town, buildings, onBuildingCl
       
       {hasBuildings ? (
         <div className={`buildings-grid ${narrow ? 'narrow' : ''}`}>
+          {town.headerImage && (
+            <img
+              className="town-header-image"
+              src={town.headerImage}
+              alt={`${town.name} overview`}
+            />
+          )}
           {buildings.map((building) => (
             <TownBuildingCard
               key={building.id}
