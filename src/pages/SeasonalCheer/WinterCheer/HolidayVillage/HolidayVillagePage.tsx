@@ -56,7 +56,7 @@ const HolidayVillagePage: React.FC = () => {
 
           {/* Towns and Buildings */}
           {/* Featured Town (Holiday Village) */}
-          {towns.filter(t => t.featured).map((town) => (
+          {towns.filter(t => t.featured && t.placement !== 'bottom').map((town) => (
             <TownSection
               key={town.id}
               town={town}
@@ -76,6 +76,16 @@ const HolidayVillagePage: React.FC = () => {
               />
             ))}
           </div>
+
+          {/* Bottom Featured Holiday Stuff */}
+          {towns.filter(t => t.featured && t.placement === 'bottom').map((town) => (
+            <TownSection
+              key={town.id}
+              town={town}
+              buildings={getBuildingsByTown(town.id)}
+              onBuildingClick={handleBuildingClick}
+            />
+          ))}
         </div>
       </div>
     </Page>

@@ -11,6 +11,7 @@ import streetfoodStandImages from '../../../../assets/lego-village/village photo
 import { elfLodgingImages } from '../../../../assets/lego-village/north pole photos/elf lodging';
 import { northPolePostSortingImages } from '../../../../assets/lego-village/north pole photos/north pole post sorting';
 import { elfToyWorkshopImages } from '../../../../assets/lego-village/north pole photos/elf toy workshop';
+import { candleHolderImages } from '../../../../assets/lego-village/other winter holiday/candle holder';
 import { northPoleImages } from '../../../../assets/lego-village/north pole photos/north pole';
 import northPoleHeader from '../../../../assets/lego-village/north pole photos/PXL_20261216_093713092_preview.jpeg';
 
@@ -37,12 +38,14 @@ export interface Town {
   description: string;
   featured?: boolean; // For double-wide layout
   headerImage?: string; // Non-clickable double-wide photo shown above the buildings
+  placement?: 'top' | 'bottom'; // Featured towns only: render above or below the side-by-side towns (default top)
 }
 
 // Town definitions
 const holidayVillageId = 'holiday-village';
 const festiveCityId = 'festive-city';
 const northPoleId = 'north-pole';
+const otherWinterHolidayId = 'other-winter-holiday';
 export const towns: Town[] = [
   {
     id: holidayVillageId,
@@ -62,6 +65,13 @@ export const towns: Town[] = [
     description: 'Santa\'s workshop and the magical North Pole town.',
     featured: false,
     headerImage: northPoleHeader,
+  },
+  {
+    id: otherWinterHolidayId,
+    name: 'Other Winter Holiday Builds',
+    description: 'Other festive builds for the season.',
+    featured: true, // Gets full-width display
+    placement: 'bottom',
   },
 ];
 
@@ -229,10 +239,26 @@ const northPoleBuildings: Building[] = [
   }
 ]
 
+const otherWinterHolidayBuildings: Building[] = [
+  {
+    id: 'candle-holder', townId: otherWinterHolidayId,
+    name: 'Candle Holder',
+    description: 'A glowing candle holder to light up the winter nights.',
+    thumbnail: candleHolderImages[0],
+    images: candleHolderImages.map((src, index) => ({
+      src,
+      alt: `Candle Holder - Photo ${index + 1}`,
+      caption: '', // You can add captions later
+    })),
+    isFeatured: false,
+  },
+];
+
 export const buildings: Building[] = [
   ...holidayVillageBuildings,
   ...festiveCityBuildings,
   ...northPoleBuildings,
+  ...otherWinterHolidayBuildings,
 ];
 
 // Manually curated newest buildings
