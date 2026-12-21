@@ -29,14 +29,9 @@ export default function DeckCollectionDistribution({ analysisData }: Props) {
           <h4>Deck Status</h4>
           {analysisData.statusDistribution.map(({ status, count, percentage }) => (
             <div key={status} className="dist-item">
-              {
-                status == 'Needs Improvement'
-                ? <span className="dist-label">
-                    <span className="mobile">To Improve</span>
-                    <span className="desktop">To Improve</span>
-                  </span>
-                : <span className="dist-label">{status}</span>
-              }
+              <span className="dist-label">
+                {status === 'Needs Improvement' ? 'To Improve' : status}
+              </span>
               <div className="dist-bar">
                 <div 
                   className="dist-fill status-fill" 

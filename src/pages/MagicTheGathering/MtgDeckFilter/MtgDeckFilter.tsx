@@ -260,7 +260,7 @@ export default function MtgDeckFilter({ decks, onFilteredDecksChange }: MtgDeckF
               Exact color match
             </label>
           </div>
-          <div className="filter-options color-options">
+          <div className="filter-options color-options colorful">
             {allColors.map(color => (
               <label key={color} className="filter-checkbox color-checkbox">
                 <input

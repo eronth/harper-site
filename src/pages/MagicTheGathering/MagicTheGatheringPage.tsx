@@ -10,7 +10,7 @@ import './ManaColors.css';
 
 export default function MagicTheGatheringPage() {
   const [filteredDecks, setFilteredDecks] = useState<MtgDeck[]>(mtgDecks);
-  const titleIconChoice = ('rarity');
+  const titleIconChoice = 'rarity';
 
   const deckComponent = useMemo(() => {
     return filteredDecks.map((deck) => (
@@ -35,7 +35,7 @@ export default function MagicTheGatheringPage() {
           <i className="ms ms-b" />
           <i className="ms ms-c" />
         </div>
-        <p className='colorful'>
+        <p>
           Our collection of Magic: The Gathering decks, from casual Commander builds to competitive 60-card constructions.
         </p>
       </div>

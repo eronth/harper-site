@@ -2,7 +2,6 @@
   background: var(--accent-bg);
   border-radius: 12px;
   margin-bottom: .5rem;
-  border-left: 4px solid var(--brand-maroon);
   border: 1px solid var(--border-accent);
   box-shadow: 0 2px 12px rgb(139 21 56 / 0.15);
   position: relative;
@@ -56,9 +55,9 @@
         }
       }
 
-    .commander-names {
+    .commander-name {
       flex: 1;
-      margin: 0 1rem;
+      min-width: 0;
 
       a {
         color: var(--brand-maroon-light);
@@ -87,16 +86,6 @@
       }
     }
 
-    .commander-cost-desktop {
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      padding: 0.25rem 0.5rem;
-      background: rgb(255 255 255 / 0.05);
-      border-radius: 6px;
-      border: 1px solid var(--border-light);
-      margin-right: 0.75rem;
-    }
-
     .commander-chevron {
       transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
                   color 0.2s ease-out;
@@ -110,61 +99,10 @@
     }
   }
 
-  .commander-expanded-content {
-    padding: 0 1rem 1rem 1rem;
-    border-top: 1px solid var(--border-light);
-    overflow: hidden;
-    animation: slideDown 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    transform-origin: top;
-
-    &.collapsing {
-      animation: slideUp 0.3s cubic-bezier(0.55, 0.06, 0.68, 0.19);
-    }
-
-    .commander-cost-mobile {
-      display: none;
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      padding: 0.5rem 0.75rem;
-      background: rgb(255 255 255 / 0.05);
-      border-radius: 6px;
-      border: 1px solid var(--border-light);
-      margin-bottom: 0.75rem;
-      width: fit-content;
-      opacity: 0;
-      animation: fadeInUp 0.5s ease-out 0.2s forwards;
-    }
-
-    .commander-description {
-      color: var(--text-secondary);
-      font-size: 0.85rem;
-      line-height: 1.4;
-      font-style: italic;
-      background: rgb(255 255 255 / 0.03);
-      padding: 0.75rem;
-      border-radius: 6px;
-      border-left: 2px solid var(--brand-maroon-light);
-      opacity: 0;
-      animation: fadeInUp 0.5s ease-out 0.1s forwards;
-    }
-  }
-
   .commander-description {
     --transition-time: 0.3s ease-out;
     padding: .5em;
     padding-inline: 1.1rem;
-    -moz-transition: 
-      max-height var(--transition-time),
-      padding var(--transition-time);
-    -ms-transition: 
-      max-height var(--transition-time),
-      padding var(--transition-time);
-    -o-transition: 
-      max-height var(--transition-time),
-      padding var(--transition-time);
-    -webkit-transition: 
-      max-height var(--transition-time),
-      padding var(--transition-time);
     transition:
       max-height var(--transition-time),
       padding var(--transition-time);
@@ -178,60 +116,6 @@
 
     &.expanded {
       max-height: 200px;
-    }
-  }
-
-  @keyframes slideDown {
-    from {
-      max-height: 0;
-      opacity: 0;
-      transform: translateY(-10px);
-    }
-    to {
-      max-height: 200px;
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes slideUp {
-    from {
-      max-height: 200px;
-      opacity: 1;
-      transform: translateY(0);
-    }
-    to {
-      max-height: 0;
-      opacity: 0;
-      transform: translateY(-10px);
-    }
-  }
-
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(15px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* Mobile responsiveness */
-  @media (max-width: 640px) {
-    .commander-header {
-      .commander-header-right {
-        .commander-cost {
-          display: none; /* Hide in header on mobile */
-        }
-      }
-    }
-
-    .commander-expanded-content {
-      .commander-cost-mobile {
-        display: block; /* Show in expanded content on mobile */
-      }
     }
   }
 }

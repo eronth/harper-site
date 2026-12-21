@@ -28,7 +28,6 @@
   }
   
   &:hover {
-    /* transform: translateY(-2px); */
     background: rgb(255 255 255 / 0.08);
     box-shadow: var(--shadow-strong);
     border-color: var(--border-accent-strong);
@@ -43,6 +42,7 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  gap: 0.75rem;
   margin-bottom: 1rem;
 
   .deck-title {
@@ -67,34 +67,23 @@
     }
   }
 
-  .deck-type-commander {
-    /* background: linear-gradient(135deg, var(--brand-maroon) 0%, 
-      color-mix(in srgb, var(--brand-maroon) 80%, white 10%) 100%); */
-    /* box-shadow: 0 2px 8px rgb(139 21 56 / 0.3); */
+  .deck-type-badge {
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    white-space: nowrap;
+    flex-shrink: 0;
+
+    &.deck-type-commander {
       background: var(--brand-maroon);
-    color: white;
-    padding: 0.25rem 0.75rem;
-    border-radius: 12px;
-    font-size: 0.8rem;
-    font-weight: bold;
-    display: inline-block;
-    margin-bottom: 0.75rem;
-  }
+    }
 
-  .deck-type-60card {
-    /* background: linear-gradient(135deg, var(--brand-navy) 0%,
-      color-mix(in srgb, var(--brand-navy) 80%, white 10%) 100%); */
-    /* box-shadow: 0 2px 8px rgb(30 58 95 / 0.3); */
-    background: var(--brand-navy);
-    color: white;
-    padding: 0.25rem 0.75rem;
-    border-radius: 12px;
-    font-size: 0.8rem;
-    font-weight: bold;
-    display: inline-block;
-    margin-bottom: 0.75rem;
+    &.deck-type-60card {
+      background: var(--brand-navy);
+    }
   }
-
 }
 
 .mana-cost {
@@ -259,14 +248,6 @@
         gap: 0.1rem;
         flex: 1;
 
-        .meta-label {
-          font-size: 0.7rem;
-          color: var(--text-muted);
-          text-transform: uppercase;
-          letter-spacing: 0.5px;
-          font-weight: 600;
-        }
-
         .meta-value {
           font-size: 0.85rem;
           color: var(--text-primary);
@@ -281,6 +262,11 @@
             &.owner-leslie {
               color: var(--brand-maroon-light);
             }
+          }
+
+          .divider {
+            margin-inline: 0.75em;
+            color: var(--text-muted);
           }
 
           &.status {

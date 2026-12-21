@@ -155,7 +155,7 @@ export default function MtgDeckAnalysis({ decks }: MtgDeckAnalysisProps) {
 
   const fullChildNode = (
     <div className="analysis-content">
-      <p className="analysis-description">Quick insights into your Magic: The Gathering collection</p>
+      <p className="analysis-description">Quick insights into our Magic: The Gathering collection</p>
         
       {/* Collection Overview */}
       <DeckCollectionOverview analysisData={analysisData} />

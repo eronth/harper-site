@@ -53,14 +53,12 @@ export default function MagicDeckDisplayCard({ deck }: { deck: MtgDeck }) {
             {deck.name}
           </span>
         </h3>
-        <div className={getDeckTypeClass(deck.deckType)}>
+        <div className={`deck-type-badge ${getDeckTypeClass(deck.deckType)}`}>
           {deck.deckType}
         </div>
       </div>
 
       <div className="deck-info">
-        
-
         <div className="short-description">
           {deck.shortDescription}
         </div>
@@ -140,7 +138,7 @@ export default function MagicDeckDisplayCard({ deck }: { deck: MtgDeck }) {
                 )}
                 <span className="deckbox-name">{deck.location.deckbox}</span>
                 {(deck.location.case || deck.location.deckbox) && deck.location.sleeves && (
-                  <span className="separator">&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;</span>
+                  <span className="separator divider">|</span>
                 )}
                 <span className="sleeves-name">{deck.location.sleeves}</span>
               </span>
