@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
 import Page from '../Page';
-import clickables from './clickables-data';
+import clickables, { SHOW_WEDDING_REGISTRY, weddingRegistry } from './clickables-data';
 import type { Clickable } from './clickables-data';
 import type { Season } from '../../types/recipe-types';
+import RegistryBanner from './RegistryBanner';
 import './HomePage.css';
 
 // Function to determine current season based on month
@@ -16,12 +17,13 @@ const getCurrentSeason = (): Season => {
 };
 
 export default function Home() {
-  const featureItems: Clickable[] = clickables;
+  const featureItems: Clickable[] = clickables.filter((item) => item.id !== weddingRegistry.id);
   const currentSeason = getCurrentSeason();
   const splitCardItems = ['food-recipes', 'drink-recipes'];
 
   return (
     <Page>
+      {SHOW_WEDDING_REGISTRY && <RegistryBanner item={weddingRegistry} />}
       <div className="content-section">
         <h2>Welcome to the&nbsp;Harper&nbsp;Space</h2>
         <p>This is a special place where we share our adventures, recipes, and memories!</p>

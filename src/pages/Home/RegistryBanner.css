@@ -1,0 +1,117 @@
+.registry-banner {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 1200px;
+  margin: 0 auto 1.5rem;
+  padding: 1.5rem 2rem;
+  background: var(--gradient-primary);
+  border-radius: 12px;
+  box-shadow: var(--shadow-light);
+  color: #fff;
+  text-decoration: none;
+  animation: fadeIn 0.3s ease-in-out;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-strong);
+
+    .registry-banner-cta svg {
+      transform: translateX(4px);
+    }
+  }
+
+  .registry-banner-icon {
+    flex: 0 0 auto;
+    font-size: 2.5rem;
+    line-height: 1;
+  }
+
+  .registry-banner-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    text-align: left;
+  }
+
+  .registry-banner-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+
+  .registry-banner-subtitle {
+    font-size: 1rem;
+    opacity: 0.9;
+  }
+
+  .registry-banner-cta {
+    flex: 0 0 auto;
+    padding: 0.6rem 1.2rem;
+    border: 2px solid rgb(255 255 255 / 0.7);
+    border-radius: 999px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    svg {
+      margin-left: 0.35rem;
+      transition: transform 0.2s ease;
+    }
+  }
+}
+
+:root[data-style='retro'] .registry-banner {
+  background: var(--retro-cherry);
+  color: var(--retro-cream);
+  border: 2px solid var(--retro-ink);
+  border-radius: 18px;
+  box-shadow: 6px 6px 0 var(--retro-ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 var(--retro-ink);
+  }
+
+  .registry-banner-title {
+    font-family: var(--font-retro-script);
+    font-weight: 400;
+    font-size: 2.1rem;
+  }
+
+  .registry-banner-cta {
+    background: var(--retro-mustard);
+    color: var(--retro-ink);
+    border-color: var(--retro-ink);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+}
+
+@media (max-width: 768px) {
+  .registry-banner {
+    margin-bottom: 1rem;
+    padding: 1.25rem;
+    gap: 1rem;
+
+    .registry-banner-icon {
+      font-size: 2rem;
+    }
+
+    .registry-banner-title {
+      font-size: 1.3rem;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .registry-banner {
+    flex-wrap: wrap;
+
+    .registry-banner-cta {
+      width: 100%;
+      text-align: center;
+    }
+  }
+}

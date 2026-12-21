@@ -24,6 +24,23 @@ export type Clickable = {
   isExternal?: boolean;
 };
 
+/**
+ * Flip to `false` once the wedding is over: hides the home page registry banner
+ * and the sidebar link. The /wedding-registry route itself still works.
+ */
+export const SHOW_WEDDING_REGISTRY = true;
+
+export const weddingRegistry: Clickable = {
+  id: 'wedding-registry',
+  icon: <FontAwesomeIcon icon={faGift} />,
+  title: {
+    full: 'Wedding Registry',
+    sidebar: 'Registry',
+  },
+  text: 'Our wedding registry and gift information',
+  path: '/wedding-registry',
+};
+
 const clickables: Clickable[] = [
   { id: 'food-recipes',
     icon: <FontAwesomeIcon icon={faUtensils} />,
@@ -66,15 +83,9 @@ const clickables: Clickable[] = [
     text: 'Projects, crafts, and the miniature paint collection',
     path: '/hobby-bench'
   },
-  { id: 'wedding-registry',
-    icon: <FontAwesomeIcon icon={faGift} />,
-    title: {
-      full: 'Wedding Registry',
-      sidebar: 'Registry',
-    },
-    text: 'Our wedding registry and gift information',
-    path: '/wedding-registry'
-  },
+  // The wedding registry is featured as a banner on the home page instead of a grid card.
+  // It stays in this list (when enabled) so the sidebar still links to it.
+  ...(SHOW_WEDDING_REGISTRY ? [weddingRegistry] : []),
   { id: 'little-web-tools',
     icon: <FontAwesomeIcon icon={faWrench} />,
     title: {
