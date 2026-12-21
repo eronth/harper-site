@@ -104,7 +104,9 @@ export default function LittleWebTools() {
         <nav className="breadcrumbs" aria-label="Breadcrumb">
           <Link to="/">Home</Link>
           <span> / </span>
-          <Link to="/little-web-tools">Little Web Tools</Link>
+          <Link to="/hobby-bench">Hobby Bench</Link>
+          <span> / </span>
+          <Link to="/hobby-bench/web-tools">Little Web Tools</Link>
           {selectedTool && (
             <>
               <span> / </span>
@@ -125,7 +127,7 @@ export default function LittleWebTools() {
                 <button
                   key={tool.id}
                   className={`${selectedTool === tool.id ? 'active' : ''}`}
-                  onClick={() => navigate(`/little-web-tools/${tool.id}`)}
+                  onClick={() => navigate(`/hobby-bench/web-tools/${tool.id}`)}
                 >
                   <label className="name">{tool.name}</label>
                   <span className="tool-nav-description">{tool.description}</span>
@@ -145,7 +147,7 @@ export default function LittleWebTools() {
                     <button
                       key={tool.id}
                       className="tool-preview-card"
-                      onClick={() => navigate(`/little-web-tools/${tool.id}`)}
+                      onClick={() => navigate(`/hobby-bench/web-tools/${tool.id}`)}
                     >
                       <h4>{tool.name}</h4>
                       <p>{tool.description}</p>
@@ -158,7 +160,7 @@ export default function LittleWebTools() {
             {ToolComponent && (
               <div className="tool-active">
                 <div style={{ marginBottom: '1rem' }}>
-                  <Link to="/little-web-tools" className="tool-button" style={{ textDecoration: 'none' }}>← Back to tools</Link>
+                  <Link to="/hobby-bench/web-tools" className="tool-button" style={{ textDecoration: 'none' }}>← Back to tools</Link>
                 </div>
                 <ToolComponent />
               </div>

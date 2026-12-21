@@ -37,6 +37,11 @@ function LegacyProjectRedirect() {
   return <Navigate to={`/hobby-bench/projects/project/${projectId}`} replace />
 }
 
+function LegacyWebToolsRedirect() {
+  const { toolId } = useParams()
+  return <Navigate to={`/hobby-bench/web-tools${toolId ? `/${toolId}` : ''}`} replace />
+}
+
 function App() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
 
@@ -69,6 +74,7 @@ function App() {
               <Route path="projects" element={<ProjectsAndCrafts />} />
               <Route path="projects/project/:projectId" element={<IndividualProjectPage />} />
               <Route path="paints" element={<PaintCollection />} />
+              <Route path="web-tools/:toolId?" element={<LittleWebTools />} />
             </Route>
             <Route path="/projects" element={<Navigate to="/hobby-bench/projects" replace />} />
             <Route path="/projects/project/:projectId" element={<LegacyProjectRedirect />} />
@@ -96,7 +102,7 @@ function App() {
               <Route path="magic-the-gathering" element={<MagicTheGathering />} />
               <Route path="gaslands" element={<GaslandsPage />} />
             </Route>
-            <Route path="/little-web-tools/:toolId?" element={<LittleWebTools />} />
+            <Route path="/little-web-tools/:toolId?" element={<LegacyWebToolsRedirect />} />
           </Routes>
         </main>
       </div>

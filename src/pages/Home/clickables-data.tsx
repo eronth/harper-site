@@ -5,7 +5,6 @@ import {
   faCocktail,
   faPaintBrush,
   faGift,
-  faWrench,
   faHouseChimney,
   faBook,
   faDice,
@@ -80,21 +79,12 @@ const clickables: Clickable[] = [
     title: {
       full: 'Hobby Bench',
     },
-    text: 'Projects, crafts, and the miniature paint collection',
+    text: 'Projects, crafts, paints, and our little web tools',
     path: '/hobby-bench'
   },
   // The wedding registry is featured as a banner on the home page instead of a grid card.
   // It stays in this list (when enabled) so the sidebar still links to it.
   ...(SHOW_WEDDING_REGISTRY ? [weddingRegistry] : []),
-  { id: 'little-web-tools',
-    icon: <FontAwesomeIcon icon={faWrench} />,
-    title: {
-      full: 'Little Web Tools',
-      sidebar: 'Web Tools',
-    },
-    text: 'Handy utilities for web development tasks',
-    path: '/little-web-tools',
-  },
   { id: 'game-cove',
     icon: <FontAwesomeIcon icon={faDice} />,
     title: {

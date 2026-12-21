@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faHammer, faPalette } from '@fortawesome/free-solid-svg-icons';
+import { faHammer, faPalette, faWrench } from '@fortawesome/free-solid-svg-icons';
 import Page from '../Page';
 import './HobbyBench.css';
 
@@ -19,6 +19,13 @@ const benchSections = [
     text: 'Searchable list of the miniature paints on the shelf.',
     path: '/hobby-bench/paints',
   },
+  {
+    id: 'web-tools',
+    icon: faWrench,
+    title: 'Little Web Tools',
+    text: 'Handy utilities, converters, and a few toys we built.',
+    path: '/hobby-bench/web-tools',
+  },
 ];
 
 export default function HobbyBench() {
@@ -27,7 +34,7 @@ export default function HobbyBench() {
       <div className="hobby-bench">
         <div className="hobby-bench-header">
           <h1>Hobby Bench</h1>
-          <p>Where curiosity meets craftsmanship: our projects, plus the supplies behind them.</p>
+          <p>Where curiosity meets craftsmanship: our projects, the supplies behind them, and the little tools we've built.</p>
         </div>
 
         <div className="hobby-bench-grid">
