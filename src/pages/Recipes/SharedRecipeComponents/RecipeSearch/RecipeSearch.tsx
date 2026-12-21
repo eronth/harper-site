@@ -5,6 +5,7 @@ import {
   faEgg,
   faBurger,
   faDrumstickBite,
+  faBowlRice,
   faCookieBite,
   faSunPlantWilt,
   faMartiniGlassCitrus,
@@ -59,6 +60,7 @@ const categoryIcons: Partial<Record<RecipeCategory, CategoryIcon>> = {
   Breakfast: { icon: faEgg, color: '#f5c542' },            // yolk gold
   Lunch: { icon: faBurger, color: '#ec8c3f' },             // burger orange
   Dinner: { icon: faDrumstickBite, color: '#e07a5f' },     // roasted terracotta
+  Side: { icon: faBowlRice, color: '#a8c36a' },            // fresh herb green
   Dessert: { icon: faCookieBite, color: '#d59b62' },        // cookie tan
   Desert: { icon: faSunPlantWilt, color: '#e9d83b' },       // the joke one: sun-scorched sand
   Cocktail: { icon: faMartiniGlassCitrus, color: '#5fd4e8' }, // citrus aqua

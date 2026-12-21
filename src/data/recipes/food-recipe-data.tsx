@@ -16,6 +16,18 @@ const yearround: Season[] = [spring, summer, autumn, winter];
 const allSeasons: Season[] = yearround;
 //const anySeason: Season[] = yearround;
 
+const hasselArray = () => {
+  const hassels = ['hassle', 'hassel'];
+  const backs = ['back', 'beck', 'bock'];
+  const finals = [];
+  for(let i = 0; i<hassels.length; i++) {
+    for (let j = 0; j<backs.length; j++) {
+      finals.push(hassels[i]+backs[j])
+    }
+  }
+  return finals;
+}
+
 const ing = (
   quantity: number | [number, number] | null,
   unit: QuantityUnit | null,
@@ -30,6 +42,7 @@ const ing = (
 
 const saltAndPepper = ing(0, null, 'salt & pepper');
 
+const degree = '°';
 const g: QuantityUnit = 'g';
 //const ml: QuantityUnit = 'ml';
 const cup: QuantityUnit = 'cup';
@@ -54,6 +67,7 @@ const bag: QuantityUnit = 'bag';
 const breakfast: RecipeCategory = 'Breakfast';
 const lunch: RecipeCategory = 'Lunch';
 const dinner: RecipeCategory = 'Dinner';
+const side: RecipeCategory = 'Side';
 const snack: RecipeCategory = 'Dessert'; // Using Dessert as Snack category
 const dessert: RecipeCategory = 'Dessert';
 
@@ -229,7 +243,7 @@ const recipes: Recipe[] = [
   { // Bokius Butter Cookies
     ...simpleRecipe({
       title: 'Bokius Butter Cookies',
-      searchTerms: ['pereira', 'christmas', 'holiday', 'sugar cookies'],
+      searchTerms: ['pereira', 'christmas', 'holiday', 'sugar cookies', 'bockius', 'harper'],
       category: dessert,
       seasons: [winter],
       ingredients: [
@@ -3559,6 +3573,33 @@ const recipes: Recipe[] = [
         'Add a sprits of lime to each bowl served. Add a bit of chili oil to each, as desired.',
         'Serve! Best with rice, we think.',
       ]
+    })
+  },
+  { // Hasselback potatoes
+    ...simpleRecipe({
+      title: 'Hasselback Potatoes',
+      searchTerms: [...hasselArray()],
+      category: side,
+      seasons: [fall, winter, spring],
+      ingredients: [
+        ing(6, null, 'medium russet potatoes', 'scrubbed; Spring: use ~1.5 lb baby/new potatoes'),
+        ing(8, tbsp,'butter','softened'),
+        ing(1/2, cup, 'extra-virgin olive oil'),
+        ing(1/3, cup, 'finely chopped chives', 'Spring: mix in dill and/or parsley'),
+        ing(1, null, 'lemon', 'Spring only: zest + juice'),
+        saltAndPepper
+      ],
+      steps: [
+        `Preheat oven to 450${degree} F.`,
+        'Stir together the butter, olive oil, chives and some salt and pepper in a small bowl.',
+        'Add a bit of zest if spring.',
+        'Place a potato between the handles of 2 wooden spoons or 2 chopsticks.',
+        'Slice the potato into thin slices, leaving 1/4 inch at the bottom unsliced; the spoon handles will prevent you from slicing the potato all the way through.',
+        'Repeat with the remaining potatoes.',
+        'Put the potatoes on a baking sheet and brush on the butter mixture, making sure to get in between all the slices.',
+        'Bake until tender and crisp, 55 to 60 minutes. (Spring: baby potatoes take 35 to 40 minutes.)',
+        'In Spring: squeeze lemon juice over the top before serving.',
+      ],
     })
   }
 ].sort((a, b) => a.title.localeCompare(b.title));
