@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import GameCoveBackLink from '../GameCove/GameCoveBackLink';
 import MtgDeckFilter from './MtgDeckFilter/MtgDeckFilter';
 import MtgDeckAnalysis from './MtgDeckAnalysis/MtgDeckAnalysis';
 import MagicDeckDisplayCard from './MagicDeckDisplayCard/MagicDeckDisplayCard';
@@ -19,6 +20,7 @@ export default function MagicTheGatheringPage() {
 
   return (
     <div className="mtg-page">
+      <GameCoveBackLink />
       <div className="mtg-header">
         <h1>
           <i className={`ms ms-${titleIconChoice}`} />

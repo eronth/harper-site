@@ -7,7 +7,8 @@
 } 
 
 .nav-item:hover,
-.feature-card:hover {
+.feature-card:hover,
+.game-cove-card:hover {
   .tilt {
      /* rotate about 13 degrees */
      color: oklch(97% 0.17 109);

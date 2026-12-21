@@ -28,6 +28,8 @@ import IndividualProjectPage from './pages/ProjectsAndCrafts/IndividualProjectPa
 import MagicTheGathering from './pages/MagicTheGathering/MagicTheGatheringPage'
 import LittleWebTools from './pages/LittleWebTools/LittleWebTools'
 import BookCorner from './pages/BookCorner/BookCorner'
+import GameCove from './pages/GameCove/GameCove'
+import GaslandsPage from './pages/GameCove/Gaslands/GaslandsPage'
 import './App.css'
 
 function LegacyProjectRedirect() {
@@ -87,8 +89,13 @@ function App() {
 
             <Route path="/wedding" element={<Navigate to="/wedding-registry" replace />} />
             <Route path="/wedding-registry" element={<WeddingRegistry />} />
-            <Route path="/magic-the-gathering" element={<MagicTheGathering />} />
+            <Route path="/magic-the-gathering" element={<Navigate to="/game-cove/magic-the-gathering" replace />} />
             <Route path="/book-corner" element={<BookCorner />} />
+            <Route path="/game-cove">
+              <Route index element={<GameCove />} />
+              <Route path="magic-the-gathering" element={<MagicTheGathering />} />
+              <Route path="gaslands" element={<GaslandsPage />} />
+            </Route>
             <Route path="/little-web-tools/:toolId?" element={<LittleWebTools />} />
           </Routes>
         </main>

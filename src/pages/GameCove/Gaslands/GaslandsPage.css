@@ -1,0 +1,15 @@
+.gaslands-page .gaslands-placeholder {
+  text-align: center;
+  padding: 4rem 2rem;
+
+  svg {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+  }
+
+  p {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+}

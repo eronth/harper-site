@@ -8,7 +8,7 @@ import {
   faWrench,
   faHouseChimney,
   faBook,
-  faStar
+  faDice,
 } from "@fortawesome/free-solid-svg-icons";
 import './clickable-data.css';
 
@@ -84,27 +84,14 @@ const clickables: Clickable[] = [
     text: 'Handy utilities for web development tasks',
     path: '/little-web-tools',
   },
-  { id: 'kirby-air-ride',
-    icon: <FontAwesomeIcon icon={faStar} className="tilt" />,
+  { id: 'game-cove',
+    icon: <FontAwesomeIcon icon={faDice} />,
     title: {
-      full: 'Kirby Air Riders',
+      full: 'Game Cove',
+      sidebar: 'Games',
     },
-    text: 'Track your best speedrun times across all courses.',
-    path: 'https://karrouter.net/',
-    isExternal: true,
-  },
-  { id: 'magic-the-gathering',
-    icon: (
-      <span className="rarity-icon-wrapper">
-        <i className="ms ms-rarity rarity-core" />
-        <i className="ms ms-rarity rarity-glow rarity-top-glow" />
-      </span>
-    ),
-    title: {
-      full: 'Magic: The Gathering',
-    },
-    text: 'Our collection of MtG decks, with basic overviews.',
-    path: '/magic-the-gathering',
+    text: 'Video games, board games, and the tools we built for them.',
+    path: '/game-cove',
   },
   { id: 'book-corner',
     icon: <FontAwesomeIcon icon={faBook} />,
