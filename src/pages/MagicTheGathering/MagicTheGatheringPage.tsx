@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import GameCoveBackLink from '../GameCove/GameCoveBackLink';
 import MtgDeckFilter from './MtgDeckFilter/MtgDeckFilter';
 import MtgDeckAnalysis from './MtgDeckAnalysis/MtgDeckAnalysis';
@@ -8,9 +8,13 @@ import type { MtgDeck } from '../../types/mtg-types';
 import './MagicTheGatheringPage.css';
 import './ManaColors.css';
 
+const headerManaSymbols = ['g', 'r', 'w', 'u', 'b', 'c'];
+
 export default function MagicTheGatheringPage() {
   const [filteredDecks, setFilteredDecks] = useState<MtgDeck[]>(mtgDecks);
   const titleIconChoice = 'rarity';
+  // Coin flip on load: colored or plain header mana symbols.
+  const [colorfulHeaderMana] = useState(() => Math.random() < 0.5);
 
   const deckComponent = useMemo(() => {
     return filteredDecks.map((deck) => (
@@ -23,17 +27,20 @@ export default function MagicTheGatheringPage() {
       <GameCoveBackLink />
       <div className="mtg-header">
         <h1>
-          <i className={`ms ms-${titleIconChoice}`} />
+          <i className={`ms ms-${titleIconChoice} title-flourish`} />
           <div>Magic: The Gathering Collection</div>
-          <i className={`ms ms-${titleIconChoice}`} />
+          <i className={`ms ms-${titleIconChoice} title-flourish`} />
         </h1>
-        <div>
-          <i className="ms ms-g" />
-          <i className="ms ms-r" />
-          <i className="ms ms-w" />
-          <i className="ms ms-u" />
-          <i className="ms ms-b" />
-          <i className="ms ms-c" />
+        <div className={`mtg-header-mana ${colorfulHeaderMana ? 'colorful' : ''}`}>
+          {/* A "string" of mana: ——— G — R — W — U — B — C ——— */}
+          <span className="mana-string end start" />
+          {headerManaSymbols.map((symbol, i) => (
+            <Fragment key={symbol}>
+              {i > 0 && <span className="mana-string" />}
+              <i className={`ms ms-${symbol}`} />
+            </Fragment>
+          ))}
+          <span className="mana-string end" />
         </div>
         <p>
           Our collection of Magic: The Gathering decks, from casual Commander builds to competitive 60-card constructions.

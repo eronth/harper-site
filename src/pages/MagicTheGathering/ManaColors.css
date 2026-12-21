@@ -20,7 +20,7 @@
   .ms-h {
     border-radius: 100%;
     &.hw {
-      background-color: var(--ms-mana-g);
+      background-color: var(--ms-mana-w);
     }
     &.hu {
       background-color: var(--ms-mana-u);
