@@ -355,6 +355,9 @@ ol.steps-list {
     &.drink {
       color: var(--drink);
     }
+    &.side {
+      color: var(--side);
+    }
   }
 
   h3 {
