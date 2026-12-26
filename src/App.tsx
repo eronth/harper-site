@@ -100,7 +100,7 @@ function App() {
             <Route path="/game-cove">
               <Route index element={<GameCove />} />
               <Route path="magic-the-gathering" element={<MagicTheGathering />} />
-              <Route path="gaslands" element={<GaslandsPage />} />
+              <Route path="gaslands/*" element={<GaslandsPage />} />
             </Route>
             <Route path="/little-web-tools/:toolId?" element={<LegacyWebToolsRedirect />} />
           </Routes>
