@@ -182,19 +182,19 @@ export function teamJoinProblem(team: Team, vehicle: Vehicle, catalog: Catalog):
 
 export function slotOf(team: Team, vehicleId: string): TeamSlot | null {
   if (!team.vehicleIds.includes(vehicleId)) return null;
-  return team.pitIds?.includes(vehicleId) ? 'pits' : 'line';
+  return team.lineIds.includes(vehicleId) ? 'line' : 'pits';
 }
 
 /** Moves a vehicle already on the team between the starting line and the pits. */
 export function setTeamSlot(team: Team, vehicleId: string, slot: TeamSlot): Team {
-  const pitIds = (team.pitIds ?? []).filter(id => id !== vehicleId);
-  if (slot === 'pits') pitIds.push(vehicleId);
-  return { ...team, pitIds: pitIds.length ? pitIds : undefined };
+  const lineIds = team.lineIds.filter(id => id !== vehicleId);
+  if (slot === 'line') lineIds.push(vehicleId);
+  return { ...team, lineIds };
 }
 
 /** Takes a vehicle off the team entirely; it stays in the garage. */
 export function removeFromTeam(team: Team, vehicleId: string): Team {
-  return { ...setTeamSlot(team, vehicleId, 'line'), vehicleIds: team.vehicleIds.filter(id => id !== vehicleId) };
+  return { ...setTeamSlot(team, vehicleId, 'pits'), vehicleIds: team.vehicleIds.filter(id => id !== vehicleId) };
 }
 
 /** The team with the vehicle added (adopting its sponsor if the team has none), or why it can't join. */

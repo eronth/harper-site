@@ -164,8 +164,8 @@ export interface Team {
   mixedSponsors: boolean;
   /** Every vehicle on the team, racing or not. */
   vehicleIds: string[];
-  /** The ones among vehicleIds sitting in the pits. The rest are on the starting line. */
-  pitIds?: string[];
+  /** The ones among vehicleIds on the starting line. The rest are in the pits. */
+  lineIds: string[];
   cansLimit?: number;
   style?: TeamStyle;
   notes?: string;

@@ -1,4 +1,4 @@
-import type { Catalog, CatalogItem, GarageData, GarageExport, Owner, PerkClass, PerkEntry } from '../../../../types/gaslands-types';
+import type { Catalog, CatalogItem, GarageData, GarageExport, Owner, PerkClass, PerkEntry, Team } from '../../../../types/gaslands-types';
 
 export const storageKeys = {
   garage: 'gaslands.garage',
@@ -58,10 +58,19 @@ function upgradeCatalog(catalog: Partial<Catalog> = {}): Partial<Catalog> {
   };
 }
 
+/** How teams were saved when they listed the vehicles in the pits instead of the ones on the starting line. */
+type OldTeam = Omit<Team, 'lineIds'> & { lineIds?: undefined; pitIds?: string[] };
+
+function upgradeTeam(team: Team | OldTeam): Team {
+  if (team.lineIds) return team;
+  const { pitIds = [], ...rest } = team;
+  return { ...rest, lineIds: team.vehicleIds.filter(id => !pitIds.includes(id)) };
+}
+
 /** Everything saved on this device. */
 export function readGarage(): GarageData {
   const saved = { ...emptyGarage(), ...readJSON<Partial<GarageData>>(storageKeys.garage, {}) };
-  return { ...saved, catalog: upgradeCatalog(saved.catalog) };
+  return { ...saved, teams: saved.teams.map(upgradeTeam), catalog: upgradeCatalog(saved.catalog) };
 }
 
 export function toExport(data: GarageData, exportedBy?: Owner): GarageExport {
@@ -81,7 +90,7 @@ export function parseImport(text: string): GarageData {
   if (!Array.isArray(data.vehicles) || !Array.isArray(data.teams)) {
     throw new Error('No vehicles or teams found. Is this a Gaslands garage export?');
   }
-  return { vehicles: data.vehicles, teams: data.teams, catalog: upgradeCatalog(data.catalog) };
+  return { vehicles: data.vehicles, teams: data.teams.map(upgradeTeam), catalog: upgradeCatalog(data.catalog) };
 }
 
 export function downloadText(filename: string, text: string, type = 'application/json') {

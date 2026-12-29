@@ -7,11 +7,12 @@ import {
 import { owners, ownerNames, teamSlotNames, teamSlots, type Owner, type Team, type TeamSlot, type Vehicle } from '../../../../types/gaslands-types';
 import { useGarage } from '../garage/garage-context';
 import { addToTeam, removeFromTeam, setTeamSlot, teamJoinProblem, teamStats, vehicleStats } from '../lib/gaslands-rules';
-import { accentSwatches, defaultAccent, glBase, teamFonts, teamStyleVars } from '../lib/gaslands-style';
+import { accentSwatches, defaultAccent, glBase, teamStyleVars } from '../lib/gaslands-style';
 import { useTeamDrop } from '../lib/use-team-drop';
 import { bundleGarage, exportFilename } from '../lib/gaslands-export';
 import { downloadText, toExport } from '../lib/gaslands-storage';
 import { OriginBadge, OwnerBadge, Warnings } from '../components/bits';
+import FontPicker from '../components/FontPicker';
 import UnitCard from '../components/UnitCard';
 
 function SponsorSheet({ sponsorId }: { sponsorId: string | null }) {
@@ -162,11 +163,7 @@ export default function TeamDetail() {
             <input type="checkbox" checked={team.mixedSponsors} onChange={e => set({ mixedSponsors: e.target.checked })} />
             Allow vehicles with different sponsors
           </label>
-          <label className="gl-span-2">Team font
-            <select value={team.style?.fontId ?? 'garage'} onChange={e => set({ style: { ...team.style, fontId: e.target.value } })}>
-              {teamFonts.map(f => <option key={f.id} value={f.id}>{f.name}</option>)}
-            </select>
-          </label>
+          <FontPicker label="Team font" value={team.style?.fontId} onChange={fontId => set({ style: { ...team.style, fontId } })} />
           <fieldset className="gl-span-2">
             <legend>Team color</legend>
             <div className="gl-swatches">

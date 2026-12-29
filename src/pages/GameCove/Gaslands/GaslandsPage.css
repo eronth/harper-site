@@ -403,7 +403,7 @@
   grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
   gap: 0.75rem;
 
-  > label:not(.gl-check) {
+  > label:not(.gl-check), > .gl-font-picker {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
@@ -413,6 +413,60 @@
 
   .gl-span-2 { grid-column: span 2; }
   .gl-span-all { grid-column: 1 / -1; }
+}
+
+/* Looks like the selects around it, but shows each font's name in that font. */
+.gaslands-page .gl-font-picker {
+  position: relative;
+  align-self: start; /* or the grid stretches it and the list opens too low */
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.45rem 0.6rem;
+    font: inherit;
+    color: var(--gl-text);
+    background: var(--gl-bg);
+    border: 1px solid var(--gl-line);
+    border-radius: var(--gl-radius);
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--gl-hazard);
+      outline-offset: 1px;
+    }
+  }
+
+  ul {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    max-height: 20rem;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0.25rem;
+    list-style: none;
+    background: var(--gl-bg);
+    border: 1px solid var(--gl-line);
+    border-radius: var(--gl-radius);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
+  }
+
+  li {
+    padding: 0.4rem 0.5rem;
+    font-size: 1.1rem;
+    color: var(--gl-text);
+    border-radius: 4px;
+    cursor: pointer;
+
+    &.active { background: var(--gl-panel-2); }
+    &[aria-selected='true'] { color: var(--gl-hazard); }
+  }
 }
 
 .gaslands-page .gl-form-buttons {

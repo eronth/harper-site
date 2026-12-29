@@ -64,6 +64,7 @@ export default function TeamsView() {
       sponsorId: null,
       mixedSponsors: false,
       vehicleIds: [],
+      lineIds: [],
       cansLimit: 50,
       updatedAt: '',
     };
