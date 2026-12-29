@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPen, faPlus, faRotateLeft, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { itemKinds, lineKindNames, type CatalogItem, type LineKind } from '../../../../types/gaslands-types';
 import { useGarage, type CatalogSection } from '../garage/garage-context';
+import { slotsText, specialRules } from '../lib/gaslands-rules';
 import { KindIcon, OriginBadge } from '../components/bits';
 import { CatalogItemForm, PerkForm, SponsorForm, VehicleTypeForm } from '../components/CatalogForms';
 
@@ -19,18 +20,6 @@ const tabIcons: Record<CatalogTab, LineKind> = {
   weapons: 'weapon', upgrades: 'upgrade', perks: 'perk', vehicleTypes: 'special', sponsors: 'sponsor',
 };
 const tabs = Object.keys(tabNames) as CatalogTab[];
-
-const modifier = (label: string, value?: number) => !!value && `${label} ${value > 0 ? '+' : ''}${value}`;
-
-const specialRules = (i: CatalogItem) => [
-  i.ammo !== undefined && `Ammo ${i.ammo}`,
-  modifier('Hull', i.hullMod),
-  modifier('Handling', i.handlingMod),
-  modifier('Max gear', i.gearMod),
-  modifier('Crew', i.crewMod),
-  i.crewFired && 'Crew fired',
-  i.electrical && 'Electrical',
-].filter(Boolean).join(', ');
 
 export default function CatalogView() {
   const { catalog, catalogOrigin, saveCatalogEntry, deleteCatalogEntry } = useGarage();
@@ -69,14 +58,24 @@ export default function CatalogView() {
     <tr className="gl-edit-row"><td colSpan={columns}>{form}</td></tr>
   );
 
+  const saveItem = (item: CatalogItem) => { saveCatalogEntry('items', item); done(); };
+
+  /** Perks under a heading per class, as in the rulebook. Those outside any class come last. */
+  const perkGroups = [...catalog.perkClasses, undefined]
+    .map(perkClass => ({
+      name: perkClass ?? 'No class',
+      perks: catalog.perks.filter(p => (p.class || undefined) === perkClass).sort((a, b) => a.name.localeCompare(b.name)),
+    }))
+    .filter(group => group.perks.length > 0);
+
   /** Columns run in the rulebook's order, so entries can be checked against it. */
   const itemTable = (weapons: boolean) => {
     const columns = weapons ? 8 : 6;
     // Homebrew vehicle rules and sponsor bonuses have no table of their own, so they follow the upgrades.
+    // A sponsor's own items are listed with the sponsor, unless that sponsor is gone.
     const items = catalog.items
-      .filter(i => (i.kind === 'weapon') === weapons)
+      .filter(i => (i.kind === 'weapon') === weapons && !catalog.sponsors.some(s => s.id === i.sponsorId))
       .sort((a, b) => itemKinds.indexOf(a.kind) - itemKinds.indexOf(b.kind) || a.name.localeCompare(b.name));
-    const save = (item: CatalogItem) => { saveCatalogEntry('items', item); done(); };
 
     return (
       <table className="gl-table">
@@ -92,10 +91,10 @@ export default function CatalogView() {
           </tr>
         </thead>
         <tbody>
-          {editing === NEW && editRow(columns, <CatalogItemForm defaultKind={weapons ? 'weapon' : 'upgrade'} onCancel={done} onSave={save} />)}
+          {editing === NEW && editRow(columns, <CatalogItemForm defaultKind={weapons ? 'weapon' : 'upgrade'} onCancel={done} onSave={saveItem} />)}
           {items.map(i => (
             <Fragment key={i.id}>
-              {editing === i.id ? editRow(columns, <CatalogItemForm initial={i} onCancel={done} onSave={save} />) : (
+              {editing === i.id ? editRow(columns, <CatalogItemForm initial={i} onCancel={done} onSave={saveItem} />) : (
                 <tr>
                   <td>
                     {i.name}
@@ -143,24 +142,26 @@ export default function CatalogView() {
 
         {tab === 'perks' && (
           <table className="gl-table">
-            <thead><tr><th>Perk</th><th>Class</th><th>Cans</th><th /></tr></thead>
-            <tbody>
-              {editing === NEW && editRow(4, <PerkForm onCancel={done} onSave={e => { saveCatalogEntry('perks', e); done(); }} />)}
-              {[...catalog.perks]
-                .sort((a, b) => (a.class ?? '').localeCompare(b.class ?? '') || a.name.localeCompare(b.name))
-                .map(p => (
+            <thead><tr><th>Perk</th><th>Cans</th><th /></tr></thead>
+            {editing === NEW && (
+              <tbody>{editRow(3, <PerkForm onCancel={done} onSave={e => { saveCatalogEntry('perks', e); done(); }} />)}</tbody>
+            )}
+            {perkGroups.map(({ name, perks }) => (
+              <tbody key={name}>
+                <tr className="gl-group-row"><th colSpan={3} scope="rowgroup">{name}</th></tr>
+                {perks.map(p => (
                   <Fragment key={p.id}>
-                    {editing === p.id ? editRow(4, <PerkForm initial={p} onCancel={done} onSave={e => { saveCatalogEntry('perks', e); done(); }} />) : (
+                    {editing === p.id ? editRow(3, <PerkForm initial={p} onCancel={done} onSave={e => { saveCatalogEntry('perks', e); done(); }} />) : (
                       <tr>
                         <td>{p.name}<div className="gl-table-sub">{p.description}</div></td>
-                        <td>{p.class ?? '—'}</td>
                         <td>{p.cost}</td>
                         {rowActions('perks', p)}
                       </tr>
                     )}
                   </Fragment>
                 ))}
-            </tbody>
+              </tbody>
+            ))}
           </table>
         )}
 
@@ -199,6 +200,21 @@ export default function CatalogView() {
                       {rowActions('sponsors', s)}
                     </tr>
                   )}
+                  {catalog.items.filter(i => i.sponsorId === s.id).map(i => (
+                    <Fragment key={i.id}>
+                      {editing === i.id ? editRow(4, <CatalogItemForm initial={i} onCancel={done} onSave={saveItem} />) : (
+                        <tr>
+                          <td className="gl-sponsor-item"><KindIcon kind={i.kind} /> {i.name}</td>
+                          <td>{i.cost} cans, {slotsText(i.slots)}</td>
+                          <td>
+                            {[i.attack, i.range, specialRules(i)].filter(Boolean).join(', ')}
+                            {i.note && <div className="gl-table-sub">{i.note}</div>}
+                          </td>
+                          {rowActions('items', i)}
+                        </tr>
+                      )}
+                    </Fragment>
+                  ))}
                 </Fragment>
               ))}
             </tbody>
