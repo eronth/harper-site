@@ -1,0 +1,93 @@
+import type { Catalog, CatalogItem, GarageData, GarageExport, Owner, PerkClass, PerkEntry } from '../../../../types/gaslands-types';
+
+export const storageKeys = {
+  garage: 'gaslands.garage',
+  driver: 'gaslands.driver',
+  showAll: 'gaslands.showAll',
+  play: (teamId: string) => `gaslands.play.${teamId}`,
+};
+
+export function readJSON<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+export function writeJSON(key: string, value: unknown) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Storage blocked or full: the change still applies until the page closes
+  }
+}
+
+export function removeKey(key: string) {
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    // nothing to clean up
+  }
+}
+
+export const emptyGarage = (): GarageData => ({ vehicles: [], teams: [], catalog: {} });
+
+/** How homebrew perks were saved when they lived among the catalog items. */
+type OldPerk = Omit<CatalogItem, 'kind'> & { kind: 'perk'; perkClass?: PerkClass };
+
+/** Moves perks saved as catalog items into the perk list. */
+function upgradeCatalog(catalog: Partial<Catalog> = {}): Partial<Catalog> {
+  const saved = (catalog.items ?? []) as (CatalogItem | OldPerk)[];
+  const isOldPerk = (i: CatalogItem | OldPerk): i is OldPerk => i.kind === 'perk';
+  const oldPerks = saved.filter(isOldPerk);
+  if (!oldPerks.length) return catalog;
+  const moved: PerkEntry[] = oldPerks.map(p => ({
+    id: p.id,
+    name: p.name,
+    cost: p.cost,
+    description: p.note ?? '',
+    class: p.perkClass,
+  }));
+  return {
+    ...catalog,
+    items: saved.filter((i): i is CatalogItem => !isOldPerk(i)),
+    perks: [...(catalog.perks ?? []), ...moved],
+  };
+}
+
+/** Everything saved on this device. */
+export function readGarage(): GarageData {
+  const saved = { ...emptyGarage(), ...readJSON<Partial<GarageData>>(storageKeys.garage, {}) };
+  return { ...saved, catalog: upgradeCatalog(saved.catalog) };
+}
+
+export function toExport(data: GarageData, exportedBy?: Owner): GarageExport {
+  return { format: 'gaslands-garage', version: 1, exportedAt: new Date().toISOString(), exportedBy, ...data };
+}
+
+/** Accepts an export (or a bare GarageData) and throws a readable error for anything else. */
+export function parseImport(text: string): GarageData {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    throw new Error("That isn't valid JSON. Paste the whole export, braces included.");
+  }
+  if (!parsed || typeof parsed !== 'object') throw new Error('Expected an exported garage object.');
+  const data = parsed as Partial<GarageData>;
+  if (!Array.isArray(data.vehicles) || !Array.isArray(data.teams)) {
+    throw new Error('No vehicles or teams found. Is this a Gaslands garage export?');
+  }
+  return { vehicles: data.vehicles, teams: data.teams, catalog: upgradeCatalog(data.catalog) };
+}
+
+export function downloadText(filename: string, text: string, type = 'application/json') {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
