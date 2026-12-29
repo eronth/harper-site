@@ -28,7 +28,7 @@ function useTeamFonts() {
 }
 
 function DriverPicker() {
-  const { driver, setDriver, showAll, setShowAll } = useGarage();
+  const { driver, setDriver, showAll, setShowAll, showHomebrew, setShowHomebrew } = useGarage();
   return (
     <div className="gl-driver">
       <div className="gl-seg" role="radiogroup" aria-label="Who's driving">
@@ -45,6 +45,9 @@ function DriverPicker() {
       )}
       <label className="gl-check">
         <input type="checkbox" checked={showAll} onChange={e => setShowAll(e.target.checked)} /> Show everyone's
+      </label>
+      <label className="gl-check">
+        <input type="checkbox" checked={showHomebrew} onChange={e => setShowHomebrew(e.target.checked)} /> Show homebrew
       </label>
     </div>
   );

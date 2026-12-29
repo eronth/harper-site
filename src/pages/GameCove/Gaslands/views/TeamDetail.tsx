@@ -25,6 +25,7 @@ function SponsorSheet({ sponsorId }: { sponsorId: string | null }) {
         <strong>Sponsor: {sponsor.name}</strong>
         <span>Perks: {sponsor.perkClasses.join(' and ') || '—'}</span>
       </div>
+      {sponsor.description && <p className="gl-hint">{sponsor.description}</p>}
       {sponsor.notes.length > 0 && <ul>{sponsor.notes.map(n => <li key={n}>{n}</li>)}</ul>}
       {sells.length > 0 && <p className="gl-hint">Can buy: {sells.map(i => `${i.name} (${i.cost})`).join(', ')}</p>}
     </div>
@@ -154,7 +155,7 @@ export default function TeamDetail() {
           <label className="gl-span-2">Sponsor
             <select value={team.sponsorId ?? ''} onChange={e => set({ sponsorId: e.target.value || null })}>
               <option value="">No sponsor</option>
-              {catalog.sponsors.map(s => <option key={s.id} value={s.id}>{s.name} ({s.perkClasses.join(', ')})</option>)}
+              {garage.visibleSponsors(team.sponsorId).map(s => <option key={s.id} value={s.id}>{s.name} ({s.perkClasses.join(', ')})</option>)}
             </select>
           </label>
           <label className="gl-check gl-span-2">

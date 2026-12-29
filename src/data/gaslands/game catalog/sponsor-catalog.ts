@@ -159,7 +159,67 @@ const homebrewSponsors: Sponsor[] = [
       'Gains a hazard when not Pushing It.',
       'Cannot willingly drop Gear.'
     ],
-  }
+  },
+  {
+    id: 'the-hive',
+    name: 'The Hive',
+    description: 'No cars here: a small squad of roughly car-sized insectoids. Each one uses the stats, special rules and cost of a similar-sized vehicle.',
+    perkClasses: ['Horror', 'Technology'],
+    notes: [
+      'Insectile Mobility: -1 Max Gear and +1 Handling.',
+      'Soft Insides: Cannot take BFG.',
+      'Buzzing Horde: Wall of Amplifiers only costs 2 Build Slots for middleweight or larger vehicles.',
+      'Fight or Flight Instinct: The first time this vehicle is involved in a collision, before the active vehicle declares its reaction, you may choose Fight or Flight for it. The bonus lasts the rest of the game.',
+      'Fight: +2 attack dice during Smash Attacks.',
+      'Flight: +1 evade die during Smash Attacks, and gain 1 fewer Hazard.',
+      'Burrow Ahead: When you pick a straight template, you may ignore all obstructions on it except those overlapping your ending position. If you do, shift down 1 Gear (min 1) and gain 1 Hazard, even if already in Gear 1.',
+      'Train Wreck Theory: When an enemy vehicle Wipes Out or Wrecks, place a "helpless crew" token within Short of it, not touching a friendly vehicle. A friendly whose template or ending position overlaps the token devours it and gains a Meal Token. (WIP: what Meal Tokens do is not decided yet.)',
+    ],
+    rules: {
+      gearMod: -1,
+      handlingMod: 1,
+      bannedItems: ['bfg'],
+      itemOverrides: { 'wall-of-amplifiers': { slots: 2, onlyWeights: ['middleweight', 'heavyweight'] } },
+    },
+  },
+  {
+    id: 'bookie',
+    name: 'Bookie',
+    description: 'Bookie Roy Weston owns most of the local casinos, though the legitimacy of his claim is up to speculation.',
+    perkClasses: ['Daring', 'Reckless'],
+    notes: [
+      'Cardshark: When this vehicle declares a smash attack with at least 2 attack dice, you may remove 2 of them to gain a Hustle token at the end of the attack.',
+      'Hustle: A vehicle with a Hustle token that is involved in a smash attack must remove it to add 4 Attack or Evade dice.',
+      'Suits: Assign each vehicle a Suit, one at a time: Club, Diamond, Spade or Heart. A Suit can\'t be picked again until all four are taken.',
+      'Clubs, Called Shot: If you make a shooting attack after resolving a move that includes a slide or spin, you may take 1 Hazard to reroll 1 Attack die.',
+      'Diamonds, Double Down: Starts with 2 Hazards and can never drop below 2. +3 Hull Points.',
+      'Spades, Flush Em Out: May use Movement Templates as if in 1 Gear higher. If so, take 1 Hazard before the Skid roll.',
+      'Hearts, Card Count: During a Skid Check, may take 1 Hazard to treat Handling as +1 (max 6).',
+      'Lucky Number 7: Having 7 Hazards at the end of your activation doesn\'t cause a Wipeout, and that vehicle gains a Lucky Token.',
+      'Cashing in: At the end of a Gear Phase, discard 3 Lucky Tokens for 1 Audience Vote, or 7 for 3 Audience Votes.',
+      'Treadless Snakeyes: If you roll a pair of Hazards, you may discard them. If you do, no rerolls.',
+    ],
+  },
+  {
+    id: 'klaus',
+    name: 'Klaus',
+    description: 'Klaus Nicholls is, as he describes himself, a delivery man in search of a new protege. His funding is a bit of a mystery, and he claims to have been in the critical delivery business for decades. He wants recruits who can prove themselves with rapid package delivery under stress, and what better test than the hectic thunderdome of Gaslands?',
+    perkClasses: ['Built', 'Tuning'],
+    notes: [
+      'The Big Man and his Little Helpers: Before the game, designate one vehicle as The Big Man. The rest are Little Helpers. Each gains perks for its designation.',
+      'A Time for Cheer: Start the game with 1 Audience Vote.',
+      'Presents for Everyone: At the end of a Gear Phase, if every enemy vehicle has a Package Token, remove them all and gain 1 Audience Vote for each one removed from an enemy.',
+      // WIP: what happens when a Package Token is removed. Two versions, pick one.
+      // 'Presents for Everyone: When a Package Token is removed from a vehicle, roll a D6. Friendly vehicles may reroll it once. On a 1, gain 1 Hazard at the start of its next activation. On a 2, take a Spin Token. On a 3, a Slide Token. On a 4-6, a Shift Token. After rolling Skid Dice, before resolving, a vehicle may discard one of these tokens to add that result to the roll.',
+      // 'Presents for Everyone: When a Package Token is removed from a vehicle, roll a Skid Die and store it on that vehicle\'s dashboard. Friendly vehicles may reroll it once. A stored Hazard gives 1 Hazard at the start of its next activation. Any other result may be discarded after rolling Skid Dice, before resolving, to add it to the roll.',
+      'Big Man, Celebrated Arrival: When The Big Man respawns, gain 1 Audience Vote.',
+      'Big Man, Executive Delivery: Targets of his weapons with Ammo add 2 Evade dice and take a Package Token. Vehicles affected by weapons he dropped take a Package Token. Sentry Gun can\'t benefit.',
+      'Big Man, Tight Squeeze: Once per round, when placing a Movement Template, may slide it sideways in parallel, as when adjusting a shooting template for Arc of Fire. This may avoid collisions or cause new ones.',
+      'Little Helper, Dedicated Workers: When a lightweight Little Helper respawns, it may do so within Medium of The Big Man.',
+      'Little Helper, Special Dispatch: When in a smash attack with another vehicle, put a Package Token on that vehicle if it doesn\'t already have one from you.',
+      'Little Helper, Workshop It: May buy the Workshop upgrade.',
+    ],
+  },
 ];
 
 const flagAsHomebrew = (sponsors: Sponsor[]): Sponsor[] =>
@@ -170,8 +230,14 @@ export const sponsors: Sponsor[] = [
   ...flagAsHomebrew(homebrewSponsors)
 ];
 
-const forSponsor = (sponsorId: string, items: Omit<CatalogItem, 'kind' | 'sponsorId'>[]): CatalogItem[] =>
-  items.map(item => ({ ...item, kind: 'upgrade', sponsorId }));
+/** Upgrades, unless an item says otherwise. */
+const forSponsor = (
+  sponsorId: string,
+  items: (Omit<CatalogItem, 'kind' | 'sponsorId' | 'homebrew'> & Partial<Pick<CatalogItem, 'kind'>>)[],
+): CatalogItem[] => {
+  const homebrew = homebrewSponsors.some(s => s.id === sponsorId) || undefined;
+  return items.map(item => ({ kind: 'upgrade', ...item, sponsorId, homebrew }));
+};
 
 const trailerNote = 'Adds Articulated, Ponderous and Piledriver. Stowage: declare each weapon as in the cab or on the trailer.';
 const cargoNote = (effect: string) => `Trailer cargo, one per trailer or War Rig. ${effect}`;
@@ -179,6 +245,7 @@ const cargoNote = (effect: string) => `Trailer cargo, one per trailer or War Rig
 /**
  * Upgrades only one sponsor sells, which the rulebook describes with the sponsor.
  * Mishkin's are in the main weapon and upgrade tables, marked mishkinOnly.
+ * Free 'sponsor' items mark which role a vehicle has when a sponsor's perks differ by vehicle.
  */
 export const sponsorItems: CatalogItem[] = [
   ...forSponsor('the-warden', [
@@ -216,6 +283,24 @@ export const sponsorItems: CatalogItem[] = [
     {
       id: 'cattle-hammer', name: 'Cattle-Hammer', slots: 0, cost: 0,
       note: cargoNote('During the Wipeout Step, including its collisions, treat current Gear as any value up to max Gear.'),
+    },
+  ]),
+  ...forSponsor('bookie', [
+    {
+      id: 'jump-start-gambit', name: 'Jump-Start Gambit', slots: 0, cost: 1,
+      note: 'At the start of the game or when this vehicle finishes a Wipeout, may roll a D6. On a 4+, jump-start to Gear 2 and gain 1 Hazard. On a 1, gain 1 Hazard.',
+    },
+    { id: 'suit-club', kind: 'sponsor', name: 'Suit: Club', slots: 0, cost: 0, note: 'Called Shot: shooting after a move with a slide or spin, may take 1 Hazard to reroll 1 Attack die.' },
+    { id: 'suit-diamond', kind: 'sponsor', name: 'Suit: Diamond', slots: 0, cost: 0, hullMod: 3, note: 'Double Down: starts with 2 Hazards and can never drop below 2.' },
+    { id: 'suit-spade', kind: 'sponsor', name: 'Suit: Spade', slots: 0, cost: 0, note: 'Flush Em Out: may use templates as if 1 Gear higher, taking 1 Hazard before the Skid roll.' },
+    { id: 'suit-heart', kind: 'sponsor', name: 'Suit: Heart', slots: 0, cost: 0, note: 'Card Count: in a Skid Check, may take 1 Hazard for +1 Handling (max 6).' },
+  ]),
+  ...forSponsor('klaus', [
+    { id: 'the-big-man', kind: 'sponsor', name: 'The Big Man', slots: 0, cost: 0, note: 'One per team. Celebrated Arrival, Executive Delivery, Tight Squeeze.' },
+    { id: 'little-helper', kind: 'sponsor', name: 'Little Helper', slots: 0, cost: 0, note: 'Dedicated Workers, Special Dispatch, Workshop It.' },
+    {
+      id: 'workshop', name: 'Workshop', slots: 2, cost: 3, slotsByType: { bike: 1, 'bike-with-sidecar': 1, buggy: 1 },
+      note: 'Little Helpers only. 1 slot on a Bike, Bike with Sidecar or Buggy. Before attacking, with The Big Man within Medium, may lose 1 Crew until end of activation to give him ammo for one Ammo 3 or Ammo 5 weapon.',
     },
   ]),
 ];

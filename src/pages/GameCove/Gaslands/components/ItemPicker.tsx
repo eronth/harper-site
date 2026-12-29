@@ -16,7 +16,7 @@ interface ItemPickerProps {
 
 /** Search-and-tap list of catalog items and perks, with a way to add a homebrew one on the spot. */
 export default function ItemPicker({ sponsor, type, onPick }: ItemPickerProps) {
-  const { catalog, saveCatalogEntry } = useGarage();
+  const { catalog, saveCatalogEntry, visibleSponsors } = useGarage();
   const [query, setQuery] = useState('');
   const [kind, setKind] = useState<LineKind | 'all'>('all');
   const [creating, setCreating] = useState(false);
@@ -24,12 +24,15 @@ export default function ItemPicker({ sponsor, type, onPick }: ItemPickerProps) {
   const q = query.trim().toLowerCase();
   const matches = (i: { kind: LineKind; name: string }) =>
     (kind === 'all' || i.kind === kind) && (!q || i.name.toLowerCase().includes(q));
+  const banned = (i: CatalogItem) => !!sponsor?.rules?.bannedItems?.includes(i.id);
   const onOffer = (i: CatalogItem) => {
+    if (banned(i)) return false;
     const onlyFor = exclusiveSponsorId(i);
     return !onlyFor || onlyFor === sponsor?.id;
   };
   // Named when a search finds nothing else, so nobody adds a custom copy of one
-  const offLimits = q ? catalog.items.filter(i => !onOffer(i) && matches(i)) : [];
+  const sellerHidden = (i: CatalogItem) => !!i.homebrew && !visibleSponsors().some(s => s.id === i.sponsorId);
+  const offLimits = q ? catalog.items.filter(i => !onOffer(i) && !sellerHidden(i) && matches(i)) : [];
   const options = [
     ...catalog.items.filter(onOffer).map(i => {
       const { cost, slots } = printedPrice(i, sponsor, type);
@@ -102,6 +105,7 @@ export default function ItemPicker({ sponsor, type, onPick }: ItemPickerProps) {
         ))}
         {!options.length && !offLimits.length && <li className="gl-empty">Nothing matches. Add it as a custom entry below.</li>}
         {!options.length && offLimits.map(i => {
+          if (banned(i)) return <li key={i.id} className="gl-empty">{sponsor?.name} can't take {i.name}.</li>;
           const onlyFor = exclusiveSponsorId(i);
           return <li key={i.id} className="gl-empty">{i.name} is only for {findSponsor(catalog, onlyFor)?.name ?? onlyFor} vehicles.</li>;
         })}

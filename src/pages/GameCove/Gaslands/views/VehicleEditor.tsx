@@ -116,7 +116,7 @@ export default function VehicleEditor() {
             <label className="gl-span-2">Sponsor
               <select value={draft.sponsorId ?? ''} onChange={e => set({ sponsorId: e.target.value || null })}>
                 <option value="">No sponsor{forTeam?.sponsorId ? ' (uses the team’s)' : ''}</option>
-                {catalog.sponsors.map(s => <option key={s.id} value={s.id}>{s.name} ({s.perkClasses.join(', ')})</option>)}
+                {garage.visibleSponsors(draft.sponsorId).map(s => <option key={s.id} value={s.id}>{s.name} ({s.perkClasses.join(', ')})</option>)}
               </select>
             </label>
           </div>

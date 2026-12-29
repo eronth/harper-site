@@ -29,6 +29,9 @@ export interface GarageApi {
   setDriver: (owner: Owner | null) => void;
   showAll: boolean;
   setShowAll: (on: boolean) => void;
+  showHomebrew: boolean;
+  setShowHomebrew: (on: boolean) => void;
+  visibleSponsors: (keepId?: string | null) => Sponsor[];
   /** Filters to the driver's own entries unless show-all is on. */
   visible: <T extends { owner: Owner }>(list: T[]) => T[];
 

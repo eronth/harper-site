@@ -67,10 +67,11 @@ export const specialRules = (i: CatalogItem) => [
 
 /** An item's cost and build slots after the sponsor's discounts and the item's own limits. */
 export function printedPrice(item: CatalogItem, sponsor?: Sponsor, type?: VehicleType) {
-  const override = sponsor?.rules?.itemOverrides?.[item.id];
+  const special = sponsor?.rules?.itemOverrides?.[item.id];
+  const override = !special?.onlyWeights || (type && special.onlyWeights.includes(type.weight)) ? special : undefined;
   let cost = override?.cost ?? item.cost;
   if (type && item.minVehicleCost !== undefined) cost = Math.max(cost, Math.min(0, item.minVehicleCost - type.cost));
-  return { cost, slots: override?.slots ?? item.slots };
+  return { cost, slots: override?.slots ?? (type && item.slotsByType?.[type.id]) ?? item.slots };
 }
 
 export function resolveItem(catalog: Catalog, line: VehicleItem, sponsor?: Sponsor, type?: VehicleType): ResolvedItem {
@@ -111,8 +112,8 @@ export function vehicleStats(vehicle: Vehicle, catalog: Catalog, teamSponsorId?:
     type,
     sponsor,
     hull: (type?.hull ?? 0) + sum(i => i.hullMod),
-    handling: (type?.handling ?? 0) + sum(i => i.handlingMod),
-    maxGear: (type?.maxGear ?? 0) + sum(i => i.gearMod),
+    handling: (type?.handling ?? 0) + sum(i => i.handlingMod) + (type && sponsor?.rules?.handlingMod || 0),
+    maxGear: (type?.maxGear ?? 0) + sum(i => i.gearMod) + (type && sponsor?.rules?.gearMod || 0),
     crew: (type?.crew ?? 0) + sum(i => i.crewMod),
     slotsUsed: lines.reduce((total, l) => total + Math.max(0, l.slots), 0),
     slotsMax: (type?.slots ?? 0) + lines.reduce((total, l) => total + Math.max(0, -l.slots), 0),
@@ -136,6 +137,7 @@ export function vehicleStats(vehicle: Vehicle, catalog: Catalog, teamSponsorId?:
     if (onlyFor && onlyFor !== sponsor?.id) {
       warn(`${l.name} is only for ${findSponsor(catalog, onlyFor)?.name ?? onlyFor} vehicles.`);
     }
+    if (sponsor?.rules?.bannedItems?.includes(l.item.id)) warn(`${sponsor.name} can't take ${l.name}.`);
     if (type && l.item.onlyWeights && !l.item.onlyWeights.includes(type.weight)) {
       warn(`${l.name} only fits ${l.item.onlyWeights.join(' or ')} vehicles.`);
     }

@@ -22,9 +22,12 @@ const tabIcons: Record<CatalogTab, LineKind> = {
 const tabs = Object.keys(tabNames) as CatalogTab[];
 
 export default function CatalogView() {
-  const { catalog, catalogOrigin, saveCatalogEntry, deleteCatalogEntry } = useGarage();
+  const { catalog, catalogOrigin, saveCatalogEntry, deleteCatalogEntry, visibleSponsors } = useGarage();
   const [tab, setTab] = useState<CatalogTab>('weapons');
   const [editing, setEditing] = useState<string | null>(null);
+
+  // A sponsor stays listed while it or one of its items is being edited, even if homebrew gets switched off
+  const listedSponsors = visibleSponsors(catalog.items.find(i => i.id === editing)?.sponsorId ?? editing);
 
   const done = () => setEditing(null);
 
@@ -190,11 +193,11 @@ export default function CatalogView() {
             <thead><tr><th>Sponsor</th><th>Perk classes</th><th>Sponsor perks</th><th /></tr></thead>
             <tbody>
               {editing === NEW && editRow(4, <SponsorForm onCancel={done} onSave={e => { saveCatalogEntry('sponsors', e); done(); }} />)}
-              {catalog.sponsors.map(s => (
+              {listedSponsors.map(s => (
                 <Fragment key={s.id}>
                   {editing === s.id ? editRow(4, <SponsorForm initial={s} onCancel={done} onSave={e => { saveCatalogEntry('sponsors', e); done(); }} />) : (
                     <tr>
-                      <td>{s.name}</td>
+                      <td>{s.name}{s.description && <div className="gl-table-sub">{s.description}</div>}</td>
                       <td>{s.perkClasses.join(', ')}</td>
                       <td><ul className="gl-table-list">{s.notes.map(n => <li key={n}>{n}</li>)}</ul></td>
                       {rowActions('sponsors', s)}

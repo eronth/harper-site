@@ -38,7 +38,7 @@ function FormButtons({ onCancel, canSave }: { onCancel: () => void; canSave: boo
 }
 
 export function CatalogItemForm({ initial, onSave, onCancel, defaultKind = 'weapon' }: FormProps<CatalogItem> & { defaultKind?: ItemKind }) {
-  const { catalog } = useGarage();
+  const { visibleSponsors } = useGarage();
   const freshId = useFreshId();
   const [item, setItem] = useState<CatalogItem>(
     initial ?? { id: '', kind: defaultKind, name: '', cost: 0, slots: defaultKind === 'weapon' || defaultKind === 'upgrade' ? 1 : 0 },
@@ -110,7 +110,7 @@ export function CatalogItemForm({ initial, onSave, onCancel, defaultKind = 'weap
             onChange={e => set(e.target.value ? { sponsorId: e.target.value, mishkinOnly: undefined } : { sponsorId: undefined })}
           >
             <option value="">Main tables</option>
-            {catalog.sponsors.map(s => <option key={s.id} value={s.id}>{s.name} only</option>)}
+            {visibleSponsors(item.sponsorId).map(s => <option key={s.id} value={s.id}>{s.name} only</option>)}
           </select>
         </label>
         {!item.sponsorId && (item.kind === 'weapon' || item.kind === 'upgrade') && (
@@ -269,6 +269,9 @@ export function SponsorForm({ initial, onSave, onCancel }: FormProps<Sponsor>) {
             ))}
           </div>
         </fieldset>
+        <label className="gl-span-all">Description
+          <textarea rows={2} value={sponsor.description ?? ''} onChange={e => set({ description: e.target.value || undefined })} />
+        </label>
         <label className="gl-span-all">Sponsor perks, one per line (your own words)
           <textarea rows={4} value={notesText} onChange={e => setNotesText(e.target.value)} />
         </label>
@@ -295,6 +298,8 @@ export function SponsorForm({ initial, onSave, onCancel }: FormProps<Sponsor>) {
         <label className="gl-span-2">Ammo rewrites
           <input value={ammoText} placeholder="e.g. 3=4" onChange={e => setAmmoText(e.target.value)} />
         </label>
+        <label>Handling ±<OptionalNumber label="Handling modifier" value={rules.handlingMod} placeholder={0} onChange={handlingMod => set({ rules: { ...rules, handlingMod } })} /></label>
+        <label>Max gear ±<OptionalNumber label="Max gear modifier" value={rules.gearMod} placeholder={0} onChange={gearMod => set({ rules: { ...rules, gearMod } })} /></label>
       </div>
       <FormButtons onCancel={onCancel} canSave={!!sponsor.name.trim() && hasTwoClasses} />
     </form>

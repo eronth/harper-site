@@ -61,12 +61,11 @@ export interface CatalogItem {
   gearMod?: number;
   crewMod?: number;
   note?: string;
-  /** Only Mishkin's vehicles may buy it, but it's listed in the main tables as the rulebook does. */
   mishkinOnly?: boolean;
-  /** Only this sponsor's vehicles may buy it, and it's listed with the sponsor instead of in the main tables. */
   sponsorId?: string;
-  /** Only fits vehicles of these weights. Absent = any. */
   onlyWeights?: Weight[];
+  slotsByType?: Record<string, number>;
+  homebrew?: boolean;
   /** For discounts: the item can't bring the vehicle's own cost below this. */
   minVehicleCost?: number;
 }
@@ -77,8 +76,13 @@ export interface SponsorRules {
   bannedWeights?: Weight[];
   /** Restricted vehicle type ids this sponsor may field. */
   allowedRestricted?: string[];
-  /** Different printed cost or build slots for ordinary items, by item id. */
-  itemOverrides?: Record<string, { cost?: number; slots?: number }>;
+  /** Different printed cost or build slots for ordinary items, by item id. onlyWeights limits it to those vehicles. */
+  itemOverrides?: Record<string, { cost?: number; slots?: number; onlyWeights?: Weight[] }>;
+  /** Ordinary items this sponsor's vehicles can't take, by item id. */
+  bannedItems?: string[];
+  /** Changes to every vehicle's stats. */
+  handlingMod?: number;
+  gearMod?: number;
 }
 
 export type PerkClass = 'Aggression' | 'Badass' | 'Built' | 'Daring' | 'Horror' | 'Military' |
@@ -101,6 +105,8 @@ export interface PerkEntry {
 export interface Sponsor {
   id: string;
   name: string;
+  /** Flavour: who they are, not what they do. */
+  description?: string;
   perkClasses: [PerkClass, PerkClass];
   notes: string[];
   rules?: SponsorRules;

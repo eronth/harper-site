@@ -24,6 +24,7 @@ export default function GarageProvider({ children }: React.PropsWithChildren) {
   const [local, setLocal] = useState<GarageData>(readGarage);
   const [driver, setDriverState] = useState<Owner | null>(() => readJSON<Owner | null>(storageKeys.driver, null));
   const [showAll, setShowAllState] = useState(() => readJSON(storageKeys.showAll, false));
+  const [showHomebrew, setShowHomebrewState] = useState(() => readJSON(storageKeys.showHomebrew, false));
 
   useEffect(() => writeJSON(storageKeys.garage, local), [local]);
 
@@ -45,6 +46,11 @@ export default function GarageProvider({ children }: React.PropsWithChildren) {
   const setShowAll = useCallback((on: boolean) => {
     setShowAllState(on);
     writeJSON(storageKeys.showAll, on);
+  }, []);
+
+  const setShowHomebrew = useCallback((on: boolean) => {
+    setShowHomebrewState(on);
+    writeJSON(storageKeys.showHomebrew, on);
   }, []);
 
   const catalog = useMemo(() => mergeCatalogs(builtInCatalog, sharedGarage.catalog, local.catalog), [local.catalog]);
@@ -85,6 +91,9 @@ export default function GarageProvider({ children }: React.PropsWithChildren) {
       setDriver,
       showAll,
       setShowAll,
+      showHomebrew,
+      setShowHomebrew,
+      visibleSponsors: keepId => catalog.sponsors.filter(s => showHomebrew || !s.homebrew || s.id === keepId),
       visible: list => (showAll || !driver ? list : list.filter(e => e.owner === driver)),
 
       saveVehicle: (vehicle: Vehicle) =>
@@ -133,7 +142,7 @@ export default function GarageProvider({ children }: React.PropsWithChildren) {
         return { vehicles: data.vehicles.length, teams: data.teams.length, catalog: catalogCount };
       },
     };
-  }, [catalog, vehicles, teams, local, driver, setDriver, showAll, setShowAll, originOf]);
+  }, [catalog, vehicles, teams, local, driver, setDriver, showAll, setShowAll, showHomebrew, setShowHomebrew, originOf]);
 
   return <GarageContext.Provider value={api}>{children}</GarageContext.Provider>;
 }

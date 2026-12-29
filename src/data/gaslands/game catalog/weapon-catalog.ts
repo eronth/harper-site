@@ -24,6 +24,7 @@ export const weapons: CatalogItem[] = addWeaponKind([
   { id: 'mortar',                  name: 'Mortar',                  range: 'double',      attack: '4D6',  slots: 1, cost: 4, ammo: 3 },
   { id: 'rockets',                 name: 'Rockets',                 range: 'double',      attack: '6D6',  slots: 2, cost: 5, ammo: 3 },
   { id: 'thumper',                 name: 'Thumper',                 range: 'medium',                      slots: 2, cost: 4, ammo: 1, electrical: true, mishkinOnly: true },
+  { id: 'wall-of-amplifiers',      name: 'Wall of Amplifiers',      range: 'medium',                      slots: 3, cost: 4 },
   { id: 'wrecking-ball',           name: 'Wrecking Ball',           range: 'short',       attack: '*',    slots: 3, cost: 2 },
   // Dropped
   { id: 'caltrop-dropper',         name: 'Caltrop Dropper',         range: 'dropped',     attack: '2D6', slots: 1, cost: 1, ammo: 3 },
