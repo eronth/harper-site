@@ -1,6 +1,6 @@
 import { perkClasses, type Catalog } from '../../types/gaslands-types';
 import { vehicleTypes } from './game catalog/vehicle-catalog';
-import { sponsors } from './game catalog/sponsor-catalog';
+import { sponsorItems, sponsors } from './game catalog/sponsor-catalog';
 import { weapons } from './game catalog/weapon-catalog';
 import { upgrades } from './game catalog/upgrade-catalog';
 import { perks } from './game catalog/perk-catalog';
@@ -19,7 +19,7 @@ import { perks } from './game catalog/perk-catalog';
 
 export const builtInCatalog: Catalog = {
   vehicleTypes,
-  items: [...weapons, ...upgrades],
+  items: [...weapons, ...upgrades, ...sponsorItems],
   perks,
   sponsors,
   perkClasses,
