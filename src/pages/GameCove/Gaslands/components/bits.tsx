@@ -1,0 +1,105 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
+import {
+  faCarSide, faCrosshairs, faMinus, faPlus, faSackDollar, faStar, faTriangleExclamation, faWrench,
+} from '@fortawesome/free-solid-svg-icons';
+import { lineKindNames, ownerNames, type LineKind, type Owner } from '../../../../types/gaslands-types';
+import type { Origin } from '../garage/garage-context';
+
+const kindIcons: Record<LineKind, IconDefinition> = {
+  weapon: faCrosshairs,
+  upgrade: faWrench,
+  perk: faStar,
+  special: faCarSide,
+  sponsor: faSackDollar,
+};
+
+export function KindIcon({ kind, title = lineKindNames[kind] }: { kind: LineKind; title?: string }) {
+  return (
+    <span className={`gl-kind gl-kind-${kind}`} title={title}>
+      <FontAwesomeIcon icon={kindIcons[kind]} fixedWidth />
+    </span>
+  );
+}
+
+export function OwnerBadge({ owner, short }: { owner: Owner; short?: boolean }) {
+  return (
+    <span className={`gl-owner gl-owner-${owner}`} title={`${ownerNames[owner]}'s`}>
+      {short ? ownerNames[owner][0] : ownerNames[owner]}
+    </span>
+  );
+}
+
+const originLabels: Record<Origin, string> = {
+  builtin: 'Rulebook',
+  shared: 'Shared',
+  modified: 'Edited here',
+  local: 'This device',
+};
+
+const originHelp: Record<Origin, string> = {
+  builtin: 'Built into the builder',
+  shared: 'From the shared garage file in the project',
+  modified: 'A shared entry with changes saved only on this device',
+  local: 'Saved only on this device. Export it to get it into the shared garage.',
+};
+
+export function OriginBadge({ origin }: { origin: Origin }) {
+  return <span className={`gl-origin gl-origin-${origin}`} title={originHelp[origin]}>{originLabels[origin]}</span>;
+}
+
+export function Warnings({ warnings }: { warnings: string[] }) {
+  if (!warnings.length) return null;
+  return (
+    <ul className="gl-warnings">
+      {warnings.map(w => (
+        <li key={w}><FontAwesomeIcon icon={faTriangleExclamation} /> {w}</li>
+      ))}
+    </ul>
+  );
+}
+
+interface StepperProps {
+  label: string;
+  value: number;
+  onChange: (value: number) => void;
+  min?: number;
+  max?: number;
+  /** Shown after the value, e.g. "/ 12". */
+  suffix?: string;
+  className?: string;
+}
+
+/** Big −/+ buttons sized for thumbs, for play mode. */
+export function Stepper({ label, value, onChange, min = 0, max = Infinity, suffix, className }: StepperProps) {
+  return (
+    <div className={`gl-stepper ${className ?? ''}`}>
+      <button type="button" aria-label={`${label} down`} disabled={value <= min} onClick={() => onChange(Math.max(min, value - 1))}>
+        <FontAwesomeIcon icon={faMinus} />
+      </button>
+      <div className="gl-stepper-value" aria-live="polite">
+        <span className="gl-stepper-label">{label}</span>
+        <span className="gl-stepper-number">{value}{suffix && <small> {suffix}</small>}</span>
+      </div>
+      <button type="button" aria-label={`${label} up`} disabled={value >= max} onClick={() => onChange(Math.min(max, value + 1))}>
+        <FontAwesomeIcon icon={faPlus} />
+      </button>
+    </div>
+  );
+}
+
+/** Number input that stays empty (and reports undefined) when cleared, so a catalog default shows through. */
+export function OptionalNumber({ value, placeholder, onChange, label }: {
+  value?: number; placeholder?: number | string; onChange: (v: number | undefined) => void; label: string;
+}) {
+  return (
+    <input
+      type="number"
+      inputMode="numeric"
+      aria-label={label}
+      value={value ?? ''}
+      placeholder={placeholder === undefined ? '' : String(placeholder)}
+      onChange={e => onChange(e.target.value === '' ? undefined : Number(e.target.value))}
+    />
+  );
+}

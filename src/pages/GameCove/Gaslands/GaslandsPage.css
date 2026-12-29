@@ -1,15 +1,1540 @@
-.gaslands-page .gaslands-placeholder {
+/*
+ * Gaslands Garage: its own asphalt-and-hazard-paint look, scoped to .gaslands-page.
+ * Teams carry --team-font and --team-accent (set inline from their style) into
+ * their headers, roster and play screen.
+ */
+
+.gaslands-page {
+  --gl-bg: #141518;
+  --gl-panel: #1d1f23;
+  --gl-panel-2: #26292e;
+  --gl-line: #3a3e46;
+  --gl-text: #ebe7df;
+  --gl-muted: #a29e95;
+  --gl-hazard: #f2b705;
+  --gl-rust: #e8590c;
+  --gl-danger: #fa5252;
+  --gl-ok: #51cf66;
+  --gl-owner-other-bg: #6741d9;
+  --gl-owner-other-text: #ffffff;
+  --gl-display: 'Oswald', 'Josefin Sans', sans-serif;
+  --gl-radius: 6px;
+  --team-accent: var(--gl-hazard);
+  --team-font: var(--gl-display);
+
+  color: var(--gl-text);
+  background:
+    radial-gradient(circle at 20% 0%, rgb(242 183 5 / 0.06), transparent 40%),
+    var(--gl-bg);
+  border-radius: 12px;
+  padding: 1rem 1.25rem 2rem;
+  font-variant-numeric: tabular-nums;
+
+  h1, h2, h3, h4 {
+    font-family: var(--gl-display);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--gl-text);
+    margin: 0;
+  }
+
+  h2 { font-size: 1.6rem; }
+  h3 { font-size: 1.15rem; }
+
+  p { color: var(--gl-muted); }
+  a { color: var(--gl-hazard); }
+
+  input, select, textarea {
+    font: inherit;
+    color: var(--gl-text);
+    background: var(--gl-bg);
+    border: 1px solid var(--gl-line);
+    border-radius: var(--gl-radius);
+    padding: 0.45rem 0.6rem;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+
+    &:focus-visible {
+      outline: 2px solid var(--gl-hazard);
+      outline-offset: 1px;
+    }
+  }
+
+  input[type='checkbox'] {
+    width: auto;
+    accent-color: var(--gl-hazard);
+  }
+
+  input[type='color'] {
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 2px;
+  }
+
+  textarea { resize: vertical; }
+
+  fieldset {
+    border: 1px solid var(--gl-line);
+    border-radius: var(--gl-radius);
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+  }
+
+  legend {
+    font-size: 0.8rem;
+    color: var(--gl-muted);
+    padding: 0 0.25rem;
+  }
+
+  code {
+    background: var(--gl-panel-2);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+  }
+
+  .game-cove-back-link { margin-bottom: 0.5rem; }
+}
+
+/* ===== Masthead, driver picker, tabs ===== */
+
+.gaslands-page .gl-masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.75rem;
+  border-radius: var(--gl-radius);
+  background: var(--gl-panel);
+  border-bottom: 6px solid transparent;
+  border-image: repeating-linear-gradient(-45deg, var(--gl-hazard) 0 12px, #111 12px 24px) 6;
+
+  h1 {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    line-height: 1;
+    margin: 0;
+
+    span { color: var(--gl-hazard); }
+  }
+}
+
+.gaslands-page .gl-driver {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.gaslands-page .gl-seg {
+  display: inline-flex;
+  border: 1px solid var(--gl-line);
+  border-radius: 999px;
+  overflow: hidden;
+
+  button {
+    font: inherit;
+    font-family: var(--gl-display);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.4rem 1rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--gl-muted);
+    cursor: pointer;
+
+    &.active.gl-owner-nic { background: var(--recommender-nic-bg); color: var(--recommender-nic-text); }
+    &.active.gl-owner-leslie { background: var(--recommender-leslie-bg); color: var(--recommender-leslie-text); }
+    &.active.gl-owner-other { background: var(--gl-owner-other-bg); color: var(--gl-owner-other-text); }
+  }
+}
+
+.gaslands-page .gl-tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--gl-line);
+  overflow-x: auto;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1rem;
+    color: var(--gl-muted);
+    text-decoration: none;
+    font-family: var(--gl-display);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+
+    &:hover { color: var(--gl-text); }
+    &.active { color: var(--gl-hazard); border-bottom-color: var(--gl-hazard); }
+  }
+}
+
+.gaslands-page .gl-welcome {
   text-align: center;
-  padding: 4rem 2rem;
+  padding: 3rem 1rem;
 
-  svg {
-    font-size: 3rem;
-    margin-bottom: 1rem;
-    color: var(--text-muted);
+  h2 { font-size: 2rem; }
+  p { max-width: 32rem; margin: 0.75rem auto 1.5rem; }
+}
+
+.gaslands-page .gl-welcome-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* ===== Buttons, chips, badges ===== */
+
+.gaslands-page .gl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font: inherit;
+  font-family: var(--gl-display);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  line-height: 1.2;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--gl-radius);
+  border: 1px solid var(--gl-line);
+  background: var(--gl-panel-2);
+  color: var(--gl-text);
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover:not(:disabled) { border-color: var(--gl-muted); }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+  &.active { border-color: var(--gl-hazard); color: var(--gl-hazard); }
+}
+
+.gaslands-page .gl-btn-primary {
+  background: var(--gl-hazard);
+  border-color: var(--gl-hazard);
+  color: #17140a;
+
+  &:hover:not(:disabled) { background: #ffc61a; border-color: #ffc61a; }
+}
+
+.gaslands-page .gl-btn-danger {
+  color: var(--gl-danger);
+  border-color: rgb(250 82 82 / 0.4);
+}
+
+.gaslands-page .gl-btn-small { padding: 0.3rem 0.6rem; font-size: 0.8rem; }
+.gaslands-page .gl-btn-icon { padding-inline: 0.6rem; }
+
+.gaslands-page .gl-btn-big {
+  font-size: 1.4rem;
+  padding: 1rem 2.5rem;
+  color: #fff;
+  border: 0;
+
+  &.gl-owner-nic { background: var(--recommender-nic-bg); }
+  &.gl-owner-leslie { background: var(--recommender-leslie-bg); }
+  &.gl-owner-other { background: var(--gl-owner-other-bg); }
+}
+
+.gaslands-page .gl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+
+  button {
+    font: inherit;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--gl-line);
+    background: transparent;
+    color: var(--gl-muted);
+    cursor: pointer;
+
+    &.active { background: var(--gl-text); color: var(--gl-bg); border-color: var(--gl-text); }
+    &.active .gl-kind { color: inherit; }
+  }
+}
+
+.gaslands-page .gl-owner {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  padding: 0.3em 0.55em;
+  border-radius: 999px;
+  flex-shrink: 0;
+
+  &.gl-owner-nic { background: var(--recommender-nic-bg); color: var(--recommender-nic-text); }
+  &.gl-owner-leslie { background: var(--recommender-leslie-bg); color: var(--recommender-leslie-text); }
+  &.gl-owner-other { background: var(--gl-owner-other-bg); color: var(--gl-owner-other-text); }
+}
+
+.gaslands-page .gl-origin,
+.gaslands-page .gl-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.2em 0.5em;
+  border-radius: 4px;
+  border: 1px solid var(--gl-line);
+  color: var(--gl-muted);
+  white-space: nowrap;
+}
+
+.gaslands-page .gl-tag { margin-left: 0.4rem; }
+.gaslands-page .gl-origin-local { color: var(--gl-hazard); border-color: rgb(242 183 5 / 0.5); }
+.gaslands-page .gl-origin-modified { color: var(--gl-rust); border-color: rgb(232 89 12 / 0.5); }
+.gaslands-page .gl-origin-shared { color: var(--gl-ok); border-color: rgb(81 207 102 / 0.4); }
+
+.gaslands-page .gl-kind {
+  display: inline-flex;
+  width: 1.25em;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gaslands-page .gl-kind-weapon { color: #ff6b6b; }
+.gaslands-page .gl-kind-upgrade { color: #74c0fc; }
+.gaslands-page .gl-kind-perk { color: var(--gl-hazard); }
+.gaslands-page .gl-kind-special { color: #b2f2bb; }
+.gaslands-page .gl-kind-sponsor { color: #e599f7; }
+
+.gaslands-page .gl-check {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  color: var(--gl-text);
+}
+
+.gaslands-page .gl-warnings {
+  list-style: none;
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--gl-danger);
+  background: rgb(250 82 82 / 0.08);
+  border-radius: 0 var(--gl-radius) var(--gl-radius) 0;
+  font-size: 0.85rem;
+  color: #ffa8a8;
+
+  li + li { margin-top: 0.2rem; }
+}
+
+.gaslands-page .gl-over { color: var(--gl-danger) !important; }
+.gaslands-page .gl-missing { color: var(--gl-danger); font-style: italic; }
+.gaslands-page .gl-hint { font-size: 0.85rem; color: var(--gl-muted); margin: 0.5rem 0; }
+.gaslands-page .gl-ok { color: var(--gl-ok); }
+.gaslands-page .gl-error { color: var(--gl-danger); }
+.gaslands-page .gl-empty { color: var(--gl-muted); font-style: italic; }
+
+.gaslands-page .gl-empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2rem 1rem;
+  border: 2px dashed var(--gl-line);
+  border-radius: var(--gl-radius);
+}
+
+.gaslands-page .gl-toast {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.6rem 0.9rem;
+  margin-bottom: 1rem;
+  border-radius: var(--gl-radius);
+  background: rgb(250 82 82 / 0.12);
+  border: 1px solid rgb(250 82 82 / 0.4);
+  color: #ffc9c9;
+}
+
+/* ===== Layout helpers ===== */
+
+.gaslands-page .gl-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin: 1rem 0;
+
+  h2, h3 { margin-right: auto; }
+}
+
+.gaslands-page .gl-search { max-width: 16rem; }
+
+.gaslands-page .gl-panel {
+  background: var(--gl-panel);
+  border: 1px solid var(--gl-line);
+  border-radius: var(--gl-radius);
+  padding: 1rem;
+  margin: 1rem 0;
+
+  > summary {
+    cursor: pointer;
+    font-family: var(--gl-display);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
   }
 
-  p {
-    max-width: 480px;
-    margin: 0 auto;
+  &[open] > summary { margin-bottom: 0.75rem; }
+  h3 { margin-bottom: 0.5rem; }
+}
+
+.gaslands-page .gl-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 0.75rem;
+
+  > label:not(.gl-check) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.8rem;
+    color: var(--gl-muted);
   }
+
+  .gl-span-2 { grid-column: span 2; }
+  .gl-span-all { grid-column: 1 / -1; }
+}
+
+.gaslands-page .gl-form-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  margin-top: 0.9rem;
+}
+
+.gaslands-page .gl-check-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-size: 0.9rem;
+}
+
+.gaslands-page .gl-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: var(--gl-muted);
+}
+
+/* ===== Unit card (after the spreadsheet's vehicle cards) ===== */
+
+.gaslands-page .gl-unit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 1rem;
+}
+
+.gaslands-page .gl-unit {
+  display: flex;
+  flex-direction: column;
+  background: var(--gl-panel);
+  border: 1px solid var(--gl-line);
+  border-top: 4px solid var(--team-accent);
+  border-radius: var(--gl-radius);
+  overflow: hidden;
+
+  &[draggable='true'] { cursor: grab; }
+}
+
+.gaslands-page .gl-unit-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--gl-panel-2);
+
+  .gl-owner { margin-top: 0.15rem; }
+
+  h3 {
+    font-family: var(--team-font);
+    font-size: 1.05rem;
+    text-transform: none;
+    letter-spacing: 0.01em;
+  }
+}
+
+.gaslands-page .gl-unit-names { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.gaslands-page .gl-unit-livery { color: var(--gl-muted); font-size: 0.85rem; }
+
+.gaslands-page .gl-unit-cans {
+  font-family: var(--gl-display);
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--team-accent);
+  white-space: nowrap;
+
+  small { font-size: 0.8rem; color: var(--gl-muted); }
+}
+
+.gaslands-page .gl-unit-body {
+  display: grid;
+  grid-template-columns: minmax(7rem, 2fr) 3fr;
+  border-bottom: 1px solid var(--gl-line);
+}
+
+.gaslands-page .gl-unit-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.5rem 0.75rem;
+  border-right: 1px solid var(--gl-line);
+  font-size: 0.85rem;
+
+}
+
+.gaslands-page .gl-unit-hull { margin: auto 0; }
+
+.gaslands-page .gl-unit-hull-count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+
+  span { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gl-muted); }
+  strong { font-family: var(--gl-display); font-size: 1.45rem; font-weight: 400; line-height: 1.3; }
+}
+
+.gaslands-page .gl-unit-type { font-weight: 600; }
+.gaslands-page .gl-unit-sponsor { color: var(--gl-muted); }
+.gaslands-page .gl-unit-weight { color: var(--gl-muted); text-align: center; font-size: 0.8rem; }
+
+.gaslands-page .gl-unit-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 0.35rem 0.25rem;
+    border-bottom: 1px solid var(--gl-line);
+
+    &:nth-child(odd) { border-right: 1px solid var(--gl-line); }
+    &:nth-last-child(-n + 2) { border-bottom: 0; }
+  }
+
+  dt { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gl-muted); }
+  dd { margin: 0; font-family: var(--gl-display); font-size: 1.45rem; line-height: 1.15; }
+}
+
+.gaslands-page .gl-unit-section-label {
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.25rem;
+  background: var(--gl-panel-2);
+  border-bottom: 1px solid var(--gl-line);
+}
+
+.gaslands-page .gl-unit-items {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.2rem 0.75rem;
+  font-size: 0.88rem;
+  /* Takes up the slack so footers line up along a row */
+  flex: 1;
+  align-content: start;
+
+  li { display: flex; align-items: baseline; gap: 0.35rem; }
+}
+
+.gaslands-page .gl-ammo-tag {
+  font-size: 0.75rem;
+  color: var(--gl-muted);
+  margin-left: auto;
+}
+
+.gaslands-page .gl-unit .gl-warnings { margin: 0 0.75rem 0.5rem; }
+
+.gaslands-page .gl-unit-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-top: 1px solid var(--gl-line);
+}
+
+.gaslands-page .gl-unit-actions {
+  display: flex;
+  gap: 0.35rem;
+  margin-left: auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* Hull boxes */
+.gaslands-page .gl-hull {
+  display: grid;
+  grid-template-columns: repeat(var(--hull-row), minmax(0, 10px));
+  grid-template-rows: repeat(2, 14px);
+  gap: 3px;
+}
+
+.gaslands-page .gl-pip {
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--gl-text);
+  border: 0;
+  padding: 0;
+}
+
+.gaslands-page .gl-pip-hit {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--gl-danger);
+}
+
+.gaslands-page .gl-hull-interactive {
+  grid-template-columns: repeat(var(--hull-row), minmax(0, 30px));
+  grid-template-rows: repeat(2, 34px);
+  gap: 6px;
+
+  .gl-pip {
+    cursor: pointer;
+    background: var(--gl-text);
+    position: relative;
+  }
+
+  .gl-pip-hit {
+    background: #3a1515;
+    box-shadow: inset 0 0 0 2px var(--gl-danger);
+
+    &::after {
+      content: '✕';
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--gl-danger);
+      font-weight: 700;
+    }
+  }
+}
+
+/* ===== Teams ===== */
+
+.gaslands-page .gl-teams-layout {
+  display: grid;
+  grid-template-columns: 1fr 17rem;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.gaslands-page .gl-team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 1rem;
+}
+
+.gaslands-page .gl-team-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--team-accent) 14%, transparent), transparent 55%),
+    var(--gl-panel);
+  border: 1px solid var(--gl-line);
+  border-left: 5px solid var(--team-accent);
+  border-radius: var(--gl-radius);
+  transition: transform 0.15s, box-shadow 0.15s;
+
+  header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  footer {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+
+    .gl-btn { flex: 1; }
+  }
+}
+
+.gaslands-page .gl-team-name {
+  font-family: var(--team-font);
+  color: var(--team-accent);
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+
+.gaslands-page .gl-team-sponsor { color: var(--gl-muted); font-size: 0.9rem; }
+
+.gaslands-page .gl-team-cans {
+  font-family: var(--gl-display);
+  font-size: 2.4rem;
+  line-height: 1;
+
+  small { font-size: 1rem; color: var(--gl-muted); }
+}
+
+.gaslands-page .gl-team-roster {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+
+  li {
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: var(--gl-panel-2);
+  }
+
+  li.gl-empty { background: transparent; border: 1px dashed var(--gl-line); }
+}
+
+.gaslands-page .gl-team-pits {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.5rem;
+  border: 1px dashed var(--gl-line);
+  border-radius: var(--gl-radius);
+
+  li { color: var(--gl-muted); }
+  li.gl-empty { border: 0; padding-left: 0; }
+}
+
+.gaslands-page .gl-team-pits-label { color: var(--gl-muted); font-size: 0.8rem; }
+
+.gaslands-page .gl-team-warn { color: #ffa8a8; font-size: 0.85rem; }
+
+.gaslands-page .gl-drop-over {
+  outline: 3px dashed var(--gl-hazard);
+  outline-offset: 3px;
+  transform: scale(1.01);
+}
+
+.gaslands-page .gl-rack {
+  position: sticky;
+  top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  padding: 0.9rem;
+  background: var(--gl-panel);
+  border: 1px solid var(--gl-line);
+  border-radius: var(--gl-radius);
+
+  .gl-hint { margin: 0 0 0.4rem; }
+}
+
+.gaslands-page .gl-chip-vehicle,
+.gaslands-page .gl-add-list button {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  grid-template-areas: 'grip name cans owner' 'grip meta cans owner';
+  align-items: center;
+  column-gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  background: var(--gl-panel-2);
+  border: 1px solid var(--gl-line);
+  border-radius: var(--gl-radius);
+  color: var(--gl-text);
+  font: inherit;
+  text-align: left;
+
+  > :first-child { grid-area: grip; color: var(--gl-muted); }
+  .gl-chip-name { grid-area: name; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gl-chip-meta { grid-area: meta; font-size: 0.75rem; color: var(--gl-muted); }
+  .gl-chip-cans { grid-area: cans; font-family: var(--gl-display); font-size: 1.1rem; }
+  .gl-owner { grid-area: owner; }
+}
+
+.gaslands-page .gl-chip-vehicle { cursor: grab; }
+
+.gaslands-page .gl-add-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 0.5rem;
+
+  button {
+    width: 100%;
+    cursor: pointer;
+    min-height: 3rem;
+
+    &:hover:not(:disabled) { border-color: var(--gl-hazard); }
+    &:disabled { opacity: 0.55; cursor: not-allowed; }
+    &:disabled .gl-chip-meta { color: #ffa8a8; }
+  }
+}
+
+.gaslands-page .gl-team-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--gl-radius);
+  background:
+    linear-gradient(120deg, color-mix(in srgb, var(--team-accent) 22%, transparent), transparent 60%),
+    var(--gl-panel);
+  border: 1px solid var(--gl-line);
+  border-bottom: 4px solid var(--team-accent);
+
+  .gl-team-name { font-size: clamp(1.8rem, 5vw, 2.6rem); }
+}
+
+.gaslands-page .gl-team-banner-cans {
+  margin-left: auto;
+  font-family: var(--gl-display);
+  font-size: 2.2rem;
+  line-height: 1;
+
+  small { font-size: 1rem; color: var(--gl-muted); }
+}
+
+.gaslands-page .gl-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.gaslands-page .gl-swatch {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  padding: 0;
+  cursor: pointer;
+
+  &.active { border-color: var(--gl-text); box-shadow: 0 0 0 2px var(--gl-bg) inset; }
+}
+
+.gaslands-page .gl-sponsor-sheet {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: var(--gl-radius);
+  background: var(--gl-panel);
+  border: 1px solid var(--gl-line);
+  text-align: center;
+
+  ul { list-style: none; margin: 0.5rem 0 0; padding: 0; color: var(--gl-muted); font-size: 0.92rem; }
+}
+
+.gaslands-page .gl-sponsor-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.5rem;
+  font-family: var(--gl-display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.gaslands-page .gl-team-notes { white-space: pre-wrap; }
+.gaslands-page .gl-roster { min-height: 6rem; border-radius: var(--gl-radius); }
+
+.gaslands-page .gl-chips + .gl-add-list { margin-top: 0.6rem; }
+
+.gaslands-page .gl-slot { margin-top: 1rem; }
+
+.gaslands-page .gl-slot-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 2px solid var(--team-accent);
+
+  .gl-hint { margin: 0; }
+}
+
+.gaslands-page .gl-slot-pits {
+  .gl-slot-head { border-bottom: 2px dashed var(--gl-line); }
+  .gl-unit:not(:hover, :focus-within) { opacity: 0.7; }
+}
+
+/* ===== Vehicle editor ===== */
+
+.gaslands-page .gl-editor-layout {
+  display: grid;
+  grid-template-columns: 1fr minmax(300px, 380px);
+  gap: 1.5rem;
+  align-items: start;
+
+  h3 { margin: 1.25rem 0 0.5rem; }
+}
+
+.gaslands-page .gl-editor-preview {
+  position: sticky;
+  top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.gaslands-page .gl-editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  .gl-btn-primary { flex: 1 1 100%; padding-block: 0.75rem; font-size: 1.05rem; }
+}
+
+.gaslands-page .gl-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.gaslands-page .gl-line {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr 4rem 4rem 4rem auto;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.4rem 0.5rem;
+  background: var(--gl-panel);
+  border: 1px solid var(--gl-line);
+  border-radius: var(--gl-radius);
+
+  input[type='number'] { text-align: center; padding-inline: 0.25rem; }
+}
+
+.gaslands-page .gl-line-head {
+  background: transparent;
+  border: 0;
+  padding-block: 0;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gl-muted);
+  text-align: center;
+
+  span:nth-child(2) { text-align: left; }
+}
+
+.gaslands-page .gl-line-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.4rem;
+  min-width: 0;
+
+  small { color: var(--gl-muted); }
+}
+
+.gaslands-page .gl-line-note {
+  flex-basis: 100%;
+  padding: 0.2rem 0.4rem !important;
+  font-size: 0.8rem !important;
+  background: transparent !important;
+  border-style: dashed !important;
+}
+
+.gaslands-page .gl-line-buttons {
+  display: flex;
+  gap: 0.15rem;
+
+  button {
+    background: transparent;
+    border: 0;
+    color: var(--gl-muted);
+    padding: 0.35rem;
+    cursor: pointer;
+    border-radius: 4px;
+
+    &:hover:not(:disabled) { color: var(--gl-text); background: var(--gl-panel-2); }
+    &:disabled { opacity: 0.3; cursor: default; }
+  }
+}
+
+.gaslands-page .gl-picker {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border: 1px dashed var(--gl-line);
+  border-radius: var(--gl-radius);
+
+  h4 { margin-bottom: 0.5rem; }
+}
+
+.gaslands-page .gl-picker-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.gaslands-page .gl-picker-list {
+  list-style: none;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  max-height: 18rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font: inherit;
+    text-align: left;
+    padding: 0.45rem 0.6rem;
+    background: var(--gl-panel);
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: var(--gl-text);
+    cursor: pointer;
+
+    &:hover { border-color: var(--gl-hazard); }
+  }
+}
+
+.gaslands-page .gl-picker-name { flex: 1; min-width: 0; }
+
+.gaslands-page .gl-picker-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem 0.6rem;
+  font-size: 0.78rem;
+  color: var(--gl-muted);
+
+  strong { color: var(--gl-text); }
+}
+
+/* ===== Catalog & share ===== */
+
+.gaslands-page .gl-table-wrap { overflow-x: auto; }
+
+.gaslands-page .gl-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+
+  th, td {
+    padding: 0.45rem 0.6rem;
+    border-bottom: 1px solid var(--gl-line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gl-muted);
+  }
+
+  tbody tr:hover { background: var(--gl-panel); }
+}
+
+.gaslands-page .gl-table-sub { font-size: 0.78rem; color: var(--gl-muted); }
+.gaslands-page .gl-table-list { margin: 0; padding-left: 1rem; }
+
+.gaslands-page .gl-row-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+}
+
+/* Editing in place: the catalog form, tightened up to sit in a table row. */
+.gaslands-page .gl-edit-row {
+  &, &:hover { background: var(--gl-panel); }
+
+  > td {
+    padding: 0.6rem;
+    box-shadow: inset 3px 0 var(--gl-hazard);
+  }
+
+  .gl-form-grid {
+    grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+    gap: 0.4rem 0.6rem;
+    align-items: end;
+
+    > label:not(.gl-check) { gap: 0.1rem; font-size: 0.72rem; }
+  }
+
+  input:not([type='checkbox']), select, textarea { padding: 0.25rem 0.45rem; font-size: 0.85rem; }
+  fieldset { padding: 0.15rem 0.6rem 0.35rem; }
+  .gl-check, .gl-check-row { font-size: 0.82rem; }
+  .gl-check-row { gap: 0.2rem 0.8rem; }
+  .gl-form-buttons { margin-top: 0.5rem; }
+  .gl-form-buttons .gl-btn { padding: 0.3rem 0.7rem; font-size: 0.8rem; }
+}
+
+.gaslands-page .gl-code {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 0.8rem;
+  margin-top: 0.75rem;
+}
+
+.gaslands-page .gl-steps { color: var(--gl-muted); padding-left: 1.25rem; }
+
+/* ===== Play mode ===== */
+
+.gaslands-page.gl-playing { padding: 0 0.75rem 3rem; }
+
+.gaslands-page .gl-play-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 -0.75rem;
+  padding: 0.6rem 0.75rem;
+  background: color-mix(in srgb, var(--gl-bg) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 3px solid var(--team-accent);
+
+  .gl-team-name {
+    font-size: clamp(1.3rem, 5vw, 2rem);
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.gaslands-page .gl-play-bar-cans {
+  font-family: var(--gl-display);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--gl-text);
+  white-space: nowrap;
+}
+
+.gaslands-page .gl-play-jump {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding: 0.75rem 0 0.5rem;
+  scrollbar-width: thin;
+
+  a {
+    flex: 0 0 auto;
+    min-width: 7.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.4rem 0.6rem;
+    background: var(--gl-panel);
+    border: 1px solid var(--gl-line);
+    border-radius: var(--gl-radius);
+    color: var(--gl-text);
+    text-decoration: none;
+    font-size: 0.8rem;
+  }
+
+  a.gl-dead { opacity: 0.5; }
+}
+
+.gaslands-page .gl-jump-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 10rem; }
+.gaslands-page .gl-jump-meta { color: var(--gl-muted); font-size: 0.72rem; }
+
+.gaslands-page .gl-jump-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: #3a1515;
+  overflow: hidden;
+
+  span { display: block; height: 100%; background: var(--gl-ok); transition: width 0.2s; }
+}
+
+.gaslands-page .gl-play-counters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.5rem 0;
+}
+
+.gaslands-page .gl-counter {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.5rem;
+  background: var(--gl-panel);
+  border: 1px solid var(--gl-line);
+  border-radius: var(--gl-radius);
+
+  .gl-stepper button { width: 2.5rem; height: 2.5rem; }
+}
+
+.gaslands-page .gl-counter-icon { color: var(--team-accent); }
+
+.gaslands-page .gl-counter-add {
+  display: flex;
+  gap: 0.35rem;
+  flex: 1 1 12rem;
+  max-width: 18rem;
+}
+
+.gaslands-page .gl-play-sponsor {
+  padding: 0.6rem 0.9rem;
+  margin: 0.5rem 0;
+
+  ul { margin: 0; padding-left: 1.1rem; color: var(--gl-muted); font-size: 0.92rem; }
+}
+
+.gaslands-page .gl-play-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.gaslands-page .gl-play-card {
+  scroll-margin-top: 4.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.9rem;
+  background: var(--gl-panel);
+  border: 1px solid var(--gl-line);
+  border-top: 5px solid var(--team-accent);
+  border-radius: var(--gl-radius);
+  transition: opacity 0.2s, filter 0.2s;
+
+  &.gl-wrecked { filter: grayscale(0.85); opacity: 0.75; }
+  &.gl-burning { box-shadow: 0 0 0 2px #ff6b00, 0 0 22px rgb(255 107 0 / 0.35); }
+}
+
+.gaslands-page .gl-play-card-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 0.5rem 0.75rem;
+
+  h3 {
+    font-family: var(--team-font);
+    font-size: 1.35rem;
+    text-transform: none;
+    letter-spacing: 0.01em;
+    line-height: 1.15;
+  }
+}
+
+.gaslands-page .gl-play-sub { color: var(--gl-muted); font-size: 0.82rem; }
+
+.gaslands-page .gl-play-cans {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  span { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gl-muted); }
+  strong { font-family: var(--gl-display); font-size: 1.9rem; font-weight: 400; line-height: 1; color: var(--team-accent); }
+}
+
+/* Sits under the name and cans so long names get the full width and don't wrap */
+.gaslands-page .gl-play-fixed {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+
+  > div { display: flex; align-items: baseline; gap: 0.4rem; }
+  dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gl-muted); }
+  dd { margin: 0; font-family: var(--gl-display); font-size: 1.35rem; line-height: 1.1; }
+}
+
+.gaslands-page .gl-play-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.gaslands-page .gl-play-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gl-muted);
+}
+
+.gaslands-page .gl-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  > button {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    width: 3.25rem;
+    height: 3.25rem;
+    flex-shrink: 0;
+    border-radius: var(--gl-radius);
+    border: 1px solid var(--gl-line);
+    background: var(--gl-panel-2);
+    color: var(--gl-text);
+    font-size: 1.2rem;
+    cursor: pointer;
+    touch-action: manipulation;
+
+    &:active:not(:disabled) { background: var(--team-accent); color: #111; }
+    &:disabled { opacity: 0.35; }
+  }
+}
+
+.gaslands-page .gl-stepper-value {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+  min-width: 4.5rem;
+}
+
+.gaslands-page .gl-stepper-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gl-muted);
+  white-space: nowrap;
+}
+
+.gaslands-page .gl-stepper-number {
+  font-family: var(--gl-display);
+  font-size: 1.8rem;
+
+  small { font-size: 1rem; color: var(--gl-muted); }
+}
+
+.gaslands-page .gl-stepper-damage .gl-stepper-number { color: #ff8787; }
+
+.gaslands-page .gl-gears {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+
+  button {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    line-height: 1;
+    height: 3rem;
+    font-family: var(--gl-display);
+    font-size: 1.3rem;
+    border-radius: var(--gl-radius);
+    border: 1px solid var(--gl-line);
+    background: var(--gl-panel-2);
+    color: var(--gl-muted);
+    cursor: pointer;
+    touch-action: manipulation;
+
+    &.active {
+      background: var(--team-accent);
+      border-color: var(--team-accent);
+      color: #111;
+      font-weight: 700;
+    }
+
+    &:disabled { opacity: 0.3; cursor: not-allowed; }
+  }
+}
+
+.gaslands-page .gl-hazard-track {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+
+  span {
+    height: 8px;
+    border-radius: 2px;
+    background: var(--gl-panel-2);
+
+    &.on { background: var(--gl-hazard); }
+    &.on:nth-child(n + 4) { background: var(--gl-rust); }
+    &.on:nth-child(6) { background: var(--gl-danger); }
+  }
+}
+
+.gaslands-page .gl-banner {
+  text-align: center;
+  font-family: var(--gl-display);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  padding: 0.35rem;
+  border-radius: var(--gl-radius);
+}
+
+.gaslands-page .gl-banner-wrecked { background: #000; color: var(--gl-danger); border: 1px solid var(--gl-danger); }
+
+.gaslands-page .gl-banner-wipeout {
+  color: #111;
+  background: repeating-linear-gradient(-45deg, var(--gl-hazard) 0 10px, #e8a800 10px 20px);
+  font-weight: 700;
+  animation: gl-pulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes gl-pulse {
+  from { opacity: 0.75; }
+  to { opacity: 1; }
+}
+
+.gaslands-page .gl-play-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem 0.75rem;
+    padding: 0.4rem 0.5rem;
+    background: var(--gl-panel-2);
+    border-radius: var(--gl-radius);
+  }
+}
+
+.gaslands-page .gl-play-item-name {
+  flex: 1 1 7rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 0.1rem 0.45rem;
+
+  small { grid-column: 2; color: var(--gl-muted); font-size: 0.8rem; }
+}
+
+.gaslands-page .gl-play-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.gaslands-page .gl-ammo {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.gaslands-page .gl-ammo-pip {
+  width: 1.6rem;
+  height: 1.9rem;
+  padding: 0;
+  border-radius: 40% 40% 4px 4px;
+  border: 1.5px solid var(--gl-line);
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+
+  &.gl-ammo-full { background: var(--gl-hazard); border-color: var(--gl-hazard); }
+}
+
+.gaslands-page .gl-ammo-left {
+  font-size: 0.75rem;
+  color: var(--gl-muted);
+  min-width: 2.8rem;
+  text-align: right;
+}
+
+.gaslands-page .gl-conditions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.gaslands-page .gl-condition {
+  flex: 1 1 auto;
+  min-height: 2.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font: inherit;
+  font-size: 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--gl-line);
+  background: transparent;
+  color: var(--gl-muted);
+  cursor: pointer;
+  touch-action: manipulation;
+
+  &[aria-pressed='true'] { color: #111; font-weight: 600; }
+  &.gl-condition-on-fire[aria-pressed='true'] { background: #ff6b00; border-color: #ff6b00; }
+  &.gl-condition-glued[aria-pressed='true'] { background: #a9e34b; border-color: #a9e34b; }
+  &.gl-condition-wrecked[aria-pressed='true'] { background: var(--gl-danger); border-color: var(--gl-danger); }
+}
+
+.gaslands-page .gl-play-note { font-size: 0.9rem; }
+
+/* ===== Small screens ===== */
+
+@media (max-width: 900px) {
+  .gaslands-page .gl-teams-layout { grid-template-columns: 1fr; }
+  .gaslands-page .gl-rack { display: none; }
+  .gaslands-page .gl-editor-layout { grid-template-columns: 1fr; }
+  .gaslands-page .gl-editor-preview { position: static; }
+}
+
+@media (max-width: 600px) {
+  .gaslands-page { padding: 0.75rem 0.6rem 1.5rem; border-radius: 0; }
+  .gaslands-page .gl-form-grid .gl-span-2 { grid-column: 1 / -1; }
+  .gaslands-page .gl-search { max-width: none; flex: 1 1 100%; order: 3; }
+
+  .gaslands-page .gl-line {
+    grid-template-columns: 1.5rem 1fr 1fr 1fr;
+    grid-template-areas: 'icon name name name' '. ammo slots cans' '. buttons buttons buttons';
+
+    > :nth-child(1) { grid-area: icon; }
+    > :nth-child(2) { grid-area: name; }
+    > :nth-child(3) { grid-area: ammo; }
+    > :nth-child(4) { grid-area: slots; }
+    > :nth-child(5) { grid-area: cans; }
+    > :nth-child(6) { grid-area: buttons; justify-content: flex-end; }
+  }
+
+  .gaslands-page .gl-line-head { display: none; }
+  .gaslands-page .gl-team-banner-cans { margin-left: 0; }
 }
