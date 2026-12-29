@@ -1,8 +1,8 @@
 import { createContext, useContext } from 'react';
 import type { Catalog, GarageData, Owner, PerkEntry, Sponsor, Team, Vehicle, VehicleType, CatalogItem } from '../../../../types/gaslands-types';
 
-/** shared: straight from the project file. modified: a shared entry edited on this device. local: only on this device. */
-export type Origin = 'builtin' | 'shared' | 'modified' | 'local';
+/** homebrew: built in, but not from the rulebook. shared: straight from the project file. modified: a shared entry edited on this device. local: only on this device. */
+export type Origin = 'builtin' | 'homebrew' | 'shared' | 'modified' | 'local';
 
 export type CatalogSection = 'items' | 'perks' | 'vehicleTypes' | 'sponsors';
 export const catalogSections: CatalogSection[] = ['items', 'perks', 'vehicleTypes', 'sponsors'];

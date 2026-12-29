@@ -75,9 +75,10 @@ export default function GarageProvider({ children }: React.PropsWithChildren) {
       catalogOrigin: (section: CatalogSection, id: string) => {
         const inLocal = (local.catalog[section] ?? []).some(e => e.id === id);
         const inShared = (sharedGarage.catalog[section] ?? []).some(e => e.id === id);
-        const inBuiltIn = (builtInCatalog[section] as { id: string }[]).some(e => e.id === id);
-        if (inLocal) return inShared || inBuiltIn ? 'modified' : 'local';
-        return inShared ? 'shared' : 'builtin';
+        const builtIn = (builtInCatalog[section] as { id: string; homebrew?: boolean }[]).find(e => e.id === id);
+        if (inLocal) return inShared || builtIn ? 'modified' : 'local';
+        if (inShared) return 'shared';
+        return builtIn?.homebrew ? 'homebrew' : 'builtin';
       },
 
       driver,
