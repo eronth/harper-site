@@ -48,6 +48,7 @@ export interface CatalogItem {
   kind: ItemKind;
   name: string;
   cost: number;
+  /** Build slots taken. Negative adds slots to the vehicle, e.g. a trailer. */
   slots: number;
   /** Shots before the weapon or upgrade runs dry. Absent = unlimited. */
   ammo?: number;
@@ -60,7 +61,14 @@ export interface CatalogItem {
   gearMod?: number;
   crewMod?: number;
   note?: string;
+  /** Only Mishkin's vehicles may buy it, but it's listed in the main tables as the rulebook does. */
   mishkinOnly?: boolean;
+  /** Only this sponsor's vehicles may buy it, and it's listed with the sponsor instead of in the main tables. */
+  sponsorId?: string;
+  /** Only fits vehicles of these weights. Absent = any. */
+  onlyWeights?: Weight[];
+  /** For discounts: the item can't bring the vehicle's own cost below this. */
+  minVehicleCost?: number;
 }
 
 export interface SponsorRules {
@@ -69,6 +77,8 @@ export interface SponsorRules {
   bannedWeights?: Weight[];
   /** Restricted vehicle type ids this sponsor may field. */
   allowedRestricted?: string[];
+  /** Different printed cost or build slots for ordinary items, by item id. */
+  itemOverrides?: Record<string, { cost?: number; slots?: number }>;
 }
 
 export type PerkClass = 'Aggression' | 'Badass' | 'Built' | 'Daring' | 'Horror' | 'Military' |
