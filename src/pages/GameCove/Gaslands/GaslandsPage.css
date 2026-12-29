@@ -300,6 +300,7 @@
 .gaslands-page .gl-tag { margin-left: 0.4rem; }
 .gaslands-page .gl-origin-local { color: var(--gl-hazard); border-color: rgb(242 183 5 / 0.5); }
 .gaslands-page .gl-origin-modified { color: var(--gl-rust); border-color: rgb(232 89 12 / 0.5); }
+.gaslands-page .gl-origin-homebrew { color: #e599f7; border-color: rgb(229 153 247 / 0.4); }
 .gaslands-page .gl-origin-shared { color: var(--gl-ok); border-color: rgb(81 207 102 / 0.4); }
 
 .gaslands-page .gl-kind {
@@ -1068,7 +1069,19 @@
   tbody tr:hover { background: var(--gl-panel); }
 }
 
+.gaslands-page .gl-table .gl-group-row {
+  &:hover { background: none; }
+
+  th {
+    padding-top: 1.5rem;
+    border-bottom: 2px solid var(--gl-hazard);
+    font-size: 1.4rem;
+    color: var(--gl-hazard);
+  }
+}
+
 .gaslands-page .gl-table-sub { font-size: 0.78rem; color: var(--gl-muted); }
+.gaslands-page .gl-table .gl-sponsor-item { padding-left: 1.75rem; }
 .gaslands-page .gl-table-list { margin: 0; padding-left: 1rem; }
 
 .gaslands-page .gl-row-actions {

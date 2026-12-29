@@ -18,6 +18,7 @@ function SponsorSheet({ sponsorId }: { sponsorId: string | null }) {
   const { catalog } = useGarage();
   const sponsor = catalog.sponsors.find(s => s.id === sponsorId);
   if (!sponsor) return null;
+  const sells = catalog.items.filter(i => i.sponsorId === sponsor.id);
   return (
     <div className="gl-sponsor-sheet">
       <div className="gl-sponsor-head">
@@ -25,6 +26,7 @@ function SponsorSheet({ sponsorId }: { sponsorId: string | null }) {
         <span>Perks: {sponsor.perkClasses.join(' and ') || '—'}</span>
       </div>
       {sponsor.notes.length > 0 && <ul>{sponsor.notes.map(n => <li key={n}>{n}</li>)}</ul>}
+      {sells.length > 0 && <p className="gl-hint">Can buy: {sells.map(i => `${i.name} (${i.cost})`).join(', ')}</p>}
     </div>
   );
 }

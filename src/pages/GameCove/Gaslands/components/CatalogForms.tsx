@@ -38,6 +38,7 @@ function FormButtons({ onCancel, canSave }: { onCancel: () => void; canSave: boo
 }
 
 export function CatalogItemForm({ initial, onSave, onCancel, defaultKind = 'weapon' }: FormProps<CatalogItem> & { defaultKind?: ItemKind }) {
+  const { catalog } = useGarage();
   const freshId = useFreshId();
   const [item, setItem] = useState<CatalogItem>(
     initial ?? { id: '', kind: defaultKind, name: '', cost: 0, slots: defaultKind === 'weapon' || defaultKind === 'upgrade' ? 1 : 0 },
@@ -103,7 +104,16 @@ export function CatalogItemForm({ initial, onSave, onCancel, defaultKind = 'weap
         <label>Cans
           <input type="number" inputMode="numeric" value={item.cost} onChange={e => set({ cost: Number(e.target.value) })} />
         </label>
-        {(item.kind === 'weapon' || item.kind === 'upgrade') && (
+        <label>Sold by
+          <select
+            value={item.sponsorId ?? ''}
+            onChange={e => set(e.target.value ? { sponsorId: e.target.value, mishkinOnly: undefined } : { sponsorId: undefined })}
+          >
+            <option value="">Main tables</option>
+            {catalog.sponsors.map(s => <option key={s.id} value={s.id}>{s.name} only</option>)}
+          </select>
+        </label>
+        {!item.sponsorId && (item.kind === 'weapon' || item.kind === 'upgrade') && (
           <label className="gl-check">
             <input type="checkbox" checked={!!item.mishkinOnly} onChange={e => set({ mishkinOnly: e.target.checked || undefined })} /> Mishkin only
           </label>

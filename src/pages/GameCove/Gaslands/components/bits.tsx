@@ -32,6 +32,7 @@ export function OwnerBadge({ owner, short }: { owner: Owner; short?: boolean }) 
 
 const originLabels: Record<Origin, string> = {
   builtin: 'Rulebook',
+  homebrew: 'Homebrew',
   shared: 'Shared',
   modified: 'Edited here',
   local: 'This device',
@@ -39,6 +40,7 @@ const originLabels: Record<Origin, string> = {
 
 const originHelp: Record<Origin, string> = {
   builtin: 'Built into the builder',
+  homebrew: 'Built into the builder, but not from the rulebook',
   shared: 'From the shared garage file in the project',
   modified: 'A shared entry with changes saved only on this device',
   local: 'Saved only on this device. Export it to get it into the shared garage.',

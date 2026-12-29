@@ -37,7 +37,7 @@ const itemDetails = ({ item, line }: ResolvedItem) =>
     item?.range,
     item?.crewFired && 'crew fired',
     item?.electrical && 'electrical',
-    line.note ?? (item?.kind === 'weapon' && item.note),
+    line.note ?? ((item?.kind === 'weapon' || item?.sponsorId) && item.note),
   ].filter(Boolean).join(' · ');
 
 /** Tap pip n to leave n shots; tap the last full pip to spend it. */
