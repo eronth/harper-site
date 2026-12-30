@@ -6,6 +6,7 @@ export type Origin = 'builtin' | 'homebrew' | 'shared' | 'modified' | 'local';
 
 export type CatalogSection = 'items' | 'perks' | 'vehicleTypes' | 'sponsors';
 export const catalogSections: CatalogSection[] = ['items', 'perks', 'vehicleTypes', 'sponsors'];
+export const countCatalog = (catalog: Partial<Catalog>) => catalogSections.reduce((n, s) => n + (catalog[s]?.length ?? 0), 0);
 export type CatalogEntry = VehicleType | CatalogItem | PerkEntry | Sponsor;
 
 export interface ImportSummary {

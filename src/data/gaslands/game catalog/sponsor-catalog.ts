@@ -223,7 +223,7 @@ const homebrewSponsors: Sponsor[] = [
 ];
 
 const flagAsHomebrew = (sponsors: Sponsor[]): Sponsor[] =>
-  sponsors.map(s => ({ ...s, homebrew: true })); 
+  sponsors.map(s => ({ ...s, homebrew: true }));
 
 export const sponsors: Sponsor[] = [
   ...builtInSponsors,

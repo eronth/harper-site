@@ -52,6 +52,9 @@ interface UnitCardProps {
 export default function UnitCard({ vehicle, teamSponsorId, showOrigin, draggable, children }: UnitCardProps) {
   const { catalog, vehicleOrigin } = useGarage();
   const stats = vehicleStats(vehicle, catalog, teamSponsorId);
+  // The shared garage has some left blank, to be filled in later
+  const livery = vehicle.livery?.filter(Boolean) ?? [];
+  const roles = vehicle.roles?.filter(Boolean) ?? [];
 
   return (
     <article
@@ -62,10 +65,10 @@ export default function UnitCard({ vehicle, teamSponsorId, showOrigin, draggable
       <header className="gl-unit-title">
         <div className="gl-unit-names">
           <h3>{vehicle.name}</h3>
-          {!!(vehicle.livery?.length || vehicle.roles?.length) && (
+          {(livery.length > 0 || roles.length > 0) && (
             <div className="gl-unit-descriptors">
-              {!!vehicle.livery?.length && <span>{vehicle.livery.join(' · ')}</span>}
-              {vehicle.roles?.map(r => <span key={r} className="gl-tag">{r}</span>)}
+              {livery.length > 0 && <span>{livery.join(' · ')}</span>}
+              {roles.map(r => <span key={r} className="gl-tag">{r}</span>)}
             </div>
           )}
         </div>

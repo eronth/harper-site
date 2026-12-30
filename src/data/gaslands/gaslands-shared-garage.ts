@@ -4,7 +4,7 @@ import { defineGarage, turretMounted, type VehicleEntry } from './define-garage'
  * The shared garage: vehicles, teams and homebrew catalog entries everyone sees.
  *
  * To add someone's builds: import their export on the builder's Share tab, then
- * use "Generate shared garage file" there and paste the result over this file.
+ * copy the file under "Maintainer: update the shared garage" there and paste it over this one.
  * Exports are plain JSON, so pasting entries into these arrays by hand works too.
  *
  * A vehicle's items are catalog ids. To change something for that car, write an object:

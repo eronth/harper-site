@@ -71,14 +71,14 @@ export default function ItemPicker({ sponsor, type, onPick }: ItemPickerProps) {
         <h4>New catalog entry</h4>
         {kind === 'perk' ? (
           <PerkForm
-            initial={q ? { id: '', name: query.trim(), cost: 0, description: '' } : undefined}
+            defaultName={query.trim()}
             onCancel={() => setCreating(false)}
             onSave={(entry: PerkEntry) => { saveCatalogEntry('perks', entry); saved(entry.id); }}
           />
         ) : (
           <CatalogItemForm
             defaultKind={kind === 'all' ? 'weapon' : kind}
-            initial={q ? { id: '', kind: kind === 'all' ? 'weapon' : kind, name: query.trim(), cost: 0, slots: 0 } : undefined}
+            defaultName={query.trim()}
             onCancel={() => setCreating(false)}
             onSave={(entry: CatalogItem) => { saveCatalogEntry('items', entry); saved(entry.id); }}
           />

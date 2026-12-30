@@ -23,7 +23,6 @@ const freshVehicleState = (): VehiclePlayState => ({ damage: 0, gear: 1, hazards
 
 const freshSession = (team: Team): PlaySession => ({
   teamId: team.id,
-  startedAt: new Date().toISOString(),
   vehicles: Object.fromEntries(team.vehicleIds.map(id => [id, freshVehicleState()])),
   counters: [{ id: 'audience', name: 'Audience Votes', value: 0 }],
 });
@@ -40,6 +39,10 @@ const itemDetails = ({ item, line }: ResolvedItem) =>
     item?.electrical && 'electrical',
     line.note ?? ((item?.kind === 'weapon' || item?.sponsorId) && item.note),
   ].filter(Boolean).join(' · ');
+
+/** Marked wrecked, or out of hull. */
+const isWrecked = (stats: VehicleStats, state: VehiclePlayState) =>
+  state.conditions.includes('wrecked') || (stats.hull > 0 && state.damage >= stats.hull);
 
 /** Tap pip n to leave n shots; tap the last full pip to spend it. */
 function AmmoPips({ ammo, spent, onSpent }: { ammo: number; spent: number; onSpent: (spent: number) => void }) {
@@ -103,8 +106,7 @@ interface PlayCardProps {
 }
 
 function PlayCard({ vehicle, perks, stats, state, onChange }: PlayCardProps) {
-  const destroyed = state.damage >= stats.hull && stats.hull > 0;
-  const wrecked = destroyed || state.conditions.includes('wrecked');
+  const wrecked = isWrecked(stats, state);
   const wipeout = state.hazards >= wipeoutHazards;
   const toggle = (c: Condition) =>
     onChange({ conditions: state.conditions.includes(c) ? state.conditions.filter(x => x !== c) : [...state.conditions, c] });
@@ -151,7 +153,7 @@ function PlayCard({ vehicle, perks, stats, state, onChange }: PlayCardProps) {
         </div>
       </div>
 
-      <div className={`gl-play-block gl-play-hazards ${wipeout ? 'gl-wipeout' : ''}`}>
+      <div className="gl-play-block">
         <Stepper label="Hazards" value={state.hazards} onChange={hazards => onChange({ hazards })} />
         <div className="gl-hazard-track" aria-hidden>
           {Array.from({ length: wipeoutHazards }, (_, i) => (
@@ -207,7 +209,7 @@ function PlayCard({ vehicle, perks, stats, state, onChange }: PlayCardProps) {
             </button>
           ))}
         </div>
-  
+
         <textarea
           className="gl-play-note"
           rows={1}
@@ -273,7 +275,7 @@ export default function PlayView() {
   const rows = stats.vehicles.map(v => ({ vehicle: v, stats: vehicleStats(v, catalog, team.sponsorId), state: stateOf(v.id) }));
 
   return (
-    <section className="gl-play" style={teamStyleVars(team.style)}>
+    <section style={teamStyleVars(team.style)}>
       <header className="gl-play-bar">
         <Link className="gl-btn gl-btn-icon" to={`${glBase}/teams/${team.id}`} aria-label="Back to team"><FontAwesomeIcon icon={faArrowLeft} /></Link>
         <h2 className="gl-team-name">{team.name}</h2>
@@ -293,7 +295,7 @@ export default function PlayView() {
           className="gl-btn gl-btn-icon"
           title="New match"
           aria-label="Reset for a new match"
-          onClick={() => confirm('Reset damage, gear, hazards, ammo, rolled perks and counters for a new match?') && setSession(freshSession(team))}
+          onClick={() => confirm('Reset damage, gear, hazards, ammo, conditions, notes, rolled perks and counters for a new match?') && setSession(freshSession(team))}
         >
           <FontAwesomeIcon icon={faRotateLeft} />
         </button>
@@ -305,7 +307,7 @@ export default function PlayView() {
       <nav className="gl-play-jump" aria-label="Jump to vehicle">
         {rows.map(({ vehicle, stats: vs, state }) => {
           const left = Math.max(0, vs.hull - state.damage);
-          const dead = left === 0 || state.conditions.includes('wrecked');
+          const dead = isWrecked(vs, state);
           return (
             <a key={vehicle.id} href={`#play-${vehicle.id}`} className={dead ? 'gl-dead' : ''} onClick={e => {
               e.preventDefault(); // or every jump adds a step to the back button

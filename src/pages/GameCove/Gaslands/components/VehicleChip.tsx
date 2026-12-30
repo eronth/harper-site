@@ -12,7 +12,7 @@ export default function VehicleChip({ vehicle }: { vehicle: Vehicle }) {
   const stats = vehicleStats(vehicle, catalog);
   return (
     <div className="gl-chip-vehicle" draggable onDragStart={e => startVehicleDrag(e, vehicle.id)}>
-      <FontAwesomeIcon icon={faGripVertical} className="gl-grip" />
+      <FontAwesomeIcon icon={faGripVertical} />
       <span className="gl-chip-name">{vehicle.name}</span>
       <span className="gl-chip-meta">{stats.type?.name}{stats.sponsor ? ` · ${stats.sponsor.name}` : ''}</span>
       <span className="gl-chip-cans">{stats.cost}</span>

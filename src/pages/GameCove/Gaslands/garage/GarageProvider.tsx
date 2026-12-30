@@ -4,7 +4,7 @@ import { builtInCatalog } from '../../../../data/gaslands/gaslands-catalog';
 import { sharedGarage } from '../../../../data/gaslands/gaslands-shared-garage';
 import { mergeCatalogs, removeFromTeam } from '../lib/gaslands-rules';
 import { emptyGarage, readGarage, readJSON, removeKey, storageKeys, writeJSON } from '../lib/gaslands-storage';
-import { GarageContext, catalogSections, type CatalogSection, type GarageApi, type Origin } from './garage-context';
+import { GarageContext, catalogSections, countCatalog, type GarageApi, type Origin } from './garage-context';
 
 const now = () => new Date().toISOString();
 
@@ -18,6 +18,11 @@ function mergeById<T extends { id: string }>(shared: T[], local: T[]): T[] {
   const localById = new Map(local.map(l => [l.id, l]));
   const sharedIds = new Set(shared.map(s => s.id));
   return [...shared.map(s => localById.get(s.id) ?? s), ...local.filter(l => !sharedIds.has(l.id))];
+}
+
+function originOf(shared: { id: string }[], local: { id: string }[], id: string): Origin {
+  if (!shared.some(e => e.id === id)) return 'local';
+  return local.some(e => e.id === id) ? 'modified' : 'shared';
 }
 
 export default function GarageProvider({ children }: React.PropsWithChildren) {
@@ -57,19 +62,11 @@ export default function GarageProvider({ children }: React.PropsWithChildren) {
   const vehicles = useMemo(() => mergeById(sharedGarage.vehicles, local.vehicles), [local.vehicles]);
   const teams = useMemo(() => mergeById(sharedGarage.teams, local.teams), [local.teams]);
 
-  const originOf = useCallback(
-    (sharedList: { id: string }[], localList: { id: string }[], id: string): Origin => {
-      const inShared = sharedList.some(e => e.id === id);
-      const inLocal = localList.some(e => e.id === id);
-      if (inShared) return inLocal ? 'modified' : 'shared';
-      return 'local';
-    },
-    [],
-  );
-
   const api = useMemo<GarageApi>(() => {
     const saveTeam = (team: Team) =>
       setLocal(prev => ({ ...prev, teams: upsert(prev.teams, { ...team, updatedAt: now() }) }));
+    const dropVehicle = (id: string) => setLocal(prev => ({ ...prev, vehicles: prev.vehicles.filter(v => v.id !== id) }));
+    const dropTeam = (id: string) => setLocal(prev => ({ ...prev, teams: prev.teams.filter(t => t.id !== id) }));
 
     return {
       catalog,
@@ -78,7 +75,7 @@ export default function GarageProvider({ children }: React.PropsWithChildren) {
       local,
       vehicleOrigin: id => originOf(sharedGarage.vehicles, local.vehicles, id),
       teamOrigin: id => originOf(sharedGarage.teams, local.teams, id),
-      catalogOrigin: (section: CatalogSection, id: string) => {
+      catalogOrigin: (section, id) => {
         const inLocal = (local.catalog[section] ?? []).some(e => e.id === id);
         const inShared = (sharedGarage.catalog[section] ?? []).some(e => e.id === id);
         const builtIn = (builtInCatalog[section] as { id: string; homebrew?: boolean }[]).find(e => e.id === id);
@@ -104,13 +101,16 @@ export default function GarageProvider({ children }: React.PropsWithChildren) {
         for (const team of teams) {
           if (team.vehicleIds.includes(id)) saveTeam(removeFromTeam(team, id));
         }
-        setLocal(prev => ({ ...prev, vehicles: prev.vehicles.filter(v => v.id !== id) }));
+        dropVehicle(id);
       },
 
       saveTeam,
-      deleteTeam: (id: string) => setLocal(prev => ({ ...prev, teams: prev.teams.filter(t => t.id !== id) })),
-      revertVehicle: (id: string) => setLocal(prev => ({ ...prev, vehicles: prev.vehicles.filter(v => v.id !== id) })),
-      revertTeam: (id: string) => setLocal(prev => ({ ...prev, teams: prev.teams.filter(t => t.id !== id) })),
+      deleteTeam: (id: string) => {
+        dropTeam(id);
+        removeKey(storageKeys.play(id));
+      },
+      revertVehicle: dropVehicle,
+      revertTeam: dropTeam,
 
       saveCatalogEntry: (section, entry) =>
         setLocal(prev => ({
@@ -126,7 +126,6 @@ export default function GarageProvider({ children }: React.PropsWithChildren) {
       clearLocal: () => setLocal(emptyGarage()),
 
       importGarage: (data: GarageData) => {
-        const catalogCount = catalogSections.reduce((n, s) => n + (data.catalog[s]?.length ?? 0), 0);
         setLocal(prev => {
           const next: GarageData = {
             vehicles: data.vehicles.reduce(upsert, prev.vehicles),
@@ -139,10 +138,10 @@ export default function GarageProvider({ children }: React.PropsWithChildren) {
           }
           return next;
         });
-        return { vehicles: data.vehicles.length, teams: data.teams.length, catalog: catalogCount };
+        return { vehicles: data.vehicles.length, teams: data.teams.length, catalog: countCatalog(data.catalog) };
       },
     };
-  }, [catalog, vehicles, teams, local, driver, setDriver, showAll, setShowAll, showHomebrew, setShowHomebrew, originOf]);
+  }, [catalog, vehicles, teams, local, driver, setDriver, showAll, setShowAll, showHomebrew, setShowHomebrew]);
 
   return <GarageContext.Provider value={api}>{children}</GarageContext.Provider>;
 }

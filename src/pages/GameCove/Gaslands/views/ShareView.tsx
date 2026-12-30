@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCheck, faCodeMerge, faCopy, faDownload, faFileImport, faTrash } from '@fortawesome/free-solid-svg-icons';
-import type { Catalog, GarageData } from '../../../../types/gaslands-types';
-import { ownerNames } from '../../../../types/gaslands-types';
+import { ownerNames, type Catalog, type GarageData } from '../../../../types/gaslands-types';
 import { sharedGarage } from '../../../../data/gaslands/gaslands-shared-garage';
-import { catalogSections, useGarage } from '../garage/garage-context';
+import { countCatalog, useGarage } from '../garage/garage-context';
 import { downloadText, parseImport, toExport } from '../lib/gaslands-storage';
 import { exportFilename, sharedGarageSource } from '../lib/gaslands-export';
+import { mergeCatalogs } from '../lib/gaslands-rules';
 
 function useCopy() {
   const [copied, setCopied] = useState<string | null>(null);
@@ -18,14 +18,6 @@ function useCopy() {
         setTimeout(() => setCopied(c => (c === key ? null : c)), 2000);
       }),
   };
-}
-
-const countCatalog = (c: Partial<Catalog>) => catalogSections.reduce((n, s) => n + (c[s]?.length ?? 0), 0);
-
-function mergeLists<T extends { id: string }>(a: T[] = [], b: T[] = []) {
-  const map = new Map(a.map(e => [e.id, e]));
-  for (const e of b) map.set(e.id, e);
-  return [...map.values()];
 }
 
 export default function ShareView() {
@@ -40,11 +32,10 @@ export default function ShareView() {
   const exportJson = JSON.stringify(toExport(exportData, driver ?? undefined), null, 2);
   const nothingToExport = !exportData.vehicles.length && !exportData.teams.length && !countCatalog(exportData.catalog);
 
-  const sharedCatalog: Partial<Catalog> = {};
-  for (const s of catalogSections) {
-    const merged = mergeLists(sharedGarage.catalog[s] as { id: string }[], local.catalog[s] as { id: string }[]);
-    if (merged.length) (sharedCatalog as Record<string, unknown>)[s] = merged;
-  }
+  // Leaves empty sections out of the file
+  const sharedCatalog: Partial<Catalog> = Object.fromEntries(
+    Object.entries(mergeCatalogs(sharedGarage.catalog, local.catalog)).filter(([, entries]) => entries.length > 0),
+  );
   const sharedFile = sharedGarageSource({ vehicles, teams, catalog: sharedCatalog });
   const localCount = local.vehicles.length + local.teams.length + countCatalog(local.catalog);
 
@@ -63,7 +54,7 @@ export default function ShareView() {
   };
 
   return (
-    <section className="gl-share">
+    <section>
       <h2>Share</h2>
 
       <div className="gl-panel">

@@ -252,7 +252,7 @@ export function teamStats(team: Team, allVehicles: Vehicle[], catalog: Catalog):
   }
 
   const missing = team.vehicleIds.length - members.length;
-  if (missing) warnings.push(`${missing} vehicle${missing > 1 ? 's' : ''} on this team no longer exist.`);
+  if (missing) warnings.push(`${missing} vehicle${missing > 1 ? 's' : ''} on this team no longer exist${missing > 1 ? '' : 's'}.`);
 
   if (team.cansLimit && cost > team.cansLimit) warnings.push(`${cost} cans is over the ${team.cansLimit}-can limit.`);
 

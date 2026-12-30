@@ -1,13 +1,14 @@
 import type { Catalog, GarageData, Team, Vehicle } from '../../../../types/gaslands-types';
 import { toGarageEntry } from '../../../../data/gaslands/define-garage';
+import { slugify } from './gaslands-rules';
 
 /**
- * Teams and vehicles plus the device-only catalog entries they lean on, so whoever
+ * Teams and their vehicles, plus the device-only catalog entries they lean on, so whoever
  * imports them sees the same cars. Rulebook and shared entries are already in the project.
  */
-export function bundleGarage(teams: Team[], vehicles: Vehicle[], localCatalog: Partial<Catalog>, extraVehicles: Vehicle[] = []): GarageData {
+export function bundleGarage(teams: Team[], vehicles: Vehicle[], localCatalog: Partial<Catalog>): GarageData {
   const teamVehicleIds = new Set(teams.flatMap(t => t.vehicleIds));
-  const picked = [...vehicles.filter(v => teamVehicleIds.has(v.id)), ...extraVehicles.filter(v => !teamVehicleIds.has(v.id))];
+  const picked = vehicles.filter(v => teamVehicleIds.has(v.id));
 
   const itemIds = new Set(picked.flatMap(v => v.items.map(i => i.catalogId)));
   const typeIds = new Set(picked.map(v => v.typeId));
@@ -28,7 +29,7 @@ export function bundleGarage(teams: Team[], vehicles: Vehicle[], localCatalog: P
 
 export function exportFilename(label: string) {
   const day = new Date().toISOString().slice(0, 10);
-  return `gaslands-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${day}.json`;
+  return `gaslands-${slugify(label)}-${day}.json`;
 }
 
 /** The whole shared garage file, ready to paste over src/data/gaslands/gaslands-shared-garage.ts. */
@@ -39,7 +40,7 @@ export function sharedGarageSource(data: GarageData) {
  * The shared garage: vehicles, teams and homebrew catalog entries everyone sees.
  *
  * To add someone's builds: import their export on the builder's Share tab, then
- * use "Generate shared garage file" there and paste the result over this file.
+ * copy the file under "Maintainer: update the shared garage" there and paste it over this one.
  * Exports are plain JSON, so pasting entries into these arrays by hand works too.
  *
  * A vehicle's items are catalog ids. To change something for that car, write an object:

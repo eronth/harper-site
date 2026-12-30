@@ -63,6 +63,17 @@ export function Warnings({ warnings }: { warnings: string[] }) {
   );
 }
 
+/** A dismissable notice, e.g. why a vehicle couldn't join a team. */
+export function ProblemToast({ problem, onDismiss }: { problem: string | null; onDismiss: () => void }) {
+  if (!problem) return null;
+  return (
+    <div className="gl-toast" role="alert">
+      <FontAwesomeIcon icon={faTriangleExclamation} /> {problem}
+      <button type="button" className="gl-btn gl-btn-small" onClick={onDismiss}>OK</button>
+    </div>
+  );
+}
+
 interface StepperProps {
   label: string;
   value: number;
@@ -105,6 +116,23 @@ export function DescriptorInput({ value, placeholder, onChange }: {
         setText(e.target.value);
         const parsed = parseDescriptors(e.target.value);
         onChange(parsed.length ? parsed : undefined);
+      }}
+    />
+  );
+}
+
+/** Number input that has to be filled in. Can be blank mid-edit, or a minus sign would turn into 0 before its digits are typed. */
+export function RequiredNumber({ value, onChange }: { value: number; onChange: (v: number) => void }) {
+  const [blank, setBlank] = useState(false);
+  return (
+    <input
+      type="number"
+      inputMode="numeric"
+      required
+      value={blank ? '' : value}
+      onChange={e => {
+        setBlank(e.target.value === '');
+        onChange(Number(e.target.value));
       }}
     />
   );

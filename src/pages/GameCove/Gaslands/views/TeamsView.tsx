@@ -7,7 +7,7 @@ import { useGarage } from '../garage/garage-context';
 import { newId, teamStats } from '../lib/gaslands-rules';
 import { glBase, teamStyleVars } from '../lib/gaslands-style';
 import { useTeamDrop } from '../lib/use-team-drop';
-import { OwnerBadge } from '../components/bits';
+import { OwnerBadge, ProblemToast } from '../components/bits';
 import VehicleChip from '../components/VehicleChip';
 
 function TeamCard({ team, onProblem }: { team: Team; onProblem: (m: string) => void }) {
@@ -79,14 +79,7 @@ export default function TeamsView() {
         <button type="button" className="gl-btn gl-btn-primary" onClick={newTeam}><FontAwesomeIcon icon={faPlus} /> New team</button>
       </div>
 
-      {problem && (
-        <div className="gl-toast" role="alert">
-          <FontAwesomeIcon icon={faTriangleExclamation} /> {problem}
-          <button type="button" className="gl-btn gl-btn-small" onClick={() => setProblem(null)}>
-            OK
-          </button>
-        </div>
-      )}
+      <ProblemToast problem={problem} onDismiss={() => setProblem(null)} />
 
       <div className="gl-teams-layout">
         <div className="gl-team-grid">
@@ -98,7 +91,7 @@ export default function TeamsView() {
           <aside className="gl-rack" aria-label="Vehicles to drag onto teams">
             <h3>Motor pool</h3>
             <p className="gl-hint">
-              Drag a vehicle onto a team to race it, or onto the team's pits to have it sit out. On a phone, open the team and tap <em>Add vehicle</em>.
+              Drag a vehicle onto a team to race it, or onto the team's pits to have it sit out. On a phone, open the team and tap <em>Add existing vehicle</em>.
             </p>
             {myVehicles.map(v => <VehicleChip key={v.id} vehicle={v} />)}
           </aside>

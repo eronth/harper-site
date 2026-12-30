@@ -9,7 +9,7 @@ import { perks } from './game catalog/perk-catalog';
  * Built-in Gaslands: Refuelled rules data for the team builder.
  *
  * Names and numbers only; effect text belongs in your rulebook.
- * 
+ *
  * Still to fill in:
  *  - perk descriptions in game catalog/perk-catalog.ts
  *

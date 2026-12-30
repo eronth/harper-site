@@ -4,28 +4,26 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faArrowLeft, faArrowRight, faArrowTurnDown, faCheck, faFileExport, faFlagCheckered, faPen, faPlus, faRotateLeft, faTableCells, faTrash, faWrench, faXmark,
 } from '@fortawesome/free-solid-svg-icons';
-import { owners, ownerNames, teamSlotNames, teamSlots, type Owner, type Team, type TeamSlot, type Vehicle } from '../../../../types/gaslands-types';
+import { owners, ownerNames, teamSlotNames, teamSlots, type Owner, type Sponsor, type Team, type TeamSlot, type Vehicle } from '../../../../types/gaslands-types';
 import { useGarage } from '../garage/garage-context';
 import { addToTeam, defaultPretitle, placeCard, removeFromTeam, setTeamSlot, teamJoinProblem, teamStats, vehicleStats } from '../lib/gaslands-rules';
 import { accentSwatches, defaultAccent, glBase, teamStyleVars } from '../lib/gaslands-style';
 import { useTeamDrop } from '../lib/use-team-drop';
 import { bundleGarage, exportFilename } from '../lib/gaslands-export';
 import { downloadText, toExport } from '../lib/gaslands-storage';
-import { OriginBadge, OwnerBadge, Stepper, Warnings } from '../components/bits';
+import { OriginBadge, OwnerBadge, ProblemToast, Stepper, Warnings } from '../components/bits';
 import CardGrid from '../components/CardGrid';
 import FontPicker from '../components/FontPicker';
 import UnitCard from '../components/UnitCard';
 
-function SponsorSheet({ sponsorId }: { sponsorId: string | null }) {
+function SponsorSheet({ sponsor }: { sponsor: Sponsor }) {
   const { catalog } = useGarage();
-  const sponsor = catalog.sponsors.find(s => s.id === sponsorId);
-  if (!sponsor) return null;
   const sells = catalog.items.filter(i => i.sponsorId === sponsor.id);
   return (
     <div className="gl-sponsor-sheet">
       <div className="gl-sponsor-head">
         <strong>Sponsor: {sponsor.name}</strong>
-        <span>Perks: {sponsor.perkClasses.join(' and ') || '—'}</span>
+        <span>Perks: {sponsor.perkClasses.join(' and ')}</span>
       </div>
       {sponsor.description && <p className="gl-hint">{sponsor.description}</p>}
       {sponsor.notes.length > 0 && <ul>{sponsor.notes.map(n => <li key={n}>{n}</li>)}</ul>}
@@ -148,7 +146,7 @@ export default function TeamDetail() {
   const candidates = visible(vehicles).filter(v => !team.vehicleIds.includes(v.id));
 
   return (
-    <section className="gl-team-detail" style={teamStyleVars(team.style)}>
+    <section style={teamStyleVars(team.style)}>
       <div className="gl-team-banner">
         <h2 className="gl-team-name">
           {pretitle.trim() && <><span className="gl-team-pretitle">{pretitle}</span>{' '}</>}
@@ -164,11 +162,7 @@ export default function TeamDetail() {
       </div>
 
       <Warnings warnings={stats.warnings} />
-      {problem && (
-        <div className="gl-toast" role="alert">
-          {problem} <button type="button" className="gl-btn gl-btn-small" onClick={() => setProblem(null)}>OK</button>
-        </div>
-      )}
+      <ProblemToast problem={problem} onDismiss={() => setProblem(null)} />
 
       <details className="gl-panel" open={!team.vehicleIds.length}>
         <summary>Team settings</summary>
@@ -256,7 +250,7 @@ export default function TeamDetail() {
         </div>
       </details>
 
-      <SponsorSheet sponsorId={team.sponsorId} />
+      {stats.sponsor && <SponsorSheet sponsor={stats.sponsor} />}
       {team.notes && <p className="gl-team-notes">{team.notes}</p>}
 
       <div className="gl-toolbar">

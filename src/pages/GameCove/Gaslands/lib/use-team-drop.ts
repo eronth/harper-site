@@ -4,7 +4,7 @@ import { useGarage } from '../garage/garage-context';
 import { addToTeam, setTeamSlot, slotOf } from './gaslands-rules';
 
 /** dataTransfer type a dragged vehicle card or chip carries its id in. */
-export const vehicleDragType = 'application/x-gaslands-vehicle';
+const vehicleDragType = 'application/x-gaslands-vehicle';
 
 export function startVehicleDrag(e: React.DragEvent, vehicleId: string) {
   e.dataTransfer.setData(vehicleDragType, vehicleId);

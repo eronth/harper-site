@@ -53,12 +53,13 @@ export default function VehicleEditor() {
   };
   const sponsor = findSponsor(catalog, draft.sponsorId ?? forTeam?.sponsorId);
   const type = catalog.vehicleTypes.find(t => t.id === draft.typeId);
+  const joinsTeam = !!forTeam && !forTeam.vehicleIds.includes(draft.id);
   const backTo = forTeam ? `${glBase}/teams/${forTeam.id}` : `${glBase}/vehicles`;
 
   const save = () => {
     const vehicle = { ...draft, name: draft.name.trim() || 'Unnamed vehicle' };
     garage.saveVehicle(vehicle);
-    if (forTeam && !forTeam.vehicleIds.includes(vehicle.id)) {
+    if (joinsTeam) {
       const joined = addToTeam(forTeam, vehicle, catalog);
       if ('team' in joined) garage.saveTeam(joined.team);
       else alert(`Saved, but it couldn't join ${forTeam.name}: ${joined.problem}`);
@@ -79,11 +80,11 @@ export default function VehicleEditor() {
   };
 
   return (
-    <section className="gl-editor">
+    <section>
       <div className="gl-toolbar">
         <h2>{isNew ? 'New vehicle' : `Edit ${existing?.name}`}</h2>
         {!isNew && <OriginBadge origin={origin} />}
-        {forTeam && <span className="gl-hint">Joins <strong>{forTeam.name}</strong> when saved</span>}
+        {joinsTeam && <span className="gl-hint">Joins <strong>{forTeam.name}</strong> when saved</span>}
       </div>
 
       {(origin === 'shared' || origin === 'modified') && (
@@ -93,7 +94,7 @@ export default function VehicleEditor() {
       )}
 
       <div className="gl-editor-layout">
-        <div className="gl-editor-form">
+        <div>
           <div className="gl-form-grid">
             <label className="gl-span-2">Name
               <input value={draft.name} placeholder="e.g. Party Bus" onChange={e => set({ name: e.target.value })} autoFocus={isNew} />
@@ -139,7 +140,7 @@ export default function VehicleEditor() {
                     <KindIcon kind={r.kind} />
                     <div className="gl-line-name">
                       <strong className={r.missing ? 'gl-missing' : ''}>{r.name}</strong>
-                      {r.item?.attack && <small> {r.item.attack} · {r.item.range}</small>}
+                      {r.item?.attack && <small> {[r.item.attack, r.item.range].filter(Boolean).join(' · ')}</small>}
                       {(line.turret || canMountOnTurret(r.item)) && (
                         <button
                           type="button"

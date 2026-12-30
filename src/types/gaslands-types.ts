@@ -43,7 +43,6 @@ export interface VehicleType {
   specials?: string[];
   /** Only sponsors that list this type in allowedRestricted may field it. */
   restricted?: boolean;
-  note?: string;
 }
 
 export interface CatalogItem {
@@ -183,12 +182,12 @@ export interface Team {
 
   pretitle?: string;
   name: string;
-  
+
   mixedSponsors?: boolean;
 
   vehicleIds: string[];
   lineIds: string[];
-  
+
   cansLimit?: number;
   style?: TeamStyle;
   notes?: string;
@@ -240,7 +239,6 @@ export interface Counter {
 
 export interface PlaySession {
   teamId: string;
-  startedAt: string;
   vehicles: Record<string, VehiclePlayState>;
   counters: Counter[];
 }

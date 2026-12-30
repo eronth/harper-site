@@ -4,7 +4,7 @@ import {
   type CatalogItem, type ItemKind, type PerkClass, type PerkEntry, type Sponsor, type VehicleType, type Weight, type WeaponRange,
 } from '../../../../types/gaslands-types';
 import { useGarage } from '../garage/garage-context';
-import { OptionalNumber } from './bits';
+import { DescriptorInput, OptionalNumber, RequiredNumber } from './bits';
 import { slugify } from '../lib/gaslands-rules';
 
 const ranges: WeaponRange[] = ['short', 'medium', 'long', 'double', 'small burst', 'large burst', 'dropped', 'double/dropped', 'special'];
@@ -37,17 +37,25 @@ function FormButtons({ onCancel, canSave }: { onCancel: () => void; canSave: boo
   );
 }
 
-export function CatalogItemForm({ initial, onSave, onCancel, defaultKind = 'weapon' }: FormProps<CatalogItem> & { defaultKind?: ItemKind }) {
+interface CatalogItemFormProps extends FormProps<CatalogItem> {
+  /** What a new entry starts out as. */
+  defaultKind?: ItemKind;
+  defaultName?: string;
+}
+
+export function CatalogItemForm({ initial, onSave, onCancel, defaultKind = 'weapon', defaultName = '' }: CatalogItemFormProps) {
   const { visibleSponsors } = useGarage();
   const freshId = useFreshId();
   const [item, setItem] = useState<CatalogItem>(
-    initial ?? { id: '', kind: defaultKind, name: '', cost: 0, slots: defaultKind === 'weapon' || defaultKind === 'upgrade' ? 1 : 0 },
+    initial ?? { id: '', kind: defaultKind, name: defaultName, cost: 0, slots: defaultKind === 'weapon' || defaultKind === 'upgrade' ? 1 : 0 },
   );
   const set = (patch: Partial<CatalogItem>) => setItem(prev => ({ ...prev, ...patch }));
+  // Weapon fields are hidden on other kinds, but a leftover "crew fired" would still count against the crew
+  const setKind = (kind: ItemKind) =>
+    set({ kind, ...(kind !== 'weapon' && { range: undefined, attack: undefined, crewFired: undefined }) });
 
   return (
     <form
-      className="gl-form"
       onSubmit={e => {
         e.preventDefault();
         onSave({ ...item, name: item.name.trim(), id: freshId(item.name, initial?.id) });
@@ -56,7 +64,7 @@ export function CatalogItemForm({ initial, onSave, onCancel, defaultKind = 'weap
       {/* Fields run in the rulebook's order, matching the catalog tables. */}
       <div className="gl-form-grid">
         <label>Type
-          <select value={item.kind} onChange={e => set({ kind: e.target.value as ItemKind })}>
+          <select value={item.kind} onChange={e => setKind(e.target.value as ItemKind)}>
             {itemKinds.map(k => <option key={k} value={k}>{lineKindNames[k]}</option>)}
           </select>
         </label>
@@ -99,10 +107,10 @@ export function CatalogItemForm({ initial, onSave, onCancel, defaultKind = 'weap
         )}
 
         <label>Build slots
-          <input type="number" inputMode="numeric" value={item.slots} onChange={e => set({ slots: Number(e.target.value) })} />
+          <RequiredNumber value={item.slots} onChange={slots => set({ slots })} />
         </label>
         <label>Cans
-          <input type="number" inputMode="numeric" value={item.cost} onChange={e => set({ cost: Number(e.target.value) })} />
+          <RequiredNumber value={item.cost} onChange={cost => set({ cost })} />
         </label>
         <label>Sold by
           <select
@@ -128,15 +136,14 @@ export function CatalogItemForm({ initial, onSave, onCancel, defaultKind = 'weap
   );
 }
 
-export function PerkForm({ initial, onSave, onCancel }: FormProps<PerkEntry>) {
+export function PerkForm({ initial, onSave, onCancel, defaultName = '' }: FormProps<PerkEntry> & { defaultName?: string }) {
   const { catalog } = useGarage();
   const freshId = useFreshId();
-  const [perk, setPerk] = useState<PerkEntry>(initial ?? { id: '', name: '', cost: 0, description: '' });
+  const [perk, setPerk] = useState<PerkEntry>(initial ?? { id: '', name: defaultName, cost: 0, description: '' });
   const set = (patch: Partial<PerkEntry>) => setPerk(prev => ({ ...prev, ...patch }));
 
   return (
     <form
-      className="gl-form"
       onSubmit={e => {
         e.preventDefault();
         onSave({ ...perk, name: perk.name.trim(), description: perk.description.trim(), id: freshId(perk.name, initial?.id) });
@@ -153,7 +160,7 @@ export function PerkForm({ initial, onSave, onCancel }: FormProps<PerkEntry>) {
           </select>
         </label>
         <label>Cans
-          <input type="number" inputMode="numeric" value={perk.cost} onChange={e => set({ cost: Number(e.target.value) })} />
+          <RequiredNumber value={perk.cost} onChange={cost => set({ cost })} />
         </label>
         <label className="gl-span-all">Description (your own words)
           <textarea rows={2} value={perk.description} onChange={e => set({ description: e.target.value })} />
@@ -170,14 +177,14 @@ export function VehicleTypeForm({ initial, onSave, onCancel }: FormProps<Vehicle
     initial ?? { id: '', name: '', weight: 'middleweight', hull: 10, handling: 3, maxGear: 5, crew: 2, slots: 2, cost: 12 },
   );
   const set = (patch: Partial<VehicleType>) => setType(prev => ({ ...prev, ...patch }));
-  const num = (key: keyof VehicleType, label: string) => (
+  const num = (key: 'cost' | 'hull' | 'handling' | 'maxGear' | 'crew' | 'slots', label: string) => (
     <label>{label}
-      <input type="number" inputMode="numeric" value={type[key] as number} onChange={e => set({ [key]: Number(e.target.value) })} />
+      <RequiredNumber value={type[key]} onChange={value => set({ [key]: value })} />
     </label>
   );
 
   return (
-    <form className="gl-form" onSubmit={e => { e.preventDefault(); onSave({ ...type, name: type.name.trim(), id: freshId(type.name, initial?.id) }); }}>
+    <form onSubmit={e => { e.preventDefault(); onSave({ ...type, name: type.name.trim(), id: freshId(type.name, initial?.id) }); }}>
       <div className="gl-form-grid">
         <label className="gl-span-2">Name<input required value={type.name} onChange={e => set({ name: e.target.value })} /></label>
         <label>Weight
@@ -192,11 +199,7 @@ export function VehicleTypeForm({ initial, onSave, onCancel }: FormProps<Vehicle
         {num('crew', 'Crew')}
         {num('slots', 'Build slots')}
         <label className="gl-span-all">Vehicle rules (comma separated)
-          <input
-            value={type.specials?.join(', ') ?? ''}
-            placeholder="e.g. All Terrain, Up and Over"
-            onChange={e => set({ specials: e.target.value.split(',').map(s => s.trim()).filter(Boolean) })}
-          />
+          <DescriptorInput value={type.specials} placeholder="e.g. All Terrain, Up and Over" onChange={specials => set({ specials })} />
         </label>
         <label className="gl-check gl-span-all">
           <input type="checkbox" checked={!!type.restricted} onChange={e => set({ restricted: e.target.checked || undefined })} />
@@ -238,7 +241,6 @@ export function SponsorForm({ initial, onSave, onCancel }: FormProps<Sponsor>) {
 
   return (
     <form
-      className="gl-form"
       onSubmit={e => {
         e.preventDefault();
         if (!hasTwoClasses) return;
