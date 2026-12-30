@@ -1,4 +1,5 @@
 import type { Catalog, GarageData, Team, Vehicle } from '../../../../types/gaslands-types';
+import { toGarageEntry } from '../../../../data/gaslands/define-garage';
 
 /**
  * Teams and vehicles plus the device-only catalog entries they lean on, so whoever
@@ -32,7 +33,7 @@ export function exportFilename(label: string) {
 
 /** The whole shared garage file, ready to paste over src/data/gaslands/gaslands-shared-garage.ts. */
 export function sharedGarageSource(data: GarageData) {
-  return `import type { GarageData } from '../../types/gaslands-types';
+  return `import { defineGarage } from './define-garage';
 
 /*
  * The shared garage: vehicles, teams and homebrew catalog entries everyone sees.
@@ -40,8 +41,16 @@ export function sharedGarageSource(data: GarageData) {
  * To add someone's builds: import their export on the builder's Share tab, then
  * use "Generate shared garage file" there and paste the result over this file.
  * Exports are plain JSON, so pasting entries into these arrays by hand works too.
+ *
+ * A vehicle's items are catalog ids. To change something for that car, write an object:
+ *   items: ['machine-gun', { catalogId: 'rockets', ammo: 4 }]
+ * To put a weapon on a turret, which triples its cost:
+ *   items: [{ catalogId: 'machine-gun', turret: true }]
+ *
+ * livery says which model car it is, roles say what the build is meant to do:
+ *   livery: ['Red'], roles: ['Durable']
  */
 
-export const sharedGarage: GarageData = ${JSON.stringify(data, null, 2)};
+export const sharedGarage = defineGarage(${JSON.stringify(toGarageEntry(data), null, 2)});
 `;
 }

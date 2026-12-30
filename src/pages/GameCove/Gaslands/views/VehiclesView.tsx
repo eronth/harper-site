@@ -14,7 +14,7 @@ export default function VehiclesView() {
     if (!q) { return true; }
 
     const type = catalog.vehicleTypes.find(t => t.id === v.typeId)?.name ?? '';
-    return ([v.name, v.livery ?? '', type]
+    return ([v.name, ...(v.livery ?? []), ...(v.roles ?? []), type]
       .some(s => s.toLowerCase().includes(q))
     );
   });

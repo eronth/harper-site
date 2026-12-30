@@ -24,7 +24,10 @@ export const lineKindNames: Record<LineKind, string> = {
   sponsor: 'Sponsor Bonus',
 };
 
-export type WeaponRange = 'short' | 'medium' | 'double' | 'large burst' | 'small burst' | 'dropped' | 'special';
+export type WeaponRange =
+  'short' | 'medium' | 'long' | 'double' |
+  'large burst' | 'small burst' |
+  'dropped' | 'double/dropped' | 'special';
 
 export interface VehicleType {
   id: string;
@@ -129,6 +132,8 @@ export interface VehicleItem {
   cost?: number;
   slots?: number;
   ammo?: number;
+  /** Weapon on a turret: fires in any direction, for three times the cans. A cost set above is the total, turret included. */
+  turret?: boolean;
   note?: string;
 }
 
@@ -139,8 +144,10 @@ export interface Vehicle {
   typeId: string;
   sponsorId: string | null;
   items: VehicleItem[];
-  /** Paint job or nickname shown under the name, e.g. "Silver VW". */
-  livery?: string;
+  /** Which model car this is, so you can find it on the shelf, e.g. ["Red"] or ["Silver VW"]. */
+  livery?: string[];
+  /** What the build is meant to do, e.g. ["Durable"]. */
+  roles?: string[];
   notes?: string;
   updatedAt: string;
 }
@@ -157,15 +164,17 @@ export const teamSlotNames: Record<TeamSlot, string> = { line: 'Starting line', 
 
 export interface Team {
   id: string;
-  name: string;
-  owner: Owner;
   sponsorId: string | null;
-  /** Lets vehicles with different sponsors share the team. */
-  mixedSponsors: boolean;
-  /** Every vehicle on the team, racing or not. */
+  owner: Owner;
+
+  pretitle?: string;
+  name: string;
+  
+  mixedSponsors?: boolean;
+
   vehicleIds: string[];
-  /** The ones among vehicleIds on the starting line. The rest are in the pits. */
   lineIds: string[];
+  
   cansLimit?: number;
   style?: TeamStyle;
   notes?: string;

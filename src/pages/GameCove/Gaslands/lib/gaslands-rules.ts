@@ -74,11 +74,20 @@ export function printedPrice(item: CatalogItem, sponsor?: Sponsor, type?: Vehicl
   return { cost, slots: override?.slots ?? (type && item.slotsByType?.[type.id]) ?? item.slots };
 }
 
+/** Catalog id of the Turret Mounting upgrade. Builds set `turret` on the weapon's line instead of adding this. */
+export const turretMountingId = 'turret-mounting';
+const turretCostMultiplier = 3;
+
+/** Crew-fired weapons already shoot all round and dropped ones don't aim, so neither goes on a turret. */
+export const canMountOnTurret = (item?: CatalogItem) =>
+  item?.kind === 'weapon' && !item.crewFired && item.range !== 'dropped';
+
 export function resolveItem(catalog: Catalog, line: VehicleItem, sponsor?: Sponsor, type?: VehicleType): ResolvedItem {
   const item = catalog.items.find(i => i.id === line.catalogId);
   const perk = item ? undefined : catalog.perks.find(p => p.id === line.catalogId);
   const entry = item ?? perk;
   const price = item ? printedPrice(item, sponsor, type) : { cost: perk?.cost ?? 0, slots: 0 };
+  const name = entry?.name ?? `Missing: ${line.catalogId}`;
   let ammo = line.ammo ?? item?.ammo;
   // Sponsor ammo rewrites apply to printed ammo, not a value typed in for this car
   if (line.ammo === undefined && ammo !== undefined && sponsor?.rules?.ammoMap?.[ammo] !== undefined) {
@@ -90,8 +99,8 @@ export function resolveItem(catalog: Catalog, line: VehicleItem, sponsor?: Spons
     perk,
     missing: !entry,
     kind: perk ? 'perk' : item?.kind ?? 'upgrade',
-    name: entry?.name ?? `Missing: ${line.catalogId}`,
-    cost: line.cost ?? price.cost,
+    name: line.turret ? `Turret Mounted ${name}` : name,
+    cost: line.cost ?? price.cost * (line.turret ? turretCostMultiplier : 1),
     slots: line.slots ?? price.slots,
     ammo,
   };
@@ -109,8 +118,7 @@ export function vehicleStats(vehicle: Vehicle, catalog: Catalog, teamSponsorId?:
     lines.reduce((total, l) => total + (l.item ? pick(l.item) ?? 0 : 0), 0);
 
   const stats: VehicleStats = {
-    type,
-    sponsor,
+    sponsor, type, lines,
     hull: (type?.hull ?? 0) + sum(i => i.hullMod),
     handling: (type?.handling ?? 0) + sum(i => i.handlingMod) + (type && sponsor?.rules?.handlingMod || 0),
     maxGear: (type?.maxGear ?? 0) + sum(i => i.gearMod) + (type && sponsor?.rules?.gearMod || 0),
@@ -118,7 +126,6 @@ export function vehicleStats(vehicle: Vehicle, catalog: Catalog, teamSponsorId?:
     slotsUsed: lines.reduce((total, l) => total + Math.max(0, l.slots), 0),
     slotsMax: (type?.slots ?? 0) + lines.reduce((total, l) => total + Math.max(0, -l.slots), 0),
     cost: (type?.cost ?? 0) + lines.reduce((total, l) => total + l.cost, 0),
-    lines,
     warnings: [],
   };
 
@@ -133,6 +140,7 @@ export function vehicleStats(vehicle: Vehicle, catalog: Catalog, teamSponsorId?:
   for (const l of lines) {
     if (l.missing) warn(`"${l.line.catalogId}" isn't in the catalog.`);
     if (!l.item) continue;
+    if (l.line.turret && !canMountOnTurret(l.item)) warn(`${l.item.name} can't go on a turret.`);
     const onlyFor = exclusiveSponsorId(l.item);
     if (onlyFor && onlyFor !== sponsor?.id) {
       warn(`${l.name} is only for ${findSponsor(catalog, onlyFor)?.name ?? onlyFor} vehicles.`);
@@ -208,6 +216,14 @@ export function addToTeam(team: Team, vehicle: Vehicle, catalog: Catalog, slot: 
       vehicleIds: [...team.vehicleIds, vehicle.id],
     }, vehicle.id, slot),
   };
+}
+
+/** "Idris's", but "Rusty's Bootleggers'": a longer name ending in s is taken as a plural. */
+const possessive = (name: string) => (/\s\S*s$/.test(name) ? `${name}'` : `${name}'s`);
+
+/** What sits above a team's name until someone writes their own. */
+export function defaultPretitle(sponsor?: Sponsor | null): string {
+  return sponsor ? possessive(sponsor.name) : '';
 }
 
 export function teamStats(team: Team, allVehicles: Vehicle[], catalog: Catalog): TeamStats {

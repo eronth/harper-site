@@ -6,7 +6,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { owners, ownerNames, teamSlotNames, teamSlots, type Owner, type Team, type TeamSlot, type Vehicle } from '../../../../types/gaslands-types';
 import { useGarage } from '../garage/garage-context';
-import { addToTeam, removeFromTeam, setTeamSlot, teamJoinProblem, teamStats, vehicleStats } from '../lib/gaslands-rules';
+import { addToTeam, defaultPretitle, removeFromTeam, setTeamSlot, teamJoinProblem, teamStats, vehicleStats } from '../lib/gaslands-rules';
 import { accentSwatches, defaultAccent, glBase, teamStyleVars } from '../lib/gaslands-style';
 import { useTeamDrop } from '../lib/use-team-drop';
 import { bundleGarage, exportFilename } from '../lib/gaslands-export';
@@ -103,6 +103,8 @@ export default function TeamDetail() {
   }
 
   const stats = teamStats(team, vehicles, catalog);
+  const sponsorPretitle = defaultPretitle(stats.sponsor);
+  const pretitle = team.pretitle ?? sponsorPretitle;
   const origin = garage.teamOrigin(team.id);
   const set = (patch: Partial<Team>) => garage.saveTeam({ ...team, ...patch });
 
@@ -116,7 +118,10 @@ export default function TeamDetail() {
   return (
     <section className="gl-team-detail" style={teamStyleVars(team.style)}>
       <div className="gl-team-banner">
-        <h2 className="gl-team-name">{team.name}</h2>
+        <h2 className="gl-team-name">
+          {pretitle.trim() && <><span className="gl-team-pretitle">{pretitle}</span>{' '}</>}
+          {team.name}
+        </h2>
         <OwnerBadge owner={team.owner} />
         <OriginBadge origin={origin} />
         <div className="gl-team-banner-cans">
@@ -136,6 +141,14 @@ export default function TeamDetail() {
       <details className="gl-panel" open={!team.vehicleIds.length}>
         <summary>Team settings</summary>
         <div className="gl-form-grid">
+          <label className="gl-span-2">Line above name
+            {/* Matching the default stores nothing, so it goes back to following the sponsor */}
+            <input
+              value={pretitle}
+              placeholder="none"
+              onChange={e => set({ pretitle: e.target.value === sponsorPretitle ? undefined : e.target.value })}
+            />
+          </label>
           <label className="gl-span-2">Team name
             <input value={team.name} onChange={e => set({ name: e.target.value })} />
           </label>
@@ -183,6 +196,7 @@ export default function TeamDetail() {
                 value={team.style?.accent ?? defaultAccent}
                 onChange={e => set({ style: { ...team.style, accent: e.target.value } })}
               />
+              <code>{team.style?.accent ?? defaultAccent}</code>
             </div>
           </fieldset>
           <label className="gl-span-all">Notes

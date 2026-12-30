@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowDown, faArrowUp, faCopy, faRotateLeft, faTrash, faXmark } from '@fortawesome/free-solid-svg-icons';
+import { faArrowDown, faArrowsSpin, faArrowUp, faCopy, faRotateLeft, faTrash, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { owners, ownerNames, type Owner, type Vehicle, type VehicleItem } from '../../../../types/gaslands-types';
 import { useGarage } from '../garage/garage-context';
-import { addToTeam, newId, resolveItem, findSponsor } from '../lib/gaslands-rules';
+import { addToTeam, canMountOnTurret, newId, resolveItem, findSponsor } from '../lib/gaslands-rules';
 import { glBase } from '../lib/gaslands-style';
 import UnitCard from '../components/UnitCard';
 import ItemPicker from '../components/ItemPicker';
-import { KindIcon, OptionalNumber, OriginBadge } from '../components/bits';
+import { DescriptorInput, KindIcon, OptionalNumber, OriginBadge } from '../components/bits';
 
 export default function VehicleEditor() {
   const { vehicleId } = useParams();
@@ -98,10 +98,13 @@ export default function VehicleEditor() {
             <label className="gl-span-2">Name
               <input value={draft.name} placeholder="e.g. Party Bus" onChange={e => set({ name: e.target.value })} autoFocus={isNew} />
             </label>
-            <label>Paint job / nickname
-              <input value={draft.livery ?? ''} placeholder="e.g. Silver VW" onChange={e => set({ livery: e.target.value || undefined })} />
+            <label>Which car (comma-separated)
+              <DescriptorInput value={draft.livery} placeholder="e.g. Silver, VW" onChange={livery => set({ livery })} />
             </label>
-            <label>Owner
+            <label>Built for (comma-separated)
+              <DescriptorInput value={draft.roles} placeholder="e.g. Durable, Ramming" onChange={roles => set({ roles })} />
+            </label>
+            <label className="gl-span-2">Owner
               <select value={draft.owner} onChange={e => set({ owner: e.target.value as Owner })}>
                 {owners.map(o => <option key={o} value={o}>{ownerNames[o]}</option>)}
               </select>
@@ -130,13 +133,24 @@ export default function VehicleEditor() {
               {draft.items.map((line, index) => {
                 const r = resolveItem(catalog, line, sponsor, type);
                 // What the line shows when nothing's been typed over it
-                const defaults = resolveItem(catalog, { uid: line.uid, catalogId: line.catalogId }, sponsor, type);
+                const defaults = resolveItem(catalog, { uid: line.uid, catalogId: line.catalogId, turret: line.turret }, sponsor, type);
                 return (
                   <div className="gl-line" key={line.uid}>
                     <KindIcon kind={r.kind} />
                     <div className="gl-line-name">
                       <strong className={r.missing ? 'gl-missing' : ''}>{r.name}</strong>
                       {r.item?.attack && <small> {r.item.attack} · {r.item.range}</small>}
+                      {(line.turret || canMountOnTurret(r.item)) && (
+                        <button
+                          type="button"
+                          className={`gl-btn gl-btn-small ${line.turret ? 'active' : ''}`}
+                          aria-pressed={!!line.turret}
+                          title="Fires in any direction, for three times the cans"
+                          onClick={() => setLine(line.uid, { turret: line.turret ? undefined : true })}
+                        >
+                          <FontAwesomeIcon icon={faArrowsSpin} /> Turret
+                        </button>
+                      )}
                       <input
                         className="gl-line-note"
                         placeholder={(r.item?.note ?? r.perk?.description) || 'Note (e.g. facing)'}

@@ -15,5 +15,5 @@ export const upgrades: CatalogItem[] = addUpgradeKind([
   { id: 'ram',                       name: 'Ram',                         slots: 1, cost: 4 },
   { id: 'roll-cage',                 name: 'Roll Cage',                   slots: 1, cost: 4 },
   { id: 'tank-tracks',               name: 'Tank Tracks',                 slots: 1, cost: 4, handlingMod: 1, gearMod: -1 },
-  { id: 'turret-mounting',           name: 'Turret Mounting',             slots: 0, cost: 0, note: 'Cost depends on the mounted weapon: set it on the vehicle.' },
+  { id: 'turret-mounting',           name: 'Turret Mounting',             slots: 0, cost: 0, note: 'Triples the cost of the weapon it carries, which can then fire in any direction.' },
 ]);

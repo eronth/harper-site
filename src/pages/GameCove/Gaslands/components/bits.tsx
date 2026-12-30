@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import {
@@ -5,6 +6,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { lineKindNames, ownerNames, type LineKind, type Owner } from '../../../../types/gaslands-types';
 import type { Origin } from '../garage/garage-context';
+import { parseDescriptors } from '../lib/gaslands-storage';
 
 const kindIcons: Record<LineKind, IconDefinition> = {
   weapon: faCrosshairs,
@@ -87,6 +89,24 @@ export function Stepper({ label, value, onChange, min = 0, max = Infinity, suffi
         <FontAwesomeIcon icon={faPlus} />
       </button>
     </div>
+  );
+}
+
+/** Comma-separated text input for a list. Keeps the text as typed, so a trailing comma or space isn't eaten. */
+export function DescriptorInput({ value, placeholder, onChange }: {
+  value?: string[]; placeholder?: string; onChange: (v: string[] | undefined) => void;
+}) {
+  const [text, setText] = useState(() => (value ?? []).join(', '));
+  return (
+    <input
+      value={text}
+      placeholder={placeholder}
+      onChange={e => {
+        setText(e.target.value);
+        const parsed = parseDescriptors(e.target.value);
+        onChange(parsed.length ? parsed : undefined);
+      }}
+    />
   );
 }
 

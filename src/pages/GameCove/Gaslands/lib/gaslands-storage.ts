@@ -1,4 +1,4 @@
-import type { Catalog, CatalogItem, GarageData, GarageExport, Owner, PerkClass, PerkEntry, Team } from '../../../../types/gaslands-types';
+import type { Catalog, CatalogItem, GarageData, GarageExport, Owner, PerkClass, PerkEntry, Team, Vehicle } from '../../../../types/gaslands-types';
 
 export const storageKeys = {
   garage: 'gaslands.garage',
@@ -31,6 +31,11 @@ export function removeKey(key: string) {
   } catch {
     // nothing to clean up
   }
+}
+
+/** Splits comma-separated text into descriptors, dropping blanks and repeats. */
+export function parseDescriptors(text: string): string[] {
+  return [...new Set(text.split(',').map(d => d.trim()).filter(Boolean))];
 }
 
 export const emptyGarage = (): GarageData => ({ vehicles: [], teams: [], catalog: {} });
@@ -67,10 +72,19 @@ function upgradeTeam(team: Team | OldTeam): Team {
   return { ...rest, lineIds: team.vehicleIds.filter(id => !pitIds.includes(id)) };
 }
 
+/** How vehicles were saved when the livery was one piece of text. */
+type OldVehicle = Omit<Vehicle, 'livery'> & { livery: string };
+
+function upgradeVehicle(vehicle: Vehicle | OldVehicle): Vehicle {
+  if (typeof vehicle.livery !== 'string') return vehicle as Vehicle;
+  const livery = parseDescriptors(vehicle.livery);
+  return { ...vehicle, livery: livery.length ? livery : undefined };
+}
+
 /** Everything saved on this device. */
 export function readGarage(): GarageData {
   const saved = { ...emptyGarage(), ...readJSON<Partial<GarageData>>(storageKeys.garage, {}) };
-  return { ...saved, teams: saved.teams.map(upgradeTeam), catalog: upgradeCatalog(saved.catalog) };
+  return { ...saved, vehicles: saved.vehicles.map(upgradeVehicle), teams: saved.teams.map(upgradeTeam), catalog: upgradeCatalog(saved.catalog) };
 }
 
 export function toExport(data: GarageData, exportedBy?: Owner): GarageExport {
@@ -90,7 +104,7 @@ export function parseImport(text: string): GarageData {
   if (!Array.isArray(data.vehicles) || !Array.isArray(data.teams)) {
     throw new Error('No vehicles or teams found. Is this a Gaslands garage export?');
   }
-  return { vehicles: data.vehicles, teams: data.teams.map(upgradeTeam), catalog: upgradeCatalog(data.catalog) };
+  return { vehicles: data.vehicles.map(upgradeVehicle), teams: data.teams.map(upgradeTeam), catalog: upgradeCatalog(data.catalog) };
 }
 
 export function downloadText(filename: string, text: string, type = 'application/json') {

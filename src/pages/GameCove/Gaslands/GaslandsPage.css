@@ -531,7 +531,18 @@
 }
 
 .gaslands-page .gl-unit-names { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.gaslands-page .gl-unit-livery { color: var(--gl-muted); font-size: 0.85rem; }
+.gaslands-page .gl-unit-descriptors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.4rem;
+  color: var(--gl-muted);
+  font-size: 0.85rem;
+  min-height: 1.5em;
+
+  /* Tight line height keeps the pill shorter than the text line, so it doesn't make the header taller */
+  .gl-tag { margin-left: 0; white-space: normal; line-height: 1.1; }
+}
 
 .gaslands-page .gl-unit-cans {
   font-family: var(--gl-display);
@@ -871,7 +882,15 @@
   border: 1px solid var(--gl-line);
   border-bottom: 4px solid var(--team-accent);
 
-  .gl-team-name { font-size: clamp(1.8rem, 5vw, 2.6rem); }
+  .gl-team-name { font-size: clamp(1.8rem, 5vw, 2.6rem); min-width: 0; overflow-wrap: anywhere; }
+}
+
+/* Sits on its own line above the team name. */
+.gaslands-page .gl-team-pretitle {
+  display: block;
+  font-family: var(--gl-display);
+  font-size: 1rem;
+  color: var(--gl-muted);
 }
 
 .gaslands-page .gl-team-banner-cans {
@@ -1082,6 +1101,15 @@
 
     &:hover { border-color: var(--gl-hazard); }
   }
+}
+
+.gaslands-page .gl-picker-class {
+  padding: 0.5rem 0.6rem 0.15rem;
+  font-family: var(--gl-display);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gl-hazard);
 }
 
 .gaslands-page .gl-picker-name { flex: 1; min-width: 0; }

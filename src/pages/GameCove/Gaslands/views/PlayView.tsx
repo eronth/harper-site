@@ -79,7 +79,7 @@ function PlayCard({ vehicle, stats, state, onChange }: PlayCardProps) {
         <div>
           <h3>{vehicle.name}</h3>
           <div className="gl-play-sub">
-            {stats.type?.name}{vehicle.livery ? ` · ${vehicle.livery}` : ''} · {stats.type?.weight}
+            {[stats.type?.name, ...(vehicle.livery ?? []), stats.type?.weight, ...(vehicle.roles ?? [])].filter(Boolean).join(' · ')}
           </div>
         </div>
         <div className="gl-play-cans"><span>Cans</span><strong>{stats.cost}</strong></div>

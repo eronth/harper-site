@@ -7,7 +7,7 @@ import { useGarage } from '../garage/garage-context';
 import { OptionalNumber } from './bits';
 import { slugify } from '../lib/gaslands-rules';
 
-const ranges: WeaponRange[] = ['short', 'medium', 'double', 'small burst', 'large burst', 'dropped', 'special'];
+const ranges: WeaponRange[] = ['short', 'medium', 'long', 'double', 'small burst', 'large burst', 'dropped', 'double/dropped', 'special'];
 
 /** A readable id that doesn't clash with anything already in the catalog. */
 function useFreshId() {

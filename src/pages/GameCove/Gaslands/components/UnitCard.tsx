@@ -62,7 +62,12 @@ export default function UnitCard({ vehicle, teamSponsorId, showOrigin, draggable
       <header className="gl-unit-title">
         <div className="gl-unit-names">
           <h3>{vehicle.name}</h3>
-          {vehicle.livery && <div className="gl-unit-livery">{vehicle.livery}</div>}
+          {!!(vehicle.livery?.length || vehicle.roles?.length) && (
+            <div className="gl-unit-descriptors">
+              {!!vehicle.livery?.length && <span>{vehicle.livery.join(' · ')}</span>}
+              {vehicle.roles?.map(r => <span key={r} className="gl-tag">{r}</span>)}
+            </div>
+          )}
         </div>
         <OwnerBadge owner={vehicle.owner} short />
         <div className="gl-unit-cans">{stats.cost} <small>cans</small></div>
