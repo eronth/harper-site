@@ -273,12 +273,12 @@ export const perks: PerkEntry[] = [
       description: '',
     },
     {
-      id: 'whizbang', name: 'Whizbang', cost: 1,
-      description: '',
+      id: 'whizbang', name: 'Whizbang', cost: 1, rollsClass: 'Speed',
+      description: 'At the start of the game, gain a random Speed perk. It is lost at the end of the game.',
     },
     {
-      id: 'gyroscope', name: 'Gyroscope', cost: 1,
-      description: '',
+      id: 'gyroscope', name: 'Gyroscope', cost: 1, rollsClass: 'Daring',
+      description: 'At the start of the game, gain a random Daring perk. It is lost at the end of the game.',
     },
     {
       id: 'satellite-navigation', name: 'Satellite Navigation', cost: 2,

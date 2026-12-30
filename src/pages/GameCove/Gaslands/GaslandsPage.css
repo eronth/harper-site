@@ -1574,6 +1574,19 @@
   text-align: right;
 }
 
+.gaslands-page .gl-perk-roll {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+
+  select { flex: 1 1 9rem; width: auto; }
+  small { flex: 1 1 100%; color: var(--gl-muted); font-size: 0.8rem; }
+
+  &.gl-perk-roll-needed select { border-color: var(--gl-hazard); }
+}
+
 .gaslands-page .gl-conditions {
   display: flex;
   flex-wrap: wrap;

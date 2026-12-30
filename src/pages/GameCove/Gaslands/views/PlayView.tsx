@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
-  faArrowLeft, faBullhorn, faDroplet, faFire, faLightbulb, faPlus, faRotateLeft, faSkull, faTriangleExclamation, faWrench, faXmark,
+  faArrowLeft, faBullhorn, faDice, faDroplet, faFire, faLightbulb, faPlus, faRotateLeft, faSkull, faTriangleExclamation, faWrench, faXmark,
 } from '@fortawesome/free-solid-svg-icons';
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import {
-  conditionNames, conditions, type Condition, type PlaySession, type Team, type Vehicle, type VehiclePlayState,
+  conditionNames, conditions, type Condition, type PerkClass, type PerkEntry, type PlaySession, type Team, type Vehicle, type VehiclePlayState,
 } from '../../../../types/gaslands-types';
 import { wipeoutHazards } from '../../../../data/gaslands/gaslands-catalog';
 import { useGarage } from '../garage/garage-context';
@@ -59,14 +59,49 @@ function AmmoPips({ ammo, spent, onSpent }: { ammo: number; spent: number; onSpe
   );
 }
 
+interface PerkRollProps {
+  /** The perk doing the rolling, e.g. Whizbang. */
+  source: string;
+  perkClass: PerkClass;
+  /** What can be rolled, in rulebook order, so the numbers match a real die. */
+  options: PerkEntry[];
+  perkId?: string;
+  onPick: (perkId: string | undefined) => void;
+}
+
+/** Rolls this match's random perk, or takes the result of a die rolled at the table. */
+function PerkRoll({ source, perkClass, options, perkId, onPick }: PerkRollProps) {
+  const picked = options.find(p => p.id === perkId);
+  return (
+    <div className={`gl-perk-roll ${picked ? '' : 'gl-perk-roll-needed'}`}>
+      <select aria-label={`${perkClass} perk from ${source}`} value={picked?.id ?? ''} onChange={e => onPick(e.target.value || undefined)}>
+        <option value="">Roll or pick a {perkClass} perk</option>
+        {options.map((p, i) => <option key={p.id} value={p.id}>{i + 1}. {p.name}</option>)}
+      </select>
+      <button
+        type="button"
+        className="gl-btn"
+        disabled={!options.length}
+        aria-label={`${picked ? 'Reroll' : 'Roll'} ${perkClass} perk from ${source}`}
+        onClick={() => onPick(options[Math.floor(Math.random() * options.length)].id)}
+      >
+        <FontAwesomeIcon icon={faDice} /> {picked ? 'Reroll' : 'Roll'}
+      </button>
+      {picked?.description && <small>{picked.description}</small>}
+    </div>
+  );
+}
+
 interface PlayCardProps {
   vehicle: Vehicle;
+  /** Every perk in the catalog, for the ones rolled at the start of a match. */
+  perks: PerkEntry[];
   stats: VehicleStats;
   state: VehiclePlayState;
   onChange: (patch: Partial<VehiclePlayState>) => void;
 }
 
-function PlayCard({ vehicle, stats, state, onChange }: PlayCardProps) {
+function PlayCard({ vehicle, perks, stats, state, onChange }: PlayCardProps) {
   const destroyed = state.damage >= stats.hull && stats.hull > 0;
   const wrecked = destroyed || state.conditions.includes('wrecked');
   const wipeout = state.hazards >= wipeoutHazards;
@@ -139,6 +174,20 @@ function PlayCard({ vehicle, stats, state, onChange }: PlayCardProps) {
                   ammo={l.ammo}
                   spent={state.ammoSpent[l.line.uid] ?? 0}
                   onSpent={spent => onChange({ ammoSpent: { ...state.ammoSpent, [l.line.uid]: spent } })}
+                />
+              )}
+              {l.perk?.rollsClass && (
+                <PerkRoll
+                  source={l.name}
+                  perkClass={l.perk.rollsClass}
+                  options={perks.filter(p => p.class === l.perk?.rollsClass)}
+                  perkId={state.rolledPerks?.[l.line.uid]}
+                  onPick={perkId => {
+                    const rolledPerks = { ...state.rolledPerks };
+                    if (perkId) rolledPerks[l.line.uid] = perkId;
+                    else delete rolledPerks[l.line.uid];
+                    onChange({ rolledPerks });
+                  }}
                 />
               )}
             </li>
@@ -243,7 +292,7 @@ export default function PlayView() {
           className="gl-btn gl-btn-icon"
           title="New match"
           aria-label="Reset for a new match"
-          onClick={() => confirm('Reset damage, gear, hazards, ammo and counters for a new match?') && setSession(freshSession(team))}
+          onClick={() => confirm('Reset damage, gear, hazards, ammo, rolled perks and counters for a new match?') && setSession(freshSession(team))}
         >
           <FontAwesomeIcon icon={faRotateLeft} />
         </button>
@@ -304,7 +353,7 @@ export default function PlayView() {
 
       <div className="gl-play-cards">
         {rows.map(({ vehicle, stats: vs, state }) => (
-          <PlayCard key={vehicle.id} vehicle={vehicle} stats={vs} state={state} onChange={patch => patchVehicle(vehicle.id, patch)} />
+          <PlayCard key={vehicle.id} vehicle={vehicle} perks={catalog.perks} stats={vs} state={state} onChange={patch => patchVehicle(vehicle.id, patch)} />
         ))}
         {!rows.length && <p className="gl-empty-state">This team has nothing on the starting line. <Link to={`${glBase}/teams/${team.id}`}>Line some up</Link></p>}
       </div>

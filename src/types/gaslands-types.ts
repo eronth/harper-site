@@ -103,6 +103,8 @@ export interface PerkEntry {
   description: string;
   /** Absent for the few perks outside any class; those never clash with a sponsor. */
   class?: PerkClass;
+  /** Gives the vehicle a random perk from this class each match, gone when the match ends. */
+  rollsClass?: PerkClass;
 }
 
 export interface Sponsor {
@@ -212,6 +214,8 @@ export interface VehiclePlayState {
   hazards: number;
   /** Shots spent, by VehicleItem uid. */
   ammoSpent: Record<string, number>;
+  /** Perk ids gained for this match by perks with rollsClass, by VehicleItem uid. */
+  rolledPerks?: Record<string, string>;
   conditions: Condition[];
   note: string;
 }

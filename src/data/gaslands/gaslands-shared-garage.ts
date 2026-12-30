@@ -375,6 +375,23 @@ export const sharedGarage = defineGarage({
       style: { fontId: 'bungee', accent: '#e5a50a' },
       updatedAt: '2026-12-21T00:00:00.000Z',
     },
+        {
+      sponsorId: edgeracerSponsorId, pretitle: 'Mishkin',
+      id: edgeracerTeamId, name: 'Edgeracers',
+      owner: edgeracerOwnerId,
+      vehicleIds: [
+        edgeracerTeamId+'-aftershock',
+        edgeracerTeamId+'-stormbolt',
+        edgeracerTeamId+'-dodt',
+        edgeracerTeamId+'-kickstart',
+        edgeracerTeamId+'-quantum-super',
+        edgeracerTeamId+'-velocerator',
+        edgeracerTeamId+'-scout'
+      ],
+      lineIds: [],
+      style: { fontId: 'orbiton', accent: '#00bbbb' },
+      updatedAt: '2026-12-21T00:00:00.000Z',
+    },
     {
       sponsorId: warmWinterSponsorId, pretitle: 'Inferno',
       id: warmWinterTeamId, name: 'Winter\'s Warm Winter',
@@ -442,23 +459,6 @@ export const sharedGarage = defineGarage({
       style: { fontId: 'russo-one', accent: '#556897' },
       updatedAt: '2026-12-21T00:00:00.000Z',
     },
-    {
-      sponsorId: edgeracerSponsorId, pretitle: 'Mishkin',
-      id: edgeracerTeamId, name: 'Edgeracers',
-      owner: edgeracerOwnerId,
-      vehicleIds: [
-        edgeracerTeamId+'-aftershock',
-        edgeracerTeamId+'-stormbolt',
-        edgeracerTeamId+'-dodt',
-        edgeracerTeamId+'-kickstart',
-        edgeracerTeamId+'-quantum-super',
-        edgeracerTeamId+'-velocerator',
-        edgeracerTeamId+'-scout'
-      ],
-      lineIds: [],
-      style: { fontId: 'orbiton', accent: '#00bbbb' },
-      updatedAt: '2026-12-21T00:00:00.000Z',
-    }
   ],
   catalog: {},
 });
