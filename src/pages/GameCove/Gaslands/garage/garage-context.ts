@@ -25,15 +25,17 @@ export interface GarageApi {
   teamOrigin: (id: string) => Origin;
   catalogOrigin: (section: CatalogSection, id: string) => Origin;
 
+  /** Who's using this device. New vehicles and teams are theirs. */
   driver: Owner | null;
   /** Pass null to forget the choice and ask again. */
   setDriver: (owner: Owner | null) => void;
-  showAll: boolean;
-  setShowAll: (on: boolean) => void;
+  /** Whose vehicles and teams are listed. */
+  shownOwners: Owner[];
+  toggleOwner: (owner: Owner) => void;
   showHomebrew: boolean;
   setShowHomebrew: (on: boolean) => void;
   visibleSponsors: (keepId?: string | null) => Sponsor[];
-  /** Filters to the driver's own entries unless show-all is on. */
+  /** Leaves out entries whose owner is switched off. */
   visible: <T extends { owner: Owner }>(list: T[]) => T[];
 
   saveVehicle: (vehicle: Vehicle) => void;

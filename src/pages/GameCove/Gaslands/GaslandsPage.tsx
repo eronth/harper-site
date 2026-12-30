@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
 import { NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faBook, faCarSide, faRotateLeft, faShareNodes, faUsers } from '@fortawesome/free-solid-svg-icons';
+import { faBook, faCarSide, faEye, faEyeSlash, faIdCard, faShareNodes, faUsers } from '@fortawesome/free-solid-svg-icons';
 import Page from '../../Page';
 import GameCoveBackLink from '../GameCoveBackLink';
-import { owners, ownerNames } from '../../../types/gaslands-types';
+import { owners, ownerNames, type Owner } from '../../../types/gaslands-types';
 import GarageProvider from './garage/GarageProvider';
 import { useGarage } from './garage/garage-context';
 import { fontStylesheet, glBase } from './lib/gaslands-style';
@@ -27,28 +27,30 @@ function useTeamFonts() {
   }, []);
 }
 
-function DriverPicker() {
-  const { driver, setDriver, showAll, setShowAll, showHomebrew, setShowHomebrew } = useGarage();
+/** Whose builds to list, and who's driving. */
+function GarageFilters({ driver }: { driver: Owner }) {
+  const { setDriver, shownOwners, toggleOwner, showHomebrew, setShowHomebrew } = useGarage();
   return (
     <div className="gl-driver">
-      <div className="gl-seg" role="radiogroup" aria-label="Who's driving">
+      <div className="gl-seg" role="group" aria-label="Whose vehicles and teams to show">
         {owners.map(o => (
-          <button key={o} type="button" role="radio" aria-checked={driver === o} className={`gl-owner-${o} ${driver === o ? 'active' : ''}`} onClick={() => setDriver(o)}>
-            {ownerNames[o]}
+          <button
+            key={o}
+            type="button"
+            aria-pressed={shownOwners.includes(o)}
+            className={`gl-owner-${o} ${shownOwners.includes(o) ? 'active' : ''}`}
+            onClick={() => toggleOwner(o)}
+          >
+            <FontAwesomeIcon icon={shownOwners.includes(o) ? faEye : faEyeSlash} fixedWidth /> {ownerNames[o]}
           </button>
         ))}
       </div>
-      {driver && (
-        <button type="button" className="gl-btn gl-btn-small" title="Forget who's driving on this device" onClick={() => setDriver(null)}>
-          <FontAwesomeIcon icon={faRotateLeft} /> Reset
-        </button>
-      )}
-      <label className="gl-check">
-        <input type="checkbox" checked={showAll} onChange={e => setShowAll(e.target.checked)} /> Show everyone's
-      </label>
       <label className="gl-check">
         <input type="checkbox" checked={showHomebrew} onChange={e => setShowHomebrew(e.target.checked)} /> Show homebrew
       </label>
+      <button type="button" className="gl-btn gl-btn-small" title="New vehicles and teams get this name. Tap to change who's driving." onClick={() => setDriver(null)}>
+        <FontAwesomeIcon icon={faIdCard} /> Driver: {ownerNames[driver]}
+      </button>
     </div>
   );
 }
@@ -103,7 +105,7 @@ function Garage() {
           <GameCoveBackLink />
           <header className="gl-masthead">
             <h1>Gaslands <span>Garage</span></h1>
-            <DriverPicker />
+            {driver && <GarageFilters driver={driver} />}
           </header>
           <nav className="gl-tabs">
             {tabs.map(t => (

@@ -109,6 +109,7 @@ export default function UnitCard({ vehicle, teamSponsorId, showOrigin, draggable
       </ul>
 
       <Warnings warnings={stats.warnings} />
+      <Warnings warnings={stats.cautions} soft />
 
       {(showOrigin || children) && (
         <footer className="gl-unit-footer">

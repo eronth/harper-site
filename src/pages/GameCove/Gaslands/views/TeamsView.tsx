@@ -10,6 +10,9 @@ import { useTeamDrop } from '../lib/use-team-drop';
 import { OwnerBadge, ProblemToast } from '../components/bits';
 import VehicleChip from '../components/VehicleChip';
 
+/** The rack of vehicles to drag onto teams. Hidden for now, but kept in case it's wanted again. */
+const showMotorPool = false;
+
 function TeamCard({ team, onProblem }: { team: Team; onProblem: (m: string) => void }) {
   const { vehicles, catalog } = useGarage();
   const stats = teamStats(team, vehicles, catalog);
@@ -84,10 +87,10 @@ export default function TeamsView() {
       <div className="gl-teams-layout">
         <div className="gl-team-grid">
           {myTeams.map(t => <TeamCard key={t.id} team={t} onProblem={setProblem} />)}
-          {!myTeams.length && <p className="gl-empty-state">No teams yet. Start one, or turn on "Show everyone's".</p>}
+          {!myTeams.length && <p className="gl-empty-state">No teams to show. Start one, or switch on another owner up top.</p>}
         </div>
 
-        {myVehicles.length > 0 && (
+        {showMotorPool && myVehicles.length > 0 && (
           <aside className="gl-rack" aria-label="Vehicles to drag onto teams">
             <h3>Motor pool</h3>
             <p className="gl-hint">

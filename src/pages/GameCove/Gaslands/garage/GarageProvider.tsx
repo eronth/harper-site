@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import type { GarageData, Owner, Team, Vehicle } from '../../../../types/gaslands-types';
+import { owners, type GarageData, type Owner, type Team, type Vehicle } from '../../../../types/gaslands-types';
 import { builtInCatalog } from '../../../../data/gaslands/gaslands-catalog';
 import { sharedGarage } from '../../../../data/gaslands/gaslands-shared-garage';
 import { mergeCatalogs, removeFromTeam } from '../lib/gaslands-rules';
@@ -25,13 +25,25 @@ function originOf(shared: { id: string }[], local: { id: string }[], id: string)
   return local.some(e => e.id === id) ? 'modified' : 'shared';
 }
 
+function readShownOwners(): Owner[] {
+  const saved = readJSON<Owner[] | null>(storageKeys.shownOwners, null);
+  if (saved) return saved;
+  if (readJSON(storageKeys.oldShowAll, false)) return owners;
+  const driver = readJSON<Owner | null>(storageKeys.driver, null);
+  return driver ? [driver] : [];
+}
+
 export default function GarageProvider({ children }: React.PropsWithChildren) {
   const [local, setLocal] = useState<GarageData>(readGarage);
   const [driver, setDriverState] = useState<Owner | null>(() => readJSON<Owner | null>(storageKeys.driver, null));
-  const [showAll, setShowAllState] = useState(() => readJSON(storageKeys.showAll, false));
+  const [shownOwners, setShownOwners] = useState(readShownOwners);
   const [showHomebrew, setShowHomebrewState] = useState(() => readJSON(storageKeys.showHomebrew, false));
 
   useEffect(() => writeJSON(storageKeys.garage, local), [local]);
+  useEffect(() => {
+    writeJSON(storageKeys.shownOwners, shownOwners);
+    removeKey(storageKeys.oldShowAll);
+  }, [shownOwners]);
 
   // Pick up changes made in another tab (e.g. play mode open on the side)
   useEffect(() => {
@@ -42,16 +54,22 @@ export default function GarageProvider({ children }: React.PropsWithChildren) {
     return () => window.removeEventListener('storage', onStorage);
   }, []);
 
+  const showOwner = useCallback(
+    (owner: Owner) => setShownOwners(prev => (prev.includes(owner) ? prev : [...prev, owner])),
+    [],
+  );
+  const toggleOwner = useCallback(
+    (owner: Owner) => setShownOwners(prev => (prev.includes(owner) ? prev.filter(o => o !== owner) : [...prev, owner])),
+    [],
+  );
+
   const setDriver = useCallback((owner: Owner | null) => {
     setDriverState(owner);
-    if (owner) writeJSON(storageKeys.driver, owner);
-    else removeKey(storageKeys.driver);
-  }, []);
-
-  const setShowAll = useCallback((on: boolean) => {
-    setShowAllState(on);
-    writeJSON(storageKeys.showAll, on);
-  }, []);
+    if (owner) {
+      writeJSON(storageKeys.driver, owner);
+      showOwner(owner);
+    } else removeKey(storageKeys.driver);
+  }, [showOwner]);
 
   const setShowHomebrew = useCallback((on: boolean) => {
     setShowHomebrewState(on);
@@ -63,8 +81,11 @@ export default function GarageProvider({ children }: React.PropsWithChildren) {
   const teams = useMemo(() => mergeById(sharedGarage.teams, local.teams), [local.teams]);
 
   const api = useMemo<GarageApi>(() => {
-    const saveTeam = (team: Team) =>
+    // Something new switches its owner on, or it would seem to vanish once saved
+    const saveTeam = (team: Team) => {
+      if (!teams.some(t => t.id === team.id)) showOwner(team.owner);
       setLocal(prev => ({ ...prev, teams: upsert(prev.teams, { ...team, updatedAt: now() }) }));
+    };
     const dropVehicle = (id: string) => setLocal(prev => ({ ...prev, vehicles: prev.vehicles.filter(v => v.id !== id) }));
     const dropTeam = (id: string) => setLocal(prev => ({ ...prev, teams: prev.teams.filter(t => t.id !== id) }));
 
@@ -86,15 +107,17 @@ export default function GarageProvider({ children }: React.PropsWithChildren) {
 
       driver,
       setDriver,
-      showAll,
-      setShowAll,
+      shownOwners,
+      toggleOwner,
       showHomebrew,
       setShowHomebrew,
       visibleSponsors: keepId => catalog.sponsors.filter(s => showHomebrew || !s.homebrew || s.id === keepId),
-      visible: list => (showAll || !driver ? list : list.filter(e => e.owner === driver)),
+      visible: list => list.filter(e => shownOwners.includes(e.owner)),
 
-      saveVehicle: (vehicle: Vehicle) =>
-        setLocal(prev => ({ ...prev, vehicles: upsert(prev.vehicles, { ...vehicle, updatedAt: now() }) })),
+      saveVehicle: (vehicle: Vehicle) => {
+        if (!vehicles.some(v => v.id === vehicle.id)) showOwner(vehicle.owner);
+        setLocal(prev => ({ ...prev, vehicles: upsert(prev.vehicles, { ...vehicle, updatedAt: now() }) }));
+      },
 
       deleteVehicle: (id: string) => {
         // Pull it off every team first; for shared teams that saves a local edit
@@ -141,7 +164,7 @@ export default function GarageProvider({ children }: React.PropsWithChildren) {
         return { vehicles: data.vehicles.length, teams: data.teams.length, catalog: countCatalog(data.catalog) };
       },
     };
-  }, [catalog, vehicles, teams, local, driver, setDriver, showAll, setShowAll, showHomebrew, setShowHomebrew]);
+  }, [catalog, vehicles, teams, local, driver, setDriver, shownOwners, showOwner, toggleOwner, showHomebrew, setShowHomebrew]);
 
   return <GarageContext.Provider value={api}>{children}</GarageContext.Provider>;
 }

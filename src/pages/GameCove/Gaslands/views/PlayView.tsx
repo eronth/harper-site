@@ -277,7 +277,7 @@ export default function PlayView() {
   return (
     <section style={teamStyleVars(team.style)}>
       <header className="gl-play-bar">
-        <Link className="gl-btn gl-btn-icon" to={`${glBase}/teams/${team.id}`} aria-label="Back to team"><FontAwesomeIcon icon={faArrowLeft} /></Link>
+        <Link className="gl-btn gl-btn-icon" to={glBase} title="Teams" aria-label="Back to teams"><FontAwesomeIcon icon={faArrowLeft} /></Link>
         <h2 className="gl-team-name">{team.name}</h2>
         <span className="gl-play-bar-cans">{stats.cost} cans</span>
         <button

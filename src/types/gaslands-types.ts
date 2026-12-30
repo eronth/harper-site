@@ -76,6 +76,10 @@ export interface SponsorRules {
   /** Rewrites a weapon's printed ammo, e.g. { 3: 4 } for "treat Ammo 3 as Ammo 4". */
   ammoMap?: Record<number, number>;
   bannedWeights?: Weight[];
+  /** Vehicle type ids this sponsor can't field. */
+  bannedTypes?: string[];
+  /** Lowest base Handling a vehicle type may have, before upgrades. */
+  minHandling?: number;
   /** Restricted vehicle type ids this sponsor may field. */
   allowedRestricted?: string[];
   /** Different printed cost or build slots for ordinary items, by item id. onlyWeights limits it to those vehicles. */

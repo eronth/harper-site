@@ -50,7 +50,7 @@ export function CatalogItemForm({ initial, onSave, onCancel, defaultKind = 'weap
     initial ?? { id: '', kind: defaultKind, name: defaultName, cost: 0, slots: defaultKind === 'weapon' || defaultKind === 'upgrade' ? 1 : 0 },
   );
   const set = (patch: Partial<CatalogItem>) => setItem(prev => ({ ...prev, ...patch }));
-  // Weapon fields are hidden on other kinds, but a leftover "crew fired" would still count against the crew
+  // Weapon fields are hidden on other kinds, but leftovers would still show up in lists and on cards
   const setKind = (kind: ItemKind) =>
     set({ kind, ...(kind !== 'weapon' && { range: undefined, attack: undefined, crewFired: undefined }) });
 

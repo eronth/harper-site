@@ -103,7 +103,7 @@ function RosterSection({ team, slot, vehicles, arranging, onProblem }: RosterSec
                   <button type="button" className="gl-btn gl-btn-small" onClick={() => saveTeam(setTeamSlot(team, v.id, onLine ? 'pits' : 'line'))}>
                     <FontAwesomeIcon icon={onLine ? faWrench : faFlagCheckered} /> {onLine ? 'To the pits' : 'To the line'}
                   </button>
-                  <button type="button" className="gl-btn gl-btn-small" title="Take it off the team. It stays in the motor pool." onClick={() => saveTeam(removeFromTeam(team, v.id))}>
+                  <button type="button" className="gl-btn gl-btn-small" title="Take it off the team. It stays in the garage." onClick={() => saveTeam(removeFromTeam(team, v.id))}>
                     <FontAwesomeIcon icon={faXmark} /> Off team
                   </button>
                 </>
@@ -300,7 +300,7 @@ export default function TeamDetail() {
               </li>
             );
           })}
-          {!candidates.length && <li className="gl-empty">Every vehicle you can see is already on this team.</li>}
+          {!candidates.length && <li className="gl-empty">No vehicles left to add. Switch on another owner up top to see theirs.</li>}
         </ul>
       )}
 

@@ -3,7 +3,9 @@ import type { Catalog, CatalogItem, GarageData, GarageExport, Owner, PerkClass, 
 export const storageKeys = {
   garage: 'gaslands.garage',
   driver: 'gaslands.driver',
-  showAll: 'gaslands.showAll',
+  shownOwners: 'gaslands.shownOwners',
+  /** From before each owner could be switched on and off. */
+  oldShowAll: 'gaslands.showAll',
   showHomebrew: 'gaslands.showHomebrew',
   play: (teamId: string) => `gaslands.play.${teamId}`,
 };

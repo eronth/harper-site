@@ -29,7 +29,7 @@ export default function VehiclesView() {
 
       {!list.length && (
         <p className="gl-empty-state">
-          {q ? 'No vehicles match that search.' : 'No vehicles in the garage yet. Build one, or turn on "Show everyone\'s" up top.'}
+          {q ? 'No vehicles match that search.' : 'No vehicles to show. Build one, or switch on another owner up top.'}
         </p>
       )}
 

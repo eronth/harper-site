@@ -24,6 +24,7 @@ const builtInSponsors: Sponsor[] = [
       'At end of activation, if every in-play has SHowing Off, discard all and get 1 Audience Vote.',
       'Discard all SHowing oFf tokens at the end of the Gear Phase.'
     ],
+    rules: { minHandling: 3 },
   },
   {
     id: 'mishkin',
@@ -45,7 +46,7 @@ const builtInSponsors: Sponsor[] = [
       'During gear phase 3-, Long Straight gives audience vote (even if from Nitro).',
       'No Gyrocopters.'
     ],
-    rules: { itemOverrides: { 'nitro-booster': { cost: 3 } } },
+    rules: { itemOverrides: { 'nitro-booster': { cost: 3 } }, bannedTypes: ['gyrocopter'] },
   },
   {
     id: 'slime',

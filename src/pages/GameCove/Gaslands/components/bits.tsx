@@ -52,10 +52,11 @@ export function OriginBadge({ origin }: { origin: Origin }) {
   return <span className={`gl-origin gl-origin-${origin}`} title={originHelp[origin]}>{originLabels[origin]}</span>;
 }
 
-export function Warnings({ warnings }: { warnings: string[] }) {
+/** soft is for things that are allowed but worth knowing. */
+export function Warnings({ warnings, soft }: { warnings: string[]; soft?: boolean }) {
   if (!warnings.length) return null;
   return (
-    <ul className="gl-warnings">
+    <ul className={`gl-warnings ${soft ? 'gl-warnings-soft' : ''}`}>
       {warnings.map(w => (
         <li key={w}><FontAwesomeIcon icon={faTriangleExclamation} /> {w}</li>
       ))}

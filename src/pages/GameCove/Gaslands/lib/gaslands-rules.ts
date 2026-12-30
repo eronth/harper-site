@@ -27,7 +27,10 @@ export interface VehicleStats {
   slotsMax: number;
   cost: number;
   lines: ResolvedItem[];
+  /** Broken rules. */
   warnings: string[];
+  /** Legal, but worth a second look. Not counted in the team's warnings. */
+  cautions: string[];
 }
 
 export interface TeamStats {
@@ -127,6 +130,7 @@ export function vehicleStats(vehicle: Vehicle, catalog: Catalog, teamSponsorId?:
     slotsMax: (type?.slots ?? 0) + lines.reduce((total, l) => total + Math.max(0, -l.slots), 0),
     cost: (type?.cost ?? 0) + lines.reduce((total, l) => total + l.cost, 0),
     warnings: [],
+    cautions: [],
   };
 
   const warn = (message: string) => stats.warnings.push(message);
@@ -134,8 +138,9 @@ export function vehicleStats(vehicle: Vehicle, catalog: Catalog, teamSponsorId?:
   if (!type) warn(`Unknown vehicle type "${vehicle.typeId}".`);
   if (stats.slotsUsed > stats.slotsMax) warn(`Uses ${stats.slotsUsed} build slots of ${stats.slotsMax}.`);
 
+  // Allowed, since a spare can take over when another runs out of ammo
   const crewFired = lines.filter(l => l.item?.crewFired).length;
-  if (crewFired > stats.crew) warn(`${crewFired} crew-fired weapons but only ${stats.crew} crew.`);
+  if (crewFired > stats.crew) stats.cautions.push(`${crewFired} crew-fired weapons but only ${stats.crew} crew to fire them.`);
 
   for (const l of lines) {
     if (l.missing) warn(`"${l.line.catalogId}" isn't in the catalog.`);
@@ -155,8 +160,12 @@ export function vehicleStats(vehicle: Vehicle, catalog: Catalog, teamSponsorId?:
     if (sponsor.rules?.bannedWeights?.includes(type.weight)) {
       warn(`${sponsor.name} can't field ${type.weight} vehicles.`);
     }
-    if (type.restricted && !sponsor.rules?.allowedRestricted?.includes(type.id)) {
+    if (sponsor.rules?.bannedTypes?.includes(type.id) || (type.restricted && !sponsor.rules?.allowedRestricted?.includes(type.id))) {
       warn(`${sponsor.name} can't field a ${type.name}.`);
+    }
+    const minHandling = sponsor.rules?.minHandling;
+    if (minHandling !== undefined && type.handling < minHandling) {
+      warn(`${sponsor.name} needs a base Handling of ${minHandling} or more; ${type.name} has ${type.handling}.`);
     }
   } else if (type?.restricted) {
     warn(`A ${type.name} needs a sponsor that allows it.`);
