@@ -3,6 +3,7 @@ import { Routes, Route, Navigate, useParams } from 'react-router-dom'
 import Header from './components/Header/Header'
 import Sidebar from './components/Sidebar/Sidebar'
 import { KitchenTimersProvider } from './components/KitchenTimers'
+import ScrollToHash from './components/ScrollToHash/ScrollToHash'
 import Home from './pages/Home/HomePage'
 import VacaStayca from './pages/VacaStayca/VacaStaycaPage'
 import FoodRecipes from './pages/Recipes/FoodRecipes/FoodRecipesPage'
@@ -55,6 +56,7 @@ function App() {
 
   return (
     <KitchenTimersProvider>
+      <ScrollToHash />
       <div className="app">
         <Header onMenuToggle={toggleSidebar} />
         <Sidebar 

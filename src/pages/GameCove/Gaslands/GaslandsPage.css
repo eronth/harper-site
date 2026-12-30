@@ -13,6 +13,7 @@
   --gl-muted: #a29e95;
   --gl-hazard: #f2b705;
   --gl-rust: #e8590c;
+  --gl-workshop: #3786b1;
   --gl-danger: #fa5252;
   --gl-ok: #51cf66;
   --gl-owner-other-bg: #6741d9;
@@ -21,6 +22,7 @@
   --gl-radius: 6px;
   --team-accent: var(--gl-hazard);
   --team-font: var(--gl-display);
+  --team-font-style: normal;
 
   color: var(--gl-text);
   background:
@@ -224,6 +226,14 @@
   color: #17140a;
 
   &:hover:not(:disabled) { background: #ffc61a; border-color: #ffc61a; }
+}
+
+.gaslands-page .gl-btn-workshop {
+  background: var(--gl-workshop);
+  border-color: var(--gl-workshop);
+  color: #0a1620;
+
+  &:hover:not(:disabled) { background: #7cc6ee; border-color: #7cc6ee; }
 }
 
 .gaslands-page .gl-btn-danger {
@@ -524,6 +534,8 @@
 
   h3 {
     font-family: var(--team-font);
+    font-synthesis: style; /* the site turns this off, but slanted team fonts need it */
+    font-style: var(--team-font-style);
     font-size: 1.05rem;
     text-transform: none;
     letter-spacing: 0.01em;
@@ -753,6 +765,8 @@
 
 .gaslands-page .gl-team-name {
   font-family: var(--team-font);
+  font-synthesis: style; /* the site turns this off, but slanted team fonts need it */
+  font-style: var(--team-font-style);
   color: var(--team-accent);
   text-transform: none;
   letter-spacing: 0.02em;
@@ -1323,7 +1337,7 @@
 }
 
 .gaslands-page .gl-play-card {
-  scroll-margin-top: 4.5rem;
+  scroll-margin-top: calc(70px + 1rem);
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -1346,6 +1360,8 @@
 
   h3 {
     font-family: var(--team-font);
+    font-synthesis: style; /* the site turns this off, but slanted team fonts need it */
+    font-style: var(--team-font-style);
     font-size: 1.35rem;
     text-transform: none;
     letter-spacing: 0.01em;

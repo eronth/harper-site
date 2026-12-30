@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faFlagCheckered, faPlus, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
+import { faFlagCheckered, faPlus, faTriangleExclamation, faWrench } from '@fortawesome/free-solid-svg-icons';
 import { teamSlotNames, type Team } from '../../../../types/gaslands-types';
 import { useGarage } from '../garage/garage-context';
 import { newId, teamStats } from '../lib/gaslands-rules';
@@ -42,7 +42,7 @@ function TeamCard({ team, onProblem }: { team: Team; onProblem: (m: string) => v
         <div className="gl-team-warn"><FontAwesomeIcon icon={faTriangleExclamation} /> {stats.warnings.length} warning{stats.warnings.length > 1 ? 's' : ''}</div>
       )}
       <footer>
-        <Link className="gl-btn" to={`${glBase}/teams/${team.id}`}>Workshop</Link>
+        <Link className="gl-btn gl-btn-workshop" to={`${glBase}/teams/${team.id}`}><FontAwesomeIcon icon={faWrench} /> Workshop</Link>
         <Link className="gl-btn gl-btn-primary" to={`${glBase}/play/${team.id}`}><FontAwesomeIcon icon={faFlagCheckered} /> Play</Link>
       </footer>
     </article>

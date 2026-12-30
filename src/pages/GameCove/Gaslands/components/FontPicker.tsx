@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
-import { teamFonts } from '../lib/gaslands-style';
+import { fontPreviewStyle, teamFonts } from '../lib/gaslands-style';
 
 interface FontPickerProps {
   label: string;
@@ -65,7 +65,7 @@ export default function FontPicker({ label, value, onChange }: FontPickerProps) 
         onKeyDown={onKeyDown}
         onBlur={() => setOpen(false)}
       >
-        <span id={`${id}-value`} style={{ fontFamily: teamFonts[selected].family }}>{teamFonts[selected].name}</span>
+        <span id={`${id}-value`} style={fontPreviewStyle(teamFonts[selected])}>{teamFonts[selected].name}</span>
         <FontAwesomeIcon icon={faChevronDown} />
       </button>
       {/* Preventing mousedown keeps focus on the button, so its blur doesn't close the list before the click lands */}
@@ -77,7 +77,7 @@ export default function FontPicker({ label, value, onChange }: FontPickerProps) 
             role="option"
             aria-selected={i === selected}
             className={i === active ? 'active' : ''}
-            style={{ fontFamily: f.family }}
+            style={fontPreviewStyle(f)}
             onMouseEnter={() => setActive(i)}
             onClick={() => pick(i)}
           >

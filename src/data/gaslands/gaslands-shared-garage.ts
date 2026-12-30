@@ -191,14 +191,57 @@ const onlyWinterSponsorId = 'beverly-the-devil-on-the-highway';
 const onlyWinterTeamId = 'only-winter';
 const onlyWinterOwnerId = 'leslie';
 const onlyWinterVehicles: VehicleEntry[] = [
+  {
+    id: onlyWinterTeamId + '-winter-tortured-soul', name: 'Winter, Tortured Soul',
+    typeId: 'performance-car', livery: [''], roles: ['Winter', 'Tortured'],
+    sponsorId: onlyWinterSponsorId, owner: onlyWinterOwnerId,
+    items: [
 
+    ],
+    updatedAt: '2026-12-21T00:00:00.000Z',
+  },
+  {
+    id: onlyWinterTeamId + '-past', name: 'Past',
+    typeId: 'buggy', livery: [''], roles: [''],
+    sponsorId: onlyWinterSponsorId, owner: onlyWinterOwnerId,
+    items: [
+      
+    ],
+    updatedAt: '2026-12-21T00:00:00.000Z',
+  },
+  {
+    id: onlyWinterTeamId + '-present', name: 'Present',
+    typeId: 'car', livery: [''], roles: [''],
+    sponsorId: onlyWinterSponsorId, owner: onlyWinterOwnerId,
+    items: [
+      
+    ],
+    updatedAt: '2026-12-21T00:00:00.000Z',
+  },
+  {
+    id: onlyWinterTeamId + '-future', name: 'Future',
+    typeId: 'bike', livery: [''], roles: [''],
+    sponsorId: onlyWinterSponsorId, owner: onlyWinterOwnerId,
+    items: [
+      'barrel-roll'
+    ],
+    updatedAt: '2026-12-21T00:00:00.000Z',
+  }
 ];
 
 const fasterSponsorId = 'idris';
 const fasterTeamId = 'faster';
 const fasterOwnerId = 'nic';
 const fasterVehicles: VehicleEntry[] = [
-
+  {
+    id: fasterTeamId + '-go-go-go', name: 'Go Go Go',
+    typeId: 'drag-racer', livery: [''], roles: ['Fast'],
+    sponsorId: fasterSponsorId, owner: fasterOwnerId,
+    items: [
+      
+    ],
+    updatedAt: '2026-12-21T00:00:00.000Z',
+  }
 ];
 
 const monsterSponsorId = 'verney';
@@ -340,7 +383,7 @@ export const sharedGarage = defineGarage({
     ...edgeracerVehicles,
   ],
   teams: [
-    {
+    { // Gungineers
       sponsorId: gungineersSponsorId, pretitle: 'Rutherford\'s',
       id: gungineersTeamId, name: 'Gungineers',
       owner: gungineersOwnerId,
@@ -358,7 +401,7 @@ export const sharedGarage = defineGarage({
       style: { fontId: 'black-ops-one', accent: '#e03131' },
       updatedAt: '2026-12-21T00:00:00.000Z',
     },
-    {
+    { // Champion 387 Squad
       sponsorId: championSponsorId, pretitle: 'Miyazaki\'s',
       id: championTeamId, name: 'Champion 387 Squad',
       owner: championOwnerId,
@@ -372,10 +415,10 @@ export const sharedGarage = defineGarage({
         championTeamId+'-the-86er',
         championTeamId+'-missile-strike'
       ],
-      style: { fontId: 'bungee', accent: '#e5a50a' },
+      style: { fontId: 'graduate', accent: '#e5a50a' },
       updatedAt: '2026-12-21T00:00:00.000Z',
     },
-        {
+    { // Edgeracers
       sponsorId: edgeracerSponsorId, pretitle: 'Mishkin',
       id: edgeracerTeamId, name: 'Edgeracers',
       owner: edgeracerOwnerId,
@@ -389,10 +432,10 @@ export const sharedGarage = defineGarage({
         edgeracerTeamId+'-scout'
       ],
       lineIds: [],
-      style: { fontId: 'orbiton', accent: '#00bbbb' },
+      style: { fontId: 'audiowide', accent: '#00bbbb' },
       updatedAt: '2026-12-21T00:00:00.000Z',
     },
-    {
+    { // Warm Winter
       sponsorId: warmWinterSponsorId, pretitle: 'Inferno',
       id: warmWinterTeamId, name: 'Winter\'s Warm Winter',
       owner: warmWinterOwnerId,
@@ -409,16 +452,23 @@ export const sharedGarage = defineGarage({
       style: { fontId: 'permanent-marker', accent: '#e8590c' },
       updatedAt: '2026-12-21T00:00:00.000Z',
     },
-    {
+    { // Only Winter
       sponsorId: onlyWinterSponsorId, pretitle: 'Beverly',
       id: onlyWinterTeamId, name: 'All eyes on you, Winter',
       owner: onlyWinterOwnerId,
-      vehicleIds: [],
-      lineIds: [],
-      style: { fontId: 'black-ops-one', accent: '#2C9BF5' },
+      vehicleIds: [
+        onlyWinterTeamId+'-winter-tortured-soul',
+        onlyWinterTeamId+'-past',
+        onlyWinterTeamId+'-present',
+        onlyWinterTeamId+'-future',
+      ],
+      lineIds: [
+        onlyWinterTeamId+'-winter-tortured-soul'
+      ],
+      style: { fontId: 'jim-nightshade', accent: '#2C9BF5' },
       updatedAt: '2026-12-21T00:00:00.000Z',
     },
-    {
+    { // Monsters
       sponsorId: monsterSponsorId, pretitle: 'Verney\'s',
       id: monsterTeamId, name: 'Monsters',
       owner: monsterOwnerId,
@@ -433,7 +483,7 @@ export const sharedGarage = defineGarage({
       style: { fontId: 'creepster', accent: '#74b816' },
       updatedAt: '2026-12-21T00:00:00.000Z',
     },
-    {
+    { // Faster!
       sponsorId: fasterSponsorId, pretitle: 'Idris\'',
       id: fasterTeamId, name: 'Faster!',
       owner: fasterOwnerId,
@@ -443,20 +493,20 @@ export const sharedGarage = defineGarage({
       lineIds: [
         fasterTeamId+'-faster-ride'
       ],
-      style: { fontId: 'bungee', accent: '#ff0000' },
+      style: { fontId: 'bungee-italic', accent: '#ff0000' },
       updatedAt: '2026-12-21T00:00:00.000Z',
     },
-    {
+    { // Veteran Driver
       sponsorId: veteranDriverSponsorId, pretitle: 'Miyazaki\'s',
-      id: veteranDriverTeamId, name: 'The Driver',
+      id: veteranDriverTeamId, name: 'Veteran Driver',
       owner: veteranDriverOwnerId,
       vehicleIds: [
-        veteranDriverTeamId+'-the-driver'
+        veteranDriverTeamId+'-the-driver',
       ],
       lineIds: [
         veteranDriverTeamId+'-the-driver'
       ],
-      style: { fontId: 'russo-one', accent: '#556897' },
+      style: { fontId: 'michroma', accent: '#556897' },
       updatedAt: '2026-12-21T00:00:00.000Z',
     },
   ],

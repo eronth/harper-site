@@ -21,6 +21,11 @@ body {
   min-height: calc(100vh - 70px);
 }
 
+/* Keeps the fixed header from covering whatever a #link jumps to */
+:where(.main-content :is(h1, h2, h3, h4, h5, h6, section, article)[id]) {
+  scroll-margin-top: calc(70px + 1rem);
+}
+
 
 /* Global fadeIn animation for all pages */
 @keyframes fadeIn {

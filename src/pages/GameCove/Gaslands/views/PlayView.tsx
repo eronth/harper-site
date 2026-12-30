@@ -296,7 +296,7 @@ export default function PlayView() {
         >
           <FontAwesomeIcon icon={faRotateLeft} />
         </button>
-        <Link className="gl-btn gl-btn-icon" to={`${glBase}/teams/${team.id}`} title="Workshop" aria-label="Open in the workshop">
+        <Link className="gl-btn gl-btn-icon gl-btn-workshop" to={`${glBase}/teams/${team.id}`} title="Workshop" aria-label="Open in the workshop">
           <FontAwesomeIcon icon={faWrench} />
         </Link>
       </header>
@@ -307,7 +307,7 @@ export default function PlayView() {
           const dead = left === 0 || state.conditions.includes('wrecked');
           return (
             <a key={vehicle.id} href={`#play-${vehicle.id}`} className={dead ? 'gl-dead' : ''} onClick={e => {
-              e.preventDefault(); // HashRouter owns the hash; scroll by hand
+              e.preventDefault(); // or every jump adds a step to the back button
               document.getElementById(`play-${vehicle.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }}>
               <span className="gl-jump-name">{dead && <FontAwesomeIcon icon={faSkull} />} {vehicle.name}</span>

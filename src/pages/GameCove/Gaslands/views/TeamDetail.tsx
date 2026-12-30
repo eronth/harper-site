@@ -230,9 +230,9 @@ export default function TeamDetail() {
       <div className="gl-toolbar">
         <h3>Roster</h3>
         <button type="button" className="gl-btn" onClick={() => setAdding(a => !a)} aria-expanded={adding}>
-          <FontAwesomeIcon icon={adding ? faXmark : faPlus} /> {adding ? 'Done adding' : 'Add vehicle'}
+          <FontAwesomeIcon icon={adding ? faXmark : faPlus} /> {adding ? 'Done adding' : 'Add existing vehicle'}
         </button>
-        <Link className="gl-btn" to={`${glBase}/vehicles/new?team=${team.id}`}><FontAwesomeIcon icon={faPen} /> Build a new one</Link>
+        <Link className="gl-btn" to={`${glBase}/vehicles/new?team=${team.id}`}><FontAwesomeIcon icon={faPen} /> Build New Vehicle</Link>
       </div>
 
       {adding && (
