@@ -23,6 +23,7 @@
   --team-accent: var(--gl-hazard);
   --team-font: var(--gl-display);
   --team-font-style: normal;
+  --team-font-scale: 1;
 
   color: var(--gl-text);
   background:
@@ -536,7 +537,7 @@
     font-family: var(--team-font);
     font-synthesis: style; /* the site turns this off, but slanted team fonts need it */
     font-style: var(--team-font-style);
-    font-size: 1.05rem;
+    font-size: calc(1.05rem * var(--team-font-scale));
     text-transform: none;
     letter-spacing: 0.01em;
   }
@@ -770,7 +771,7 @@
   color: var(--team-accent);
   text-transform: none;
   letter-spacing: 0.02em;
-  font-size: 1.6rem;
+  font-size: calc(1.6rem * var(--team-font-scale));
   line-height: 1.1;
 }
 
@@ -896,7 +897,7 @@
   border: 1px solid var(--gl-line);
   border-bottom: 4px solid var(--team-accent);
 
-  .gl-team-name { font-size: clamp(1.8rem, 5vw, 2.6rem); min-width: 0; overflow-wrap: anywhere; }
+  .gl-team-name { font-size: calc(clamp(1.8rem, 5vw, 2.6rem) * var(--team-font-scale)); min-width: 0; overflow-wrap: anywhere; }
 }
 
 /* Sits on its own line above the team name. */
@@ -977,6 +978,37 @@
 .gaslands-page .gl-slot-pits {
   .gl-slot-head { border-bottom: 2px dashed var(--gl-line); }
   .gl-unit:not(:hover, :focus-within) { opacity: 0.7; }
+}
+
+/* ===== Arranged cards =====
+   Roster and play screen, for teams with hand-placed cards. CardGrid puts each cell in its spot;
+   a card is two half columns plus the gap between them, 420px at most. */
+
+.gaslands-page .gl-card-cell { display: grid; min-width: 0; }
+
+.gaslands-page .gl-arranged:is(.gl-unit-grid, .gl-play-cards) {
+  grid-template-columns: repeat(var(--half-columns), minmax(0, 202px));
+  justify-content: center;
+}
+
+.gaslands-page .gl-gap {
+  display: grid;
+  place-items: center;
+  min-height: 6rem;
+  color: var(--gl-muted);
+  border: 2px dashed var(--gl-line);
+  border-radius: var(--gl-radius);
+}
+
+.gaslands-page .gl-arrange-gaps {
+  display: flex;
+  flex: 1 1 100%;
+  justify-content: space-between;
+  gap: 0.5rem;
+
+  .gl-stepper { gap: 0.25rem; }
+  .gl-stepper > button { width: 2rem; height: 2rem; }
+  .gl-stepper-number { font-size: 1.2rem; }
 }
 
 /* ===== Vehicle editor ===== */
@@ -1239,7 +1271,7 @@
   border-bottom: 3px solid var(--team-accent);
 
   .gl-team-name {
-    font-size: clamp(1.3rem, 5vw, 2rem);
+    font-size: calc(clamp(1.3rem, 5vw, 2rem) * var(--team-font-scale));
     flex: 1;
     min-width: 0;
     overflow: hidden;
@@ -1362,7 +1394,7 @@
     font-family: var(--team-font);
     font-synthesis: style; /* the site turns this off, but slanted team fonts need it */
     font-style: var(--team-font-style);
-    font-size: 1.35rem;
+    font-size: calc(1.35rem * var(--team-font-scale));
     text-transform: none;
     letter-spacing: 0.01em;
     line-height: 1.15;

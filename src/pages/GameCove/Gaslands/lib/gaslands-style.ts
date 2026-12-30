@@ -8,6 +8,8 @@ export interface TeamFont {
   family: string;
   /** Slanted by the browser, for fonts with no italic of their own. */
   italic?: boolean;
+  /** Size multiplier, for fonts that run small next to the others. */
+  scale?: number;
 }
 
 // Loaded from Google Fonts by GaslandsPage, the same way index.html loads the site fonts
@@ -31,7 +33,7 @@ export const teamFonts: TeamFont[] = [
   { id: 'bungee-italic',    name: 'Bungee Italic',    family: "'Bungee', sans-serif", italic: true },
   { id: 'racing-sans-one',  name: 'Racing Sans One',  family: "'Racing Sans One', sans-serif" },
   { id: 'pirata-one',       name: 'Pirata One',       family: "'Pirata One', serif" },
-  { id: 'jim-nightshade',   name: 'Jim Nightshade',   family: "'Jim Nightshade', cursive" },
+  { id: 'jim-nightshade',   name: 'Jim Nightshade',   family: "'Jim Nightshade', cursive", scale: 1.4 },
 ];
 
 export const fontStylesheet =
@@ -47,7 +49,11 @@ export const accentSwatches = ['#f2b705', '#e8590c', '#e03131', '#c2255c', '#9c3
 
 /** Sets text in a team font, for previews outside a team's own styling. */
 export function fontPreviewStyle(font: TeamFont): React.CSSProperties {
-  return { fontFamily: font.family, ...(font.italic && { fontStyle: 'italic', fontSynthesis: 'style' }) };
+  return {
+    fontFamily: font.family,
+    ...(font.italic && { fontStyle: 'italic', fontSynthesis: 'style' }),
+    ...(font.scale && { fontSize: `${font.scale}em`, lineHeight: 1 }),
+  };
 }
 
 /** CSS custom properties that carry a team's look into its header, cards and play screen. */
@@ -56,6 +62,7 @@ export function teamStyleVars(style?: TeamStyle): React.CSSProperties {
   return {
     '--team-font': font.family,
     '--team-font-style': font.italic ? 'italic' : 'normal',
+    '--team-font-scale': font.scale ?? 1,
     '--team-accent': style?.accent ?? defaultAccent,
   } as React.CSSProperties;
 }

@@ -2,16 +2,17 @@ import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
-  faArrowLeft, faArrowRight, faFileExport, faFlagCheckered, faPen, faPlus, faRotateLeft, faTrash, faWrench, faXmark,
+  faArrowLeft, faArrowRight, faArrowTurnDown, faCheck, faFileExport, faFlagCheckered, faPen, faPlus, faRotateLeft, faTableCells, faTrash, faWrench, faXmark,
 } from '@fortawesome/free-solid-svg-icons';
 import { owners, ownerNames, teamSlotNames, teamSlots, type Owner, type Team, type TeamSlot, type Vehicle } from '../../../../types/gaslands-types';
 import { useGarage } from '../garage/garage-context';
-import { addToTeam, defaultPretitle, removeFromTeam, setTeamSlot, teamJoinProblem, teamStats, vehicleStats } from '../lib/gaslands-rules';
+import { addToTeam, defaultPretitle, placeCard, removeFromTeam, setTeamSlot, teamJoinProblem, teamStats, vehicleStats } from '../lib/gaslands-rules';
 import { accentSwatches, defaultAccent, glBase, teamStyleVars } from '../lib/gaslands-style';
 import { useTeamDrop } from '../lib/use-team-drop';
 import { bundleGarage, exportFilename } from '../lib/gaslands-export';
 import { downloadText, toExport } from '../lib/gaslands-storage';
-import { OriginBadge, OwnerBadge, Warnings } from '../components/bits';
+import { OriginBadge, OwnerBadge, Stepper, Warnings } from '../components/bits';
+import CardGrid from '../components/CardGrid';
 import FontPicker from '../components/FontPicker';
 import UnitCard from '../components/UnitCard';
 
@@ -37,11 +38,13 @@ interface RosterSectionProps {
   team: Team;
   slot: TeamSlot;
   vehicles: Vehicle[];
+  /** Cards show layout controls instead of their usual buttons. */
+  arranging: boolean;
   onProblem: (message: string) => void;
 }
 
 /** One slot's vehicles: a drop target whose cards can be reordered, dragged or tapped across to the other slot. */
-function RosterSection({ team, slot, vehicles, onProblem }: RosterSectionProps) {
+function RosterSection({ team, slot, vehicles, arranging, onProblem }: RosterSectionProps) {
   const { catalog, saveTeam } = useGarage();
   const drop = useTeamDrop(team, onProblem, slot);
   const cans = vehicles.reduce((total, v) => total + vehicleStats(v, catalog, team.sponsorId).cost, 0);
@@ -59,30 +62,58 @@ function RosterSection({ team, slot, vehicles, onProblem }: RosterSectionProps) 
           {vehicles.length} vehicle{vehicles.length === 1 ? '' : 's'} · {cans} cans{onLine ? '' : ', not counted'}
         </span>
       </header>
-      <div className={`gl-unit-grid gl-roster ${drop.over ? 'gl-drop-over' : ''}`} {...drop.handlers}>
-        {vehicles.map((v, i) => (
-          <UnitCard key={v.id} vehicle={v} teamSponsorId={team.sponsorId} draggable>
-            <button type="button" className="gl-btn gl-btn-small gl-btn-icon" aria-label="Move earlier" disabled={i === 0} onClick={() => swap(v.id, vehicles[i - 1].id)}>
-              <FontAwesomeIcon icon={faArrowLeft} />
-            </button>
-            <button type="button" className="gl-btn gl-btn-small gl-btn-icon" aria-label="Move later" disabled={i === vehicles.length - 1} onClick={() => swap(v.id, vehicles[i + 1].id)}>
-              <FontAwesomeIcon icon={faArrowRight} />
-            </button>
-            <Link className="gl-btn gl-btn-small" to={`${glBase}/vehicles/${v.id}?team=${team.id}`}><FontAwesomeIcon icon={faPen} /> Edit</Link>
-            <button type="button" className="gl-btn gl-btn-small" onClick={() => saveTeam(setTeamSlot(team, v.id, onLine ? 'pits' : 'line'))}>
-              <FontAwesomeIcon icon={onLine ? faWrench : faFlagCheckered} /> {onLine ? 'To the pits' : 'To the line'}
-            </button>
-            <button type="button" className="gl-btn gl-btn-small" title="Take it off the team. It stays in the motor pool." onClick={() => saveTeam(removeFromTeam(team, v.id))}>
-              <FontAwesomeIcon icon={faXmark} /> Off team
-            </button>
-          </UnitCard>
-        ))}
-        {!vehicles.length && (
+      <CardGrid
+        className={`gl-unit-grid gl-roster ${drop.over ? 'gl-drop-over' : ''}`}
+        {...drop.handlers}
+        vehicles={vehicles}
+        placements={team.style?.placements}
+        showGaps={arranging}
+        empty={
           <p className="gl-empty-state">
             {onLine ? 'Nothing on the starting line. Add a vehicle, or bring one over from the pits.' : 'The pits are empty. Vehicles here stay on the team but sit out the match.'}
           </p>
-        )}
-      </div>
+        }
+      >
+        {(v, i) => {
+          const { gapBefore = 0, gapAfter = 0, endsRow = false } = team.style?.placements?.[v.id] ?? {};
+          return (
+            <UnitCard vehicle={v} teamSponsorId={team.sponsorId} draggable>
+              {arranging && (
+                <div className="gl-arrange-gaps">
+                  <Stepper label="Gap before" value={gapBefore} onChange={n => saveTeam(placeCard(team, v.id, { gapBefore: n || undefined }))} />
+                  <Stepper label="Gap after" value={gapAfter} onChange={n => saveTeam(placeCard(team, v.id, { gapAfter: n || undefined }))} />
+                </div>
+              )}
+              <button type="button" className="gl-btn gl-btn-small gl-btn-icon" aria-label="Move earlier" disabled={i === 0} onClick={() => swap(v.id, vehicles[i - 1].id)}>
+                <FontAwesomeIcon icon={faArrowLeft} />
+              </button>
+              <button type="button" className="gl-btn gl-btn-small gl-btn-icon" aria-label="Move later" disabled={i === vehicles.length - 1} onClick={() => swap(v.id, vehicles[i + 1].id)}>
+                <FontAwesomeIcon icon={faArrowRight} />
+              </button>
+              {arranging ? (
+                <button
+                  type="button"
+                  className={`gl-btn gl-btn-small ${endsRow ? 'active' : ''}`}
+                  aria-pressed={endsRow}
+                  onClick={() => saveTeam(placeCard(team, v.id, { endsRow: !endsRow || undefined }))}
+                >
+                  <FontAwesomeIcon icon={faArrowTurnDown} rotation={90} /> End row here
+                </button>
+              ) : (
+                <>
+                  <Link className="gl-btn gl-btn-small" to={`${glBase}/vehicles/${v.id}?team=${team.id}`}><FontAwesomeIcon icon={faPen} /> Edit</Link>
+                  <button type="button" className="gl-btn gl-btn-small" onClick={() => saveTeam(setTeamSlot(team, v.id, onLine ? 'pits' : 'line'))}>
+                    <FontAwesomeIcon icon={onLine ? faWrench : faFlagCheckered} /> {onLine ? 'To the pits' : 'To the line'}
+                  </button>
+                  <button type="button" className="gl-btn gl-btn-small" title="Take it off the team. It stays in the motor pool." onClick={() => saveTeam(removeFromTeam(team, v.id))}>
+                    <FontAwesomeIcon icon={faXmark} /> Off team
+                  </button>
+                </>
+              )}
+            </UnitCard>
+          );
+        }}
+      </CardGrid>
     </section>
   );
 }
@@ -94,6 +125,7 @@ export default function TeamDetail() {
   const { catalog, vehicles, visible } = garage;
   const [problem, setProblem] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
+  const [arranging, setArranging] = useState(false);
   const [addSlot, setAddSlot] = useState<TeamSlot>('line');
 
   const team = garage.teams.find(t => t.id === teamId);
@@ -232,6 +264,11 @@ export default function TeamDetail() {
         <button type="button" className="gl-btn" onClick={() => setAdding(a => !a)} aria-expanded={adding}>
           <FontAwesomeIcon icon={adding ? faXmark : faPlus} /> {adding ? 'Done adding' : 'Add existing vehicle'}
         </button>
+        {team.vehicleIds.length > 0 && (
+          <button type="button" className="gl-btn" onClick={() => setArranging(a => !a)} aria-pressed={arranging}>
+            <FontAwesomeIcon icon={arranging ? faCheck : faTableCells} /> {arranging ? 'Done arranging' : 'Arrange cards'}
+          </button>
+        )}
         <Link className="gl-btn" to={`${glBase}/vehicles/new?team=${team.id}`}><FontAwesomeIcon icon={faPen} /> Build New Vehicle</Link>
       </div>
 
@@ -273,8 +310,8 @@ export default function TeamDetail() {
         </ul>
       )}
 
-      <RosterSection team={team} slot="line" vehicles={stats.vehicles} onProblem={setProblem} />
-      <RosterSection team={team} slot="pits" vehicles={stats.pitted} onProblem={setProblem} />
+      <RosterSection team={team} slot="line" vehicles={stats.vehicles} arranging={arranging} onProblem={setProblem} />
+      <RosterSection team={team} slot="pits" vehicles={stats.pitted} arranging={arranging} onProblem={setProblem} />
     </section>
   );
 }

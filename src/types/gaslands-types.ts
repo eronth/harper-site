@@ -154,9 +154,21 @@ export interface Vehicle {
   updatedAt: string;
 }
 
+/** How a vehicle's card sits among its team's cards. The order itself comes from Team.vehicleIds. */
+export interface CardPlacement {
+  /** Empty space before the card, in card widths. Halves work too. */
+  gapBefore?: number;
+  /** Empty space after the card, in card widths. */
+  gapAfter?: number;
+  /** The next card starts a new row. */
+  endsRow?: boolean;
+}
+
 export interface TeamStyle {
   fontId?: string;
   accent?: string;
+  /** Hand-arranged cards, by vehicle id. With any set, rows are centered; without, cards just fill up left to right. */
+  placements?: Record<string, CardPlacement>;
 }
 
 /** Where a team's vehicle stands: racing next match, or on the team but sitting it out. */

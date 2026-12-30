@@ -29,13 +29,13 @@ function TeamCard({ team, onProblem }: { team: Team; onProblem: (m: string) => v
       </div>
       <ul className="gl-team-roster">
         {stats.vehicles.map(v => <li key={v.id}>{v.name}</li>)}
-        {!stats.vehicles.length && <li className="gl-empty">Drag vehicles here</li>}
+        {!stats.vehicles.length && <li className="gl-empty">No Revved Vehicles</li>}
       </ul>
       <div className={`gl-team-pits ${pitDrop.over ? 'gl-drop-over' : ''}`} {...pitDrop.handlers}>
         <span className="gl-team-pits-label">{teamSlotNames.pits}</span>
         <ul className="gl-team-roster">
           {stats.pitted.map(v => <li key={v.id}>{v.name}</li>)}
-          {!stats.pitted.length && <li className="gl-empty">Drag here to sit out</li>}
+          {!stats.pitted.length && <li className="gl-empty">Nobody out</li>}
         </ul>
       </div>
       {stats.warnings.length > 0 && (

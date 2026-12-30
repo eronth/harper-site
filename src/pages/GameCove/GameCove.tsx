@@ -57,7 +57,6 @@ const coveSections: CoveSection[] = [
     title: 'Gaslands: Refuelled',
     text: 'A garage for building and tracking post-apocalyptic racing teams.',
     path: '/game-cove/gaslands',
-    comingSoon: true,
   },
 ];
 

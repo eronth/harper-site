@@ -1,5 +1,5 @@
 import type {
-  Catalog, CatalogItem, LineKind, PerkEntry, Sponsor, Team, TeamSlot, Vehicle, VehicleItem, VehicleType,
+  CardPlacement, Catalog, CatalogItem, LineKind, PerkEntry, Sponsor, Team, TeamSlot, Vehicle, VehicleItem, VehicleType,
 } from '../../../../types/gaslands-types';
 
 export interface ResolvedItem {
@@ -202,7 +202,16 @@ export function setTeamSlot(team: Team, vehicleId: string, slot: TeamSlot): Team
 
 /** Takes a vehicle off the team entirely; it stays in the garage. */
 export function removeFromTeam(team: Team, vehicleId: string): Team {
-  return { ...setTeamSlot(team, vehicleId, 'pits'), vehicleIds: team.vehicleIds.filter(id => id !== vehicleId) };
+  const rest = team.style?.placements?.[vehicleId] ? placeCard(team, vehicleId, null) : team;
+  return { ...setTeamSlot(rest, vehicleId, 'pits'), vehicleIds: team.vehicleIds.filter(id => id !== vehicleId) };
+}
+
+/** Changes how a vehicle's card is placed, or with null puts it back to normal. */
+export function placeCard(team: Team, vehicleId: string, patch: CardPlacement | null): Team {
+  const { [vehicleId]: current, ...others } = team.style?.placements ?? {};
+  const next = { ...current, ...patch };
+  const placements = patch && (next.gapBefore || next.gapAfter || next.endsRow) ? { ...others, [vehicleId]: next } : others;
+  return { ...team, style: { ...team.style, placements: Object.keys(placements).length ? placements : undefined } };
 }
 
 /** The team with the vehicle added (adopting its sponsor if the team has none), or why it can't join. */

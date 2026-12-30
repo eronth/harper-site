@@ -14,6 +14,7 @@ import { newId, teamStats, vehicleStats, type ResolvedItem, type VehicleStats } 
 import { glBase, teamStyleVars } from '../lib/gaslands-style';
 import { readJSON, storageKeys, writeJSON } from '../lib/gaslands-storage';
 import { KindIcon, Stepper } from '../components/bits';
+import CardGrid from '../components/CardGrid';
 import { HullPips } from '../components/UnitCard';
 
 const conditionIcons: Record<Condition, IconDefinition> = { 'on-fire': faFire, glued: faDroplet, wrecked: faSkull };
@@ -351,12 +352,16 @@ export default function PlayView() {
         </details>
       )}
 
-      <div className="gl-play-cards">
-        {rows.map(({ vehicle, stats: vs, state }) => (
-          <PlayCard key={vehicle.id} vehicle={vehicle} perks={catalog.perks} stats={vs} state={state} onChange={patch => patchVehicle(vehicle.id, patch)} />
-        ))}
-        {!rows.length && <p className="gl-empty-state">This team has nothing on the starting line. <Link to={`${glBase}/teams/${team.id}`}>Line some up</Link></p>}
-      </div>
+      <CardGrid
+        className="gl-play-cards"
+        vehicles={stats.vehicles}
+        placements={team.style?.placements}
+        empty={<p className="gl-empty-state">This team has nothing on the starting line. <Link to={`${glBase}/teams/${team.id}`}>Line some up</Link></p>}
+      >
+        {(vehicle, i) => (
+          <PlayCard vehicle={vehicle} perks={catalog.perks} stats={rows[i].stats} state={rows[i].state} onChange={patch => patchVehicle(vehicle.id, patch)} />
+        )}
+      </CardGrid>
     </section>
   );
 }

@@ -196,34 +196,41 @@ const onlyWinterVehicles: VehicleEntry[] = [
     typeId: 'performance-car', livery: [''], roles: ['Winter', 'Tortured'],
     sponsorId: onlyWinterSponsorId, owner: onlyWinterOwnerId,
     items: [
-
+      'machine-gun',
+      'splashback', 'sympathy-for-the-devil',
+      // 'angel-of-death', if we drop sympathy and performance car.
     ],
     updatedAt: '2026-12-21T00:00:00.000Z',
   },
   {
-    id: onlyWinterTeamId + '-past', name: 'Past',
+    id: onlyWinterTeamId + '-past', name: 'of Past',
     typeId: 'buggy', livery: [''], roles: [''],
     sponsorId: onlyWinterSponsorId, owner: onlyWinterOwnerId,
     items: [
-      
+      'purifying-flames', 'ecstatic-visions', 'violent-manifestation',
+      'caltrop-dropper', 'napalm-dropper'
     ],
     updatedAt: '2026-12-21T00:00:00.000Z',
   },
   {
-    id: onlyWinterTeamId + '-present', name: 'Present',
+    id: onlyWinterTeamId + '-present', name: 'of Present',
     typeId: 'car', livery: [''], roles: [''],
     sponsorId: onlyWinterSponsorId, owner: onlyWinterOwnerId,
     items: [
-      
+      'purifying-flames', 'ecstatic-visions',
+      'glue-dropper', 'oil-slick-dropper'
     ],
     updatedAt: '2026-12-21T00:00:00.000Z',
   },
   {
-    id: onlyWinterTeamId + '-future', name: 'Future',
+    id: onlyWinterTeamId + '-future', name: 'of Future',
     typeId: 'bike', livery: [''], roles: [''],
     sponsorId: onlyWinterSponsorId, owner: onlyWinterOwnerId,
     items: [
-      'barrel-roll'
+      'purifying-flames', 'ecstatic-visions',
+      'barrel-roll', 'armour-plating',
+      'improvised-sludge-thrower',
+      'smoke-dropper'
     ],
     updatedAt: '2026-12-21T00:00:00.000Z',
   }
@@ -238,7 +245,41 @@ const fasterVehicles: VehicleEntry[] = [
     typeId: 'drag-racer', livery: [''], roles: ['Fast'],
     sponsorId: fasterSponsorId, owner: fasterOwnerId,
     items: [
-      
+      'heavy-machine-gun',
+      'expertise', 'moment-of-glory', 'easy-rider',
+      'overload', 'time-extended',
+    ],
+    updatedAt: '2026-12-21T00:00:00.000Z',
+  },
+  {
+    id: fasterTeamId + '-faster-1', name: 'Uh',
+    typeId: 'car', livery: [''], roles: [''],
+    sponsorId: fasterSponsorId, owner: fasterOwnerId,
+    items: [
+      'nitro-booster', 'hot-start',
+      'overload', 'restraint', 'downshift'
+    ],
+    updatedAt: '2026-12-21T00:00:00.000Z',
+  },
+  {
+    id: fasterTeamId + '-faster-2', name: 'Texas Jane',
+    typeId: 'bike-with-sidecar', livery: [''], roles: ['Twin Shooter', 'Twin Booster'],
+    sponsorId: fasterSponsorId, owner: fasterOwnerId,
+    items: [
+      'nitro-booster', 'nitro-booster',
+      'hot-start', 'moment-of-glory',
+      'magnum', 'magnum'
+    ],
+    updatedAt: '2026-12-21T00:00:00.000Z',
+  },
+  {
+    id: fasterTeamId + '-faster-3', name: 'Deja Vu',
+    typeId: 'ice-cream-truck', livery: [''], roles: ['Look at me'],
+    sponsorId: fasterSponsorId, owner: fasterOwnerId,
+    items: [
+      'nitro-booster', 'grenades',
+      'trick-driving', 'downshift',
+      'hell-for-leather'
     ],
     updatedAt: '2026-12-21T00:00:00.000Z',
   }
@@ -463,9 +504,16 @@ export const sharedGarage = defineGarage({
         onlyWinterTeamId+'-future',
       ],
       lineIds: [
-        onlyWinterTeamId+'-winter-tortured-soul'
+        onlyWinterTeamId+'-winter-tortured-soul',
+        onlyWinterTeamId+'-past',
+        onlyWinterTeamId+'-present',
+        onlyWinterTeamId+'-future'
       ],
-      style: { fontId: 'jim-nightshade', accent: '#2C9BF5' },
+      style: {
+        fontId: 'jim-nightshade', accent: '#2C9BF5',
+        // Winter gets the first row to himself, with the spirits centered below
+        placements: { [onlyWinterTeamId+'-winter-tortured-soul']: { endsRow: true } },
+      },
       updatedAt: '2026-12-21T00:00:00.000Z',
     },
     { // Monsters
@@ -488,10 +536,12 @@ export const sharedGarage = defineGarage({
       id: fasterTeamId, name: 'Faster!',
       owner: fasterOwnerId,
       vehicleIds: [
-        fasterTeamId+'-faster-ride'
+        fasterTeamId+'-go-go-go',
+        fasterTeamId+'-faster-1',
+        fasterTeamId+'-faster-2',
+        fasterTeamId+'-faster-3'
       ],
       lineIds: [
-        fasterTeamId+'-faster-ride'
       ],
       style: { fontId: 'bungee-italic', accent: '#ff0000' },
       updatedAt: '2026-12-21T00:00:00.000Z',
