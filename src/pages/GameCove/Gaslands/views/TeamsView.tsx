@@ -21,10 +21,8 @@ function TeamCard({ team, onProblem }: { team: Team; onProblem: (m: string) => v
 
   return (
     <article className={`gl-team-card ${drop.over ? 'gl-drop-over' : ''}`} style={teamStyleVars(team.style)} {...drop.handlers}>
-      <header>
-        <h3 className="gl-team-name">{team.name}</h3>
-        <OwnerBadge owner={team.owner} />
-      </header>
+      <h3 className="gl-team-name">{team.name}</h3>
+      <OwnerBadge owner={team.owner} />
       <div className="gl-team-sponsor">{stats.sponsor?.name ?? 'No sponsor'}{team.mixedSponsors && ' · mixed sponsors'}</div>
       <div className="gl-team-cans">
         <span className={team.cansLimit && stats.cost > team.cansLimit ? 'gl-over' : ''}>{stats.cost}</span>

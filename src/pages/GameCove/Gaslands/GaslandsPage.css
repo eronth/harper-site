@@ -738,6 +738,7 @@
   }
 
   .gl-team-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
@@ -750,11 +751,11 @@
     border-radius: var(--gl-radius);
     transition: transform 0.15s, box-shadow 0.15s;
 
-    header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 0.5rem;
+    /* Straddles the top edge, so the name gets the full width */
+    > .gl-owner {
+      position: absolute;
+      top: -0.5rem;
+      right: 0.6rem;
     }
 
     footer {
